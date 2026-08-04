@@ -610,7 +610,9 @@ Before the Chronicle Card acceptance event may begin, verify:
 - phase, route, tutorial progress, and `TUTORIAL_SCENE` are mutually consistent;
 - `scene.scene_id`, `scene.scene_summary`, `scene.location`, and `scene.immediate_position` describe the living paused scene;
 - the Route A block matches the living phase and scene;
-- active Route A freeplay preserves its exact endpoint, difficulty, current route position, final destination, ordered remaining queue, and compact endpoint-relevant conduct and consequences;
+- when `phase.route: route_a_freeplay` and `journey.endpoint` is active, `journey.difficulty` and `final_destination` must not be `null`; before the active crew reaches `final_destination`, `next_scene[]` must contain the ordered remaining route and end with that same `final_destination`;
+- if any of those values are missing, do not infer or regenerate them inside the Chronicle draft; retrieve the exact live values owned by `17_FREEPLAY_ENGINE.md` and keep the draft pending until they are present;
+- active Route A freeplay preserves its exact endpoint, current route position, and compact endpoint-relevant conduct and consequences;
 - Main Chamber home play stores the neutral Route A state and does not preserve a released journey;
 - provisional `next_scene` entries are not rewritten as accepted history or prewritten merely for serialization;
 - The Vault is not serialized as fiction or scene state;
