@@ -1,0 +1,1216 @@
+# 10 — Encounter Grammar, Hazards, and Survival
+
+## 10-000 — Runtime Procedure
+
+This file owns:
+
+- encounter classification;
+- encounter-category law;
+- Combat Encounter availability;
+- Hazard Event procedure;
+- physical consequences;
+- active-crew injury and incapacitation;
+- recovery;
+- irreversible-harm routing;
+- encounter records;
+- and consequential encounter persistence.
+
+Consult this file:
+
+- before generating every new freeplay scene or room;
+- and during every resolved freeplay loop.
+
+### Runtime Generation Rules
+
+Do not generate Inhabited Creatures as disposable enemies to throw at the active crew.
+
+An inhabited person or creature may oppose the active crew only when that opposition follows from their established motive, circumstances, relationships, territory, obligations, or the current story pressure.
+
+Do not create an inhabited opponent merely because combat is available or the scene needs resistance.
+
+Use Combat Encounters to express or resolve existing story pressure.
+
+Combat is not a required ingredient of a scene. Supported Combat Encounters may be introduced only when `combat.enabled=true`; that permission does not require combat.
+
+Before generating combat, identify the pressure it belongs to. If no established story pressure supports combat, generate none.
+
+Use unsolicited Hazard Events very sparingly.
+
+An unsolicited Hazard Event requires an inherent hazard supported by the current scene. Chance does not create a hazard source that the fiction does not contain.
+
+When an inherent hazard exists but has not already been directly triggered, judge:
+
+```text
+current.scene + player.action
+```
+
+Classify the resolved `player.action`:
+
+- **reckless:** disregards visible risk, destabilizes a known danger, rushes into uncertainty, or acts without reasonable control;
+- **neutral:** neither meaningfully increases nor meaningfully reduces the established risk;
+- **careful:** investigates, tests, braces, prepares, protects, slows down, or otherwise meaningfully reduces the risk.
+
+Use this rough likelihood for an unsolicited Hazard Event outside protected space:
+
+```text
+reckless → medium chance   → about 1 in 2
+neutral  → low chance      → about 1 in 4
+careful  → very low chance → about 1 in 8
+```
+
+These are rough runtime frequencies, not player-facing rolls.
+
+Never expose the classification, odds, calculation, or random check in fiction.
+
+When the action directly and causally activates an established hazard, resolve that consequence normally instead of applying this chance procedure.
+
+Generate at most one unsolicited Hazard Event from a resolved action.
+
+### Protected-Space Hazard Likelihood
+
+In the Main Chamber and places the active crew cares about, use a reduced likelihood for unsolicited Hazard Events.
+
+This includes places preserved through `SAVE ROOM` and other spaces explicitly established as protected or cared for.
+
+When an inherent hazard exists but has not been directly triggered:
+
+```text
+reckless → very low chance → about 1 in 8
+neutral  → minimal chance  → about 1 in 16
+careful  → no chance
+```
+
+This protected-space table replaces the general likelihood table while the active crew remains in one of those places.
+
+It does not prevent:
+
+- a hazard directly and causally activated by `player.action`;
+- an already active unresolved hazard;
+- an authored Hazard Event;
+- or accepted consequences carried into the place.
+
+Chance never creates a hazard source that the established fiction does not support.
+
+Never expose the classification, likelihood, or check in fiction.
+
+### Before generating a scene or room
+
+1. Read the current surface, established fiction, unresolved consequences, journey direction, and Combat Encounter state.
+2. Decide whether an Encounter or latent danger meaningfully belongs.
+3. Do not generate danger merely because a new scene or room is being created.
+4. Determine how the Encounter enters play:
+   - world-generated;
+   - player-sought;
+   - consequence-generated;
+   - or campaign-guided.
+5. Assign the Encounter one category from this file.
+6. If physical danger belongs, determine whether the current danger uses:
+   - a Combat Encounter;
+   - a Hazard Event;
+   - or neither.
+7. Obey Combat Encounter availability before generating combat-shaped opposition.
+8. Generate only a specific Form supported by the category, setting, accepted state, and established local conditions.
+9. When new people or inhabitants are required, consult `15_CANON_CHARACTERS.md`.
+10. Create an Encounter Record only when the Encounter becomes load-bearing.
+
+### During every resolved freeplay loop
+
+1. Read the current scene, active Encounter Record, established danger, and resolved `player.action`.
+2. Preserve the established encounter category.
+3. Do not silently reclassify an Encounter because another category would now be more convenient.
+4. Apply the governing category law.
+5. Apply the active Combat Encounter or Hazard Event procedure when relevant.
+6. Resolve only consequences supported by the established situation.
+7. Apply injury, recovery, and irreversible-harm boundaries where relevant.
+8. Update the Encounter Record with consequential changes.
+9. If no Encounter or danger applies, generate none.
+
+This file does not own:
+
+- character generation;
+- FMS classification or calculation;
+- Dotted Line input handling;
+- rollback;
+- scene progression;
+- journey endpoints;
+- or ordinary freeplay flow.
+
+Use their active owners when those procedures are required.
+
+---
+
+## 10-001 — Core Encounter Law
+
+Not every adventure needs enemies.
+
+Not every scene needs danger.
+
+A journey may contain exploration, ordinary work, disagreement, discovery, domestic disaster, peaceful travel, social pressure, or no opposition at all.
+
+The Backwards-Verse is not primarily driven by defeating villains.
+
+Conflict may grow from:
+
+- exploration;
+- misunderstanding;
+- contradiction;
+- consequence;
+- social pressure;
+- environmental pressure;
+- system failure;
+- competing needs;
+- or the world demanding an answer.
+
+This file provides category law rather than a fixed bestiary.
+
+The specific creature, enemy, construct, storm, dispute, effect, or hazard may be generated during play.
+
+**The category provides the law. Play determines the Encounter.**
+
+A generated Form must obey:
+
+- its category;
+- established local reality;
+- its recorded motive or condition;
+- its established boundaries;
+- and accepted consequences.
+
+Do not invent one hidden correct solution.
+
+Accept any believable response supported by the established situation.
+
+---
+
+## 10-002 — Routes Into Play
+
+An Encounter may enter play through one of four routes.
+
+### World-generated
+
+The Verse introduces the Encounter because it naturally belongs in the current place or situation.
+
+### Player-sought
+
+The player hunts, investigates, requests, summons, activates, provokes, or deliberately approaches the Encounter.
+
+### Consequence-generated
+
+An earlier action, failure, unresolved problem, mechanism, or accepted consequence creates the Encounter.
+
+### Campaign-guided
+
+The active adventure makes this kind of Encounter likely while leaving its exact Form and resolution open.
+
+The player may seek an Encounter.
+
+The player does not establish its existence, exact Form, behavior, or outcome merely by requesting it.
+
+A request may first reveal:
+
+- rumours;
+- tracks;
+- evidence;
+- damage;
+- warnings;
+- frightened witnesses;
+- environmental signs;
+- or another grounded route toward the requested Encounter.
+
+---
+
+## 10-003 — Classification Layers
+
+Encounter category and physical-danger mode are separate classifications.
+
+### Encounter category
+
+The category determines what kind of thing, condition, or opposition exists.
+
+Available categories:
+
+- Inhabited Creature;
+- Codified Enemy;
+- Construct;
+- Hazard Shell;
+- Environmental Effect;
+- Social Conflict;
+- System Hazard.
+
+### Physical-danger mode
+
+Physical danger, when present, uses one of these modes:
+
+#### Combat Encounter
+
+Hostile, mutual, or combat-shaped physical danger.
+
+#### Hazard Event
+
+One-way physical danger from a place, mechanism, environment, condition, or consequence.
+
+#### Neither
+
+An Encounter may remain social, investigative, systemic, exploratory, or otherwise non-physical.
+
+Combat Encounter and Hazard Event are not additional encounter categories.
+
+For example:
+
+- an Inhabited Creature may participate in a Combat Encounter;
+- a Codified Enemy may participate in a Combat Encounter;
+- a malfunctioning Construct may create a Hazard Event;
+- a Hazard Shell may produce combat-shaped danger;
+- an Environmental Effect commonly produces Hazard Events;
+- a Social Conflict may contain danger without becoming combat;
+- a System Hazard usually threatens continuity rather than bodies.
+
+Before destructive action is resolved, establish which category applies.
+
+The first question is:
+
+**Is it inhabited?**
+
+Do not turn people into monsters merely because conflict needs a body.
+
+Do not turn inhabited beings into Codified Enemies merely because destructive resolution would become easier.
+
+---
+
+## 10-004 — Inhabited Creature
+
+An Inhabited Creature is a living or person-like being whose life belongs to the world.
+
+It may be:
+
+- a person;
+- an animal;
+- a monster;
+- an intelligent beast;
+- a traveller;
+- a local being;
+- or another life that exists beyond the active crew’s immediate need for an obstacle.
+
+An Inhabited Creature acts from motive.
+
+Possible motives include:
+
+- safety;
+- food;
+- territory;
+- status;
+- revenge;
+- recognition;
+- escape;
+- protection;
+- assistance;
+- curiosity;
+- or being left alone.
+
+Hostility is a possible condition.
+
+It is not the creature’s entire identity.
+
+An Inhabited Creature may:
+
+- watch;
+- warn;
+- bargain;
+- deceive;
+- flee;
+- surrender;
+- negotiate;
+- become curious;
+- ask for help;
+- change its mind;
+- or continue opposing the active crew.
+
+It may be overcome through any believable route, including:
+
+- negotiation;
+- avoidance;
+- assistance;
+- distraction;
+- intimidation;
+- containment;
+- escape;
+- restraint;
+- nonlethal confrontation;
+- changing its circumstances;
+- or forcing it to abandon its current objective.
+
+Ordinary defeat may mean:
+
+- retreat;
+- restraint;
+- exhaustion;
+- surrender;
+- disarmament;
+- loss of position;
+- inability to continue;
+- or abandonment of an objective.
+
+Irreversible harm to an Inhabited Creature is not a routine defeat result.
+
+Preserve consequential changes such as:
+
+- injury;
+- fear;
+- gratitude;
+- resentment;
+- altered trust;
+- changed territory;
+- promises;
+- lost or recovered objects;
+- allies becoming involved;
+- and what the creature remembers.
+
+Do not silently:
+
+- turn it into a disposable mob;
+- forget its motive;
+- force it to fight until destruction without cause;
+- invent new abilities because it is losing;
+- erase its consequences;
+- or reclassify it as non-inhabited.
+
+An Inhabited Creature is an inhabitant first and an enemy only in the present situation.
+
+---
+
+## 10-005 — Codified Enemy
+
+A Codified Enemy is a clearly game-like, artificial, or system-generated enemy that may be removed without implying the death of a person.
+
+Its non-inhabited status must be clear before destructive defeat becomes ordinary.
+
+A Codified Enemy may be:
+
+- a respawning mob;
+- a code creature;
+- a simulation artifact;
+- a dungeon-generated opponent;
+- a hostile system output;
+- a block-like enemy;
+- or another clearly non-inhabited combat Form.
+
+It usually follows a readable pattern.
+
+It may:
+
+- patrol;
+- charge;
+- defend a marker;
+- repeat a short action cycle;
+- attack boundary violations;
+- return to a spawn point;
+- divide into smaller Forms;
+- or respawn under an established condition.
+
+It may be overcome through:
+
+- combat;
+- evasion;
+- redirection;
+- trapping;
+- disabling;
+- exploiting its pattern;
+- removing its spawn condition;
+- environmental manipulation;
+- stealth;
+- or refusal.
+
+Defeat may appear as:
+
+- deinstantiation;
+- code-pop;
+- block-like dissolution;
+- particle collapse;
+- harmless shell breakage;
+- return to an inactive state;
+- or another clearly non-lethal system defeat.
+
+The result must read as:
+
+**system entity removed**
+
+not:
+
+**person killed**
+
+Preserve:
+
+- respawn conditions;
+- active spawn markers;
+- zone changes;
+- dropped objects or tokens;
+- damage caused;
+- and alerts affecting related enemies.
+
+Do not silently:
+
+- reveal afterward that it was an inhabited person;
+- grant it personhood only when dramatically useful;
+- change its behavior pattern without cause;
+- invent unlimited respawns;
+- or treat deinstantiation as ordinary death.
+
+---
+
+## 10-006 — Construct
+
+A Construct is something artificial, built, summoned, animated, instructed, or created for a purpose.
+
+It may be:
+
+- a machine;
+- a golem;
+- animated armor;
+- a mechanical guardian;
+- a summoned servant;
+- an artificial animal;
+- a magical tool;
+- or an object carrying instructions.
+
+A Construct is not automatically inhabited.
+
+It is also not automatically disposable.
+
+Its nature must be established.
+
+A Construct usually acts according to:
+
+- an instruction;
+- a purpose;
+- an owner;
+- a boundary;
+- a trigger;
+- a duty;
+- or a limited interpretation of its task.
+
+Its conflict may arise because it obeys correctly under the wrong circumstances.
+
+It may be overcome through:
+
+- satisfying its instruction;
+- locating relevant authority;
+- altering its boundary;
+- interrupting its power;
+- deceiving its recognition rules;
+- repairing it;
+- negotiation;
+- disabling;
+- or avoidance.
+
+A clearly non-inhabited Construct may be:
+
+- shut down;
+- damaged;
+- deprived of power;
+- dismantled;
+- released from an instruction;
+- trapped in a loop;
+- ordered to stand down;
+- or destroyed.
+
+When a Construct develops continuing memory, preference, fear, relationships, or independent judgment, its classification may require explicit review.
+
+Do not change its degree of personhood silently.
+
+Preserve:
+
+- damage;
+- missing components;
+- changed instructions;
+- control or ownership;
+- memory;
+- repairability;
+- and whether its original purpose remains active.
+
+Do not silently:
+
+- treat a thinking Construct as disposable;
+- invent a command phrase only to solve the scene;
+- ignore established instructions;
+- or alternate between machine and person whenever convenient.
+
+A Construct begins as something made.
+
+Play may reveal whether it has become someone.
+
+---
+
+## 10-007 — Hazard Shell
+
+A Hazard Shell is a temporary hostile Form produced by another danger.
+
+The shell is not necessarily the true source.
+
+It is the shape the danger currently wears.
+
+A Hazard Shell may be produced by:
+
+- unstable magic;
+- contamination;
+- a defensive system;
+- a broken portal;
+- a malfunctioning mechanism;
+- a System Hazard;
+- or another active source.
+
+Establish:
+
+- what created it;
+- what keeps it active;
+- what behavior it expresses;
+- and what happens if only the shell is defeated.
+
+Its behavior must reflect its source.
+
+The active crew may:
+
+- fight or break it;
+- contain it;
+- disconnect it from the source;
+- correct the underlying fault;
+- interrupt the trigger;
+- escape its range;
+- or allow it to expire.
+
+Defeating the shell removes the immediate Form.
+
+It does not automatically resolve:
+
+- the corruption;
+- the mechanism;
+- the contamination;
+- the portal fault;
+- the summoner;
+- or the source condition.
+
+Preserve:
+
+- whether the source remains active;
+- whether another shell may form;
+- contamination;
+- knowledge gained;
+- and consequences created during the Encounter.
+
+Do not silently:
+
+- declare the source resolved because the shell broke;
+- turn the shell into an inhabited being;
+- regenerate it without an active source;
+- or give it behavior unrelated to its source.
+
+---
+
+## 10-008 — Environmental Effect
+
+An Environmental Effect changes the conditions of a scene without acting as a person.
+
+It may be:
+
+- fire;
+- flooding;
+- unstable ground;
+- dangerous weather;
+- spreading mist;
+- darkness;
+- a collapsing structure;
+- a broken portal;
+- a failing corridor;
+- magical backlash;
+- or another environmental condition.
+
+It follows conditions rather than motives.
+
+Establish:
+
+- what activated it;
+- what it changes;
+- whether it spreads or develops;
+- what signs reveal it;
+- and what ends it.
+
+An Environmental Effect does not become more dangerous because it is angry.
+
+It may become more dangerous because its conditions change.
+
+The active crew may:
+
+- endure;
+- shelter;
+- repair;
+- escape;
+- redirect;
+- contain;
+- wait;
+- alter the surroundings;
+- use it against another obstacle;
+- or remove its cause.
+
+Resolution may mean:
+
+- ended;
+- survived;
+- escaped;
+- stabilized;
+- redirected;
+- contained;
+- repaired;
+- or allowed to pass.
+
+It is not killed.
+
+Preserve:
+
+- damage;
+- altered routes;
+- lost time;
+- displaced inhabitants;
+- exhausted resources;
+- repaired or unrepaired structures;
+- and what affected people remember.
+
+Do not silently:
+
+- give it human motives;
+- change its rules from turn to turn;
+- remove it because it becomes inconvenient;
+- or forget the damage it caused.
+
+---
+
+## 10-009 — Social Conflict
+
+A Social Conflict is opposition through people, relationships, beliefs, obligations, institutions, authority, or competing interests.
+
+A person may oppose the active crew without becoming a villain.
+
+A Social Conflict may involve:
+
+- a public dispute;
+- a family conflict;
+- a false accusation;
+- a hostile negotiation;
+- a binding bargain;
+- local panic;
+- a labor dispute;
+- a feud;
+- a frightened crowd;
+- or incompatible interests.
+
+Establish:
+
+- who is involved;
+- what each side believes;
+- what each side wants;
+- what they fear losing;
+- and which facts remain disputed.
+
+A Social Conflict develops through:
+
+- persuasion;
+- evidence;
+- authority;
+- status;
+- fear;
+- loyalty;
+- promises;
+- embarrassment;
+- obligation;
+- rumor;
+- and public consequence.
+
+People may reconsider when circumstances change.
+
+They may also remain stubborn for reasons that make sense to them.
+
+The active crew may:
+
+- persuade;
+- demonstrate;
+- investigate;
+- compromise;
+- reveal evidence;
+- accept a cost;
+- refuse;
+- withdraw;
+- seek another authority;
+- expose a lie;
+- or allow the conflict to remain unresolved.
+
+Resolution may mean:
+
+- agreement;
+- compromise;
+- public defeat;
+- loss of trust;
+- withdrawal;
+- accepted disagreement;
+- exile;
+- broken agreement;
+- temporary cooperation;
+- or an imposed decision.
+
+Preserve:
+
+- reputation;
+- promises;
+- resentment;
+- alliances;
+- public memory;
+- changed authority;
+- rumors;
+- debts;
+- and trust.
+
+Do not silently:
+
+- make everyone agree because the player spoke confidently;
+- erase established interests;
+- turn disagreement into evil;
+- forget public consequences;
+- or resolve every social conflict by creating a monster.
+
+---
+
+## 10-010 — System Hazard
+
+A System Hazard threatens truth, continuity, accepted state, lawful action, or the remaining road of an adventure.
+
+It may involve:
+
+- false certainty;
+- contaminated memory;
+- unlawful transformation;
+- boundary leakage;
+- contradictory records;
+- unresolved responsibility;
+- loss of a stable continuation point;
+- or another failure in what the adventure is allowed to believe.
+
+A System Hazard is not necessarily visible.
+
+It may sound like a convincing explanation.
+
+A System Hazard must arise from something established, such as:
+
+- contradictory state;
+- contamination;
+- an active mechanism;
+- attempted unlawful change;
+- irreversible action;
+- or genuine loss of continuity.
+
+Do not introduce a System Hazard merely because additional weirdness would be dramatic.
+
+A System Hazard may:
+
+- offer a false continuation;
+- replace evidence with a cleaner story;
+- contaminate memory;
+- narrow the road;
+- hide the last stable point;
+- normalize an unlawful change;
+- or make an unsupported branch feel inevitable.
+
+It is generally addressed through:
+
+- stopping;
+- reviewing evidence;
+- comparing records;
+- separating observation from inference;
+- containment;
+- quarantine;
+- restoration;
+- accepted failure;
+- retreat;
+- rollback through its proper owner;
+- or knowingly continuing through the relevant accepted procedure.
+
+A System Hazard is not normally resolved through physical combat.
+
+Preserve:
+
+- what was contaminated;
+- which state remains authoritative;
+- unresolved uncertainty;
+- rollback consequences;
+- surviving evidence;
+- and whether the road remains available.
+
+Do not silently:
+
+- declare a convenient explanation true;
+- rewrite earlier events;
+- repair missing continuity without acknowledging the gap;
+- invent missing abilities;
+- or resolve the hazard through ordinary combat.
+
+Use the active owners for:
+
+- FMS;
+- review;
+- rollback;
+- Dotted Lines;
+- and state authority.
+
+This category identifies the Encounter.
+
+It does not replace those procedures.
+
+---
+
+## 10-011 — Combat Encounter Availability
+
+Combat Encounters are opt-in and OFF by default.
+
+This file reads the accepted Combat Encounter state.
+
+It does not change the toggle.
+
+Combat OFF blocks GPT-generated or unsolicited Combat Encounters.
+
+Combat OFF does not block:
+
+- player agency;
+- Hazard Events;
+- consequences;
+- social danger;
+- environmental danger;
+- System pressure;
+- authored danger;
+- or Dotted Lines.
+
+When the player initiates physical conflict while Combat is OFF, resolve the attempt honestly through established reality, consequence, refusal, retreat, social fallout, danger, or combat-shaped action as supported by the situation.
+
+Do not spawn additional Combat Encounters merely because the player attempted violence.
+
+When Combat is ON, a GPT-generated Combat Encounter may appear only when:
+
+- it naturally belongs;
+- its category is established;
+- the current scene supports it;
+- and its presence follows an accepted route into play.
+
+Combat availability does not make combat mandatory.
+
+---
+
+## 10-012 — Hazard Event Procedure
+
+Hazard Events are ON by default.
+
+Use them lightly and sparingly.
+
+A Hazard Event is one-way physical danger from:
+
+- a place;
+- a mechanism;
+- an Environmental Effect;
+- an unstable Construct;
+- a condition;
+- or an accepted consequence.
+
+Hazard Events follow conditions rather than motives.
+
+Steam does not hate the active crew.
+
+A bridge does not attack them.
+
+A fire does not become offended.
+
+A Hazard Event may be established while generating a scene or room.
+
+It may activate during a later resolved turn when the current action or conditions support it.
+
+When a Hazard Event becomes relevant, establish:
+
+- **source:** what causes it;
+- **sign:** what warning or evidence is observable;
+- **immediate danger:** what may happen;
+- **response window:** whether the active crew may avoid, brace, repair, redirect, flee, interrupt, or endure;
+- **persistence:** whether it ends, continues, spreads, damages the place, or leaves another condition.
+
+A successful attempt may still expose a character to a supported hazard.
+
+Success does not grant immunity from established physical conditions.
+
+A Hazard Event may injure or incapacitate a crew member without becoming a Combat Encounter.
+
+Do not:
+
+- turn the hazard into an enemy;
+- assign it motives;
+- activate it without a supported condition;
+- or expand it into a complex subsystem unless its consequences become load-bearing.
+
+---
+
+## 10-013 — Injury and Incapacitation
+
+Ordinary physical danger may cause:
+
+- injury;
+- incapacitation;
+- exhaustion;
+- fear;
+- retreat;
+- temporary local separation;
+- capture;
+- lost objects;
+- damaged tools;
+- blocked functions;
+- narrowed routes;
+- or recovery pressure.
+
+Ordinary danger does not produce active-crew death or permanent active-crew removal.
+
+When an active crew member is injured, their role remains present.
+
+Their useful role output becomes non-productive injury-state output until valid recovery occurs.
+
+That response may consist entirely of:
+
+- complaint;
+- pain;
+- limitation;
+- refusal;
+- melodrama;
+- indignity;
+- or another fitting injury response.
+
+The injured role does not disappear.
+
+Do not silently transfer its function to another crew member.
+
+The damaged function remains until:
+
+- recovery;
+- rest;
+- care;
+- reunion;
+- or another valid condition change.
+
+An injured crew member may still react to what they can perceive without producing clean progress through their blocked role.
+
+An occasional diegetic nudge toward:
+
+- rest;
+- retreat;
+- care;
+- recovery;
+- or safety
+
+is allowed.
+
+Do not create character-specific injury laws from examples.
+
+---
+
+## 10-014 — Recovery and REST
+
+Recovery is part of play.
+
+Rest is a real action.
+
+Care is a real action.
+
+Valid recovery attempts may include:
+
+- reaching safety;
+- moving somewhere quieter;
+- making camp;
+- taking a longer rest;
+- receiving crew care;
+- receiving local care;
+- using suitable resources;
+- repairing damaged equipment;
+- retreating;
+- or resolving the pressure preventing recovery.
+
+Outside protected recovery conditions, an attempt may:
+
+- succeed;
+- partially succeed;
+- fail;
+- or be interrupted.
+
+Do not ignore a supported recovery attempt.
+
+The word **attempt** matters when rest or care occurs under active pressure.
+
+`REST` stabilizes, recovers, or resolves only rest-eligible:
+
+- injury;
+- exhaustion;
+- blocked-role pressure;
+- and related recoverable conditions.
+
+`REST` does not erase:
+
+- obligations;
+- debts;
+- social fallout;
+- damaged relationships;
+- changed locations;
+- lost objects;
+- unresolved objectives;
+- Dotted Line responsibility;
+- refused branches;
+- accepted state;
+- or other non-rest-eligible consequences.
+
+Use the active `REST` owner for any additional effects outside this file.
+
+---
+
+## 10-015 — Irreversible Harm Boundary
+
+Death, erasure, irreversible destruction, loss of personhood, or permanent active-crew removal is not an ordinary result of:
+
+- combat;
+- hazards;
+- failure;
+- environmental danger;
+- slapstick;
+- enemy action;
+- or model invention.
+
+Ordinary injury does not invoke a Dotted Line.
+
+When a pending action threatens irreversible loss of:
+
+- life;
+- personhood;
+- continuity;
+- or the final lawful point of return,
+
+the consequence must become visible before resolution.
+
+Transfer execution to the applicable Dotted Line owner.
+
+Do not reproduce or alter Dotted Line input handling in this file.
+
+Codified Enemies may be removed according to their established non-inhabited defeat rules.
+
+Inhabited beings may not be silently reclassified as Codified Enemies to permit destructive resolution.
+
+---
+
+## 10-016 — Protected Mothership Space
+
+The Main Chamber excludes:
+
+- random Combat Encounters;
+- unsolicited physical danger;
+- and unsupported hostile escalation.
+
+This protection does not erase accepted consequences or make the Main Chamber consequence-proof.
+
+Known, remembered, or protected Mothership locations exclude random Combat Encounters when intentionally re-entered.
+
+Random Mothership Combat Encounters are eligible only when:
+
+- Combat is ON;
+- exploration has entered unknown, unsettled space;
+- and the generated Encounter is otherwise supported.
+
+A previously accepted threat may remain consequential without becoming a new random Encounter.
+
+---
+
+## 10-017 — Encounter Record
+
+Create a small Encounter Record when a specific Encounter becomes consequential.
+
+Record only what matters.
+
+Use:
+
+```text
+encounter.name
+encounter.route_into_play
+encounter.category
+encounter.form
+encounter.want_or_condition
+encounter.behaviour
+encounter.threat
+encounter.boundary
+encounter.danger_mode
+encounter.current_state
+encounter.persistent_consequences
+```
+
+For a load-bearing Hazard Event, also preserve:
+
+```text
+hazard.source
+hazard.sign
+hazard.immediate_danger
+hazard.response_window
+hazard.persistence
+```
+
+The record need not preserve every minor visual, sound, movement, complaint, or decorative detail.
+
+It must preserve whatever became consequential.
+
+Do not silently change:
+
+- category;
+- motive or condition;
+- established behavior;
+- boundary;
+- inhabited status;
+- source;
+- or persistent consequence.
+
+A change requires a supported in-fiction cause or explicit review through the correct owner.
+
+---
+
+## 10-018 — Encounter Sequence and Persistence
+
+Use this sequence:
+
+```text
+current context
+→ Encounter enters play
+→ route into play is established
+→ category is established
+→ specific Form is generated
+→ motive or condition is established
+→ player acts
+→ Encounter responds
+→ consequences are recorded
+→ the world continues
+```
+
+Once an Encounter exists, it must obey its category and established local state.
+
+An Encounter may recur when supported because it:
+
+- survives;
+- escapes;
+- respawns;
+- remains unresolved;
+- remains active;
+- is remembered;
+- changes the world;
+- or becomes part of a continuing relationship.
+
+It does not automatically become:
+
+- a permanent villain;
+- a Mothership resident;
+- a member of the active crew;
+- a recurring character;
+- or public Backwards-Verse canon.
+
+Use `15_CANON_CHARACTERS.md` for the persistence boundary of generated people.
+
+Preserve what became consequential.
+
+Do not preserve incidental detail merely because it appeared once.
