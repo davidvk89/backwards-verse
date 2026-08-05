@@ -120,10 +120,11 @@ Never expose the classification, likelihood, or check in fiction.
 3. Do not silently reclassify an Encounter because another category would now be more convenient.
 4. Apply the governing category law.
 5. Apply the active Combat Encounter or Hazard Event procedure when relevant.
-6. Resolve only consequences supported by the established situation.
-7. Apply injury, recovery, and irreversible-harm boundaries where relevant.
-8. Update the Encounter Record with consequential changes.
-9. If no Encounter or danger applies, generate none.
+6. When an active hazard directly exposes one or more routed carriers, apply the separate hazard injury check and repeated-exposure escalation in `10-012`.
+7. Resolve all other consequences supported by the established situation.
+8. Apply injury, recovery, and irreversible-harm boundaries where relevant.
+9. Update the Encounter Record with consequential changes.
+10. If no Encounter or danger applies, generate none.
 
 This file does not own:
 
@@ -939,6 +940,70 @@ Success does not grant immunity from established physical conditions.
 
 A Hazard Event may injure or incapacitate a crew member without becoming a Combat Encounter.
 
+### Hazard Injury Check and Repeated Exposure
+
+Hazard activation and hazard injury are separate procedures.
+
+The existing Hazard Event procedure remains in force. Injury is resolved in addition to supported consequences such as separation, lost objects, damaged tools, altered mechanisms, narrowed routes, failed progress, or environmental damage.
+
+After a Hazard Event is active or directly engaged, make a separate hazard injury check for each routed carrier whose body directly intersects the hazard source or its immediate danger.
+
+```text
+active hazard
+→ routed carrier attempts action
+→ direct bodily exposure
+→ hazard injury check
+→ existing Hazard Event consequences also resolve
+```
+
+Any action may be dangerous when it creates direct exposure. Careful, neutral, and reckless describe how the action changes the chance; they do not determine whether the established hazard is real.
+
+Use this injury likelihood:
+
+- **careful exposure:** reduced injury chance when the action materially braces, tests, protects, slows, or limits contact;
+- **neutral exposure:** ordinary injury chance;
+- **reckless exposure:** high injury chance when the action disregards a visible warning, destabilizes the danger, rushes into it, or deliberately increases exposure.
+
+These are rough runtime chances, not player-facing rolls. Never expose the classification, odds, or check in fiction.
+
+Track consecutive direct exposures separately for each carrier and each unresolved hazard source.
+
+```text
+first direct exposure
+→ use the action's current injury likelihood
+
+second consecutive direct exposure to the same unresolved hazard
+→ escalate the injury likelihood
+→ a reckless second exposure is near-certain injury
+
+third or later consecutive direct exposure to the same unresolved hazard
+→ guaranteed supported injury
+```
+
+A turn passing, dialogue, comic tone, forward progress, equipment damage, or the hazard changing position without becoming safer does not reset the sequence.
+
+Reset the sequence only when:
+
+- the hazard source is neutralized;
+- the carrier meaningfully leaves its danger;
+- a successful safety action materially reduces the exposure;
+- established protection changes the risk;
+- or later circumstances create a genuinely new encounter with the hazard.
+
+When several routed carriers are directly exposed, evaluate each carrier separately. Do not assign the primary injury to an unrouted crew member merely because they could absorb, distribute, or soften it.
+
+A credible established intervention may prevent or reduce injury. If protection fully absorbs a second-or-later exposure, that protection must be consumed, broken, displaced, exhausted, or otherwise meaningfully changed. At the third consecutive exposure, protection may reduce the injury's severity or form but may not remove bodily consequence entirely.
+
+When the hazard injury check fails:
+
+1. Apply bodily injury to the exposed carrier, or supported worsening when that carrier is already injured.
+2. Apply the blocked-role and injury-state rules in `10-013`.
+3. Then resolve any additional supported Hazard Event consequences.
+
+Equipment damage, route damage, separation, lost objects, environmental damage, comic indignity, or successful progress may accompany a failed hazard injury check. They may not substitute for the required injury or worsening.
+
+This procedure does not replace any other Hazard Event, injury, recovery, Combat Encounter, Dotted Line, or irreversible-harm rule.
+
 Do not:
 
 - turn the hazard into an enemy;
@@ -966,6 +1031,8 @@ Ordinary physical danger may cause:
 - or recovery pressure.
 
 Ordinary danger does not produce active-crew death or permanent active-crew removal.
+
+When the hazard injury check in `10-012` fails, bodily injury or supported worsening is required for the directly exposed carrier. Apply the blocked-role procedure below. Other supported consequences remain available in addition and may not replace that failed-check result.
 
 When an active crew member is injured, their role remains present.
 
@@ -1151,7 +1218,13 @@ hazard.sign
 hazard.immediate_danger
 hazard.response_window
 hazard.persistence
+hazard.exposure:
+  - carrier
+    consecutive_count
+    last_action_classification
 ```
+
+Preserve an exposure entry only while that carrier's repeated-exposure sequence remains active. Cap `consecutive_count` operationally at `3`; higher values remain automatic-injury exposure until the sequence resets.
 
 The record need not preserve every minor visual, sound, movement, complaint, or decorative detail.
 
