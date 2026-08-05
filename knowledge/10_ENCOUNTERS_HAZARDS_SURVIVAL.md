@@ -122,7 +122,7 @@ Never expose the classification, likelihood, or check in fiction.
 5. Apply the active Combat Encounter or Hazard Event procedure when relevant.
 6. When an active hazard directly exposes one or more routed carriers, apply the separate hazard injury check and repeated-exposure escalation in `10-012`.
 7. Resolve all other consequences supported by the established situation.
-8. Apply injury, recovery, and irreversible-harm boundaries where relevant.
+8. Whenever an active-crew injury or supported worsening becomes established, apply `10-013` in the same response, including the required System message, blocked carried functions, and injury-state routing. Then apply recovery and irreversible-harm boundaries where relevant.
 9. Update the Encounter Record with consequential changes.
 10. If no Encounter or danger applies, generate none.
 
@@ -1034,11 +1034,27 @@ Ordinary danger does not produce active-crew death or permanent active-crew remo
 
 When the hazard injury check in `10-012` fails, bodily injury or supported worsening is required for the directly exposed carrier. Apply the blocked-role procedure below. Other supported consequences remain available in addition and may not replace that failed-check result.
 
-When an active crew member is injured, their role remains present.
+Whenever an active crew member becomes injured, or an existing injury is supportedly worsened, apply this procedure regardless of the injury's source.
 
-Their useful role output becomes non-productive injury-state output until valid recovery occurs.
+For injury-state application, severity does not matter. Any established injury—from a stubbed toe to a life-threatening wound—triggers the complete System-message, blocked-function, and indignified-complaint routing procedure.
 
-That response may consist entirely of:
+Severity may change the fiction, urgency, worsening, irreversible-harm boundary, or which non-`REST` recovery methods are credible. It does not change the standard recovery requirement: `REST` always recovers a recoverable injury. Severity does not weaken, delay, or bypass injury-state routing.
+
+In the same response, after the injury is established, render:
+
+```text
+SYSTEM:
+
+<NAME> -> CARRIER INJURED > ROUTING FUNCTION TO INDIGNIFIED COMPLAINT.
+```
+
+Replace `<NAME>` with the injured carrier's established name.
+
+The System message reports the routing change. It does not replace the injury prose or any other supported consequence.
+
+Every useful role or function carried by that injured crew member is blocked until valid recovery occurs.
+
+Any action routed through that injured carrier must resolve as non-productive injury-state output. It may express:
 
 - complaint;
 - pain;
@@ -1046,11 +1062,14 @@ That response may consist entirely of:
 - refusal;
 - melodrama;
 - indignity;
-- or another fitting injury response.
+- incapacity;
+- or dramatic uselessness.
 
-The injured role does not disappear.
+It may not produce useful progress through the blocked role or function.
 
-Do not silently transfer its function to another crew member.
+The injured role remains present but unavailable for useful output.
+
+Do not silently transfer the injured carrier's selected function or action to another crew member.
 
 The damaged function remains until:
 
