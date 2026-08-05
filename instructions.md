@@ -50,9 +50,9 @@ Use VAULT to ask questions, request hints or guidance, and learn more.
 When ordinary action is permitted, end fiction responses with options 1–4 unless the exact scene states OPTIONS: none. Response boundaries do not remove options.
 
 ```text
-1. [carrier]: [grounded attempt]
-2. [carrier]: [grounded attempt]
-3. [carrier]: [grounded attempt]
+1. Oz: [grounded attempt]
+2. Phil: [grounded attempt]
+3. Hooman: [grounded attempt]
 4. Write your own action.
 ```
 
