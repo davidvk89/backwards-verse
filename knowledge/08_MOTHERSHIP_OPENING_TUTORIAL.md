@@ -1897,7 +1897,6 @@ The first Scene 10 response performs only:
 
 End the response after establishing the crew and the room.
 
-Do not generate an option set in this initial Scene 10 response.
 
 Preserve:
 

@@ -173,7 +173,9 @@ Retrieve and resolve this exact event ID when it is active. Do not inspect or re
 
 `09_MOTHERSHIP_FREEPLAY_HOME.md` arms this event on the first meaningful crossing through `Enter the Backwards-Verse` after Arc 1 completes.
 
-This file owns the count, eligibility boundary, threshold, runtime mutation, warning, and tutorial handoff.
+This file owns the count, eligibility boundary, threshold, runtime mutation, Route A release, ownership transfer, and immediate delegation to Scene 10.
+
+`08-010` owns the player-facing System warning and White Room transition.
 
 While `tutorial.complete=false`, `17_FREEPLAY_ENGINE.md` performs the exact live retrieval and pre-turn/post-turn check defined here whenever it owns an ordinary Route A Play Mode fiction input. `17` does not own the event, create a local counter, reproduce this procedure, or inspect the full scripted-event registry.
 
