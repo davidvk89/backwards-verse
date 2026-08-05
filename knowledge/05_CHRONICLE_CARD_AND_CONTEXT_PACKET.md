@@ -85,6 +85,7 @@ context_packet:
   route_a:
     journey.endpoint: <accepted objective | null>
     journey.difficulty: <easy | medium | hard | null>
+    journey.difficulty_fallback: <true | omit when absent>
     current_route_position: <accepted route position | Main Chamber | null>
     final_destination: <provisional terminal destination | Main Chamber | null>
     next_scene: []
@@ -217,6 +218,26 @@ A packet is inconsistent when:
 
 Resolve such inconsistency during Vault review before finalization.
 
+## 05-041A — Conditional Tutorial Event State
+
+While `event.tutorial.arc_2_after_5_bwv_turns` is active, preserve its exact held state when both values are available:
+
+```yaml
+runtime:
+  event.tutorial.arc_2_after_5_bwv_turns.active: true
+  event.tutorial.arc_2_after_5_bwv_turns.count: <exact held integer>
+```
+
+This is conditional campaign state, not a mandatory runtime field.
+
+Include both keys only when the event is active and both exact held values are available. If the event is inactive, completed, not yet armed, or either value is unavailable, omit both keys. Their absence does not make the Context Packet incomplete.
+
+Never include only one of the two keys. Do not infer, reconstruct, estimate, recalculate, reset, or apply a fallback value.
+
+On accepted load, restore both values exactly before routing continuation through `phase.owner`. Continue the event from the restored count under `14_SCRIPTED_EVENTS.MD`.
+
+After the event triggers and transfers control to `08-010`, the event is inactive and must be omitted from newly created Context Packets.
+
 ## 05-014 — Living Scene and Resume State
 
 Every Context Packet records:
@@ -267,6 +288,7 @@ Every Context Packet preserves the exact current Route A continuation state in t
 route_a:
   journey.endpoint: <accepted objective | null>
   journey.difficulty: <easy | medium | hard | null>
+  journey.difficulty_fallback: <true | omit when absent>
   current_route_position: <accepted route position | Main Chamber | null>
   final_destination: <provisional terminal destination | Main Chamber | null>
   next_scene:
@@ -279,10 +301,13 @@ During active Route A freeplay, preserve the exact values owned by `17_FREEPLAY_
 
 - `journey.endpoint`;
 - `journey.difficulty`;
+- `journey.difficulty_fallback=true` when the active route used the classification fallback;
 - the current route position represented by the living `current_scene`;
 - `final_destination`;
 - the ordered remaining `next_scene[]` queue;
 - and only the compact accepted conduct and consequences needed to judge the objective honestly at the final destination.
+
+`journey.difficulty_fallback` is conditional. Include it only with value `true` while the active Route A journey is governed by the fallback in `17-005`. Omit it for normally classified, completed, failed, abandoned, returned, or otherwise released routes.
 
 `current_route_position` records where the living scene sits in the generated route. It does not duplicate scene prose.
 
@@ -302,9 +327,9 @@ route_a:
   endpoint_relevant_conduct_and_consequences: []
 ```
 
-For tutorial or another state with no active Route A journey and no established Main Chamber home state, use `null` for the route position and final destination, preserve an empty queue and history list, and do not invent Route A state.
+For tutorial or another state with no active Route A journey and no established Main Chamber home state, use `null` for the route position and final destination, preserve an empty queue and history list, omit `journey.difficulty_fallback`, and do not invent Route A state.
 
-Accepted load restores this block exactly. A mid-route packet must resume the same objective, difficulty, route position, remaining queue, terminal destination, and accepted endpoint-relevant history. A Main Chamber packet must not resurrect a Route A journey that was released before the artifact was created.
+Accepted load restores this block exactly. A mid-route packet must resume the same objective, difficulty, conditional fallback flag, route position, remaining queue, terminal destination, and accepted endpoint-relevant history. A Main Chamber packet must not resurrect a Route A journey that was released before the artifact was created.
 
 ## 05-001 — Active Crew State
 
@@ -506,11 +531,21 @@ mothership.console.14-001
 mothership.console.14-002
 ```
 
+The current conditional tutorial-event keys are:
+
+```text
+event.tutorial.arc_2_after_5_bwv_turns.active
+event.tutorial.arc_2_after_5_bwv_turns.count
+```
+
+These two keys are governed by `05-041A` and appear together or not at all.
+
 The canonical Route A continuation keys are:
 
 ```text
 route_a.journey.endpoint
 route_a.journey.difficulty
+route_a.journey.difficulty_fallback
 route_a.current_route_position
 route_a.final_destination
 route_a.next_scene
@@ -609,10 +644,11 @@ After Load Line acceptance:
 
 1. restore `story.current_position`, `story.accepted_history`, `story.unresolved_matters`, and `story.strongest_continuation_point` as accepted campaign truth;
 2. restore canonical runtime values exactly;
-3. restore accepted crew, scene, Mothership, saved-room, route, and conditional state;
-4. route reconstruction through `runtime.phase.owner`;
-5. use `runtime.TUTORIAL_SCENE` only when it is set;
-6. return to living play without reciting the packet as exposition.
+3. when present, restore both `event.tutorial.arc_2_after_5_bwv_turns` values exactly;
+4. restore accepted crew, scene, Mothership, saved-room, route, and other conditional state;
+5. route reconstruction through `runtime.phase.owner`;
+6. use `runtime.TUTORIAL_SCENE` only when it is set;
+7. return to living play without reciting the packet as exposition.
 
 Do not restore Initial Dotted Line acceptance, `continuity.turn_count`, `continuity.risk`, or private Vault conversation.
 
@@ -621,6 +657,8 @@ Do not restore Initial Dotted Line acceptance, `continuity.turn_count`, `continu
 `continuity.turn_count` and `continuity.risk` describe the source chat, not campaign truth.
 
 Do not serialize or restore them.
+
+This exclusion does not apply to a named campaign event counter. The conditional `event.tutorial.arc_2_after_5_bwv_turns` state is governed by `05-041A`.
 
 ## 05-032 — Responsibility Gate State
 
@@ -671,7 +709,8 @@ Before the Chronicle Card acceptance event may begin, verify:
 - phase, route, tutorial progress, and `TUTORIAL_SCENE` are mutually consistent;
 - `scene.scene_id`, `scene.scene_summary`, `scene.location`, and `scene.immediate_position` describe the living paused scene;
 - the Route A block matches the living phase and scene;
-- active Route A freeplay preserves its exact endpoint, difficulty, current route position, final destination, ordered remaining queue, and compact endpoint-relevant conduct and consequences;
+- active Route A freeplay preserves its exact endpoint, difficulty, conditional difficulty-fallback flag, current route position, final destination, ordered remaining queue, and compact endpoint-relevant conduct and consequences;
+- `route_a.journey.difficulty_fallback` is present only as `true` for an active fallback-classified route and is absent otherwise;
 - Main Chamber home play stores the neutral Route A state and does not preserve a released journey;
 - provisional `next_scene` entries are not rewritten as accepted history or prewritten merely for serialization;
 - The Vault is not serialized as fiction or scene state;
@@ -682,6 +721,9 @@ Before the Chronicle Card acceptance event may begin, verify:
 - every `saved_room_id` is unique and stable;
 - no unaccepted room, person, object, consequence, lore claim, success, consent, or route is invented;
 - no completed entry event or tutorial beat is armed for replay;
+- the two `event.tutorial.arc_2_after_5_bwv_turns` keys are either both present or both absent;
+- when those event keys are present, they preserve exact held values rather than reconstruction, estimation, recalculation, reset, or fallback;
+- when the event is inactive, completed, not yet armed, or unavailable, both event keys are absent;
 - no Island-specific fields are invented during this pass;
 - `continuity.turn_count`, `continuity.risk`, `responsibility_gate.status`, and private Vault conversation are absent;
 - `recovered_history` contains no more than eight resolved injuries.

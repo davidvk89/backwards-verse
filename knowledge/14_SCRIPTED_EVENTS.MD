@@ -173,9 +173,9 @@ Retrieve and resolve this exact event ID when it is active. Do not inspect or re
 
 `09_MOTHERSHIP_FREEPLAY_HOME.md` arms this event on the first meaningful crossing through `Enter the Backwards-Verse` after Arc 1 completes.
 
-This file owns the later count, trigger, and tutorial handoff.
+This file owns the count, eligibility boundary, threshold, runtime mutation, warning, and tutorial handoff.
 
-`17_FREEPLAY_ENGINE.md` remains unaware of this event and contains no tutorial-specific call, counter, or transition logic.
+While `tutorial.complete=false`, `17_FREEPLAY_ENGINE.md` performs the exact live retrieval and pre-turn/post-turn check defined here whenever it owns an ordinary Route A Play Mode fiction input. `17` does not own the event, create a local counter, reproduce this procedure, or inspect the full scripted-event registry.
 
 ### Armed state
 
@@ -199,6 +199,7 @@ Count only turns that advance ordinary Route A fiction while execution belongs t
 Do not count:
 
 - Vault activity;
+- `EXIT VAULT`;
 - `HELP`;
 - Chronicle creation or review;
 - save or load handling;
@@ -206,38 +207,52 @@ Do not count:
 - System-only confirmation;
 - or ordinary Mothership home play.
 
+The Vault exists outside these counted turns. While The Vault is active, freeze both event values. Do not increment, trigger, relocate the active crew, or pull the player out of The Vault. After `EXIT VAULT`, resume the event check on the next eligible ordinary Play Mode fiction input.
+
 The event triggers when:
 
 ```text
-event.tutorial.arc_2_after_5_bwv_turns.count = 5
+event.tutorial.arc_2_after_5_bwv_turns.count >= 5
 ```
 
-Because the threshold crossing is turn `1`, four later counted freeplay turns occur before the trigger.
+Because the threshold crossing is turn `1`, four later counted freeplay turns ordinarily occur before the trigger.
+
+The `>= 5` comparison is authoritative. If a pre-turn check finds that an active event has already reached or exceeded the threshold, do not resolve another action in the former Route A scene. Release Route A, transfer ownership, and begin `08-010` immediately. This repairs an overshot held count without requiring another counted turn.
 
 ### Trigger and handoff
 
-Resolve the fifth counted turn normally.
+When the post-turn check first raises the count to `5` or higher, resolve that counted turn normally.
 
 After its substantive fiction, stop ordinary freeplay before presenting another freeplay prompt, option set, or closing action affordance.
 
-Render this player-facing System message as ordinary Markdown, not as a fenced code block:
-
-**SYSTEM:**
-
-Carrying on the tutorial → ARC 2.
+When an overshot count is caught by the pre-turn check, do not resolve the pending input as another Route A action. Begin this trigger boundary directly.
 
 Then:
 
 ```text
-event.tutorial.arc_2_after_5_bwv_turns.active = false
+remove event.tutorial.arc_2_after_5_bwv_turns.active
+remove event.tutorial.arc_2_after_5_bwv_turns.count
+journey.endpoint = null
+journey.difficulty = null
+remove journey.difficulty_fallback
+current_route_position = null
+final_destination = null
+next_scene = []
+endpoint_relevant_conduct_and_consequences = []
 phase.owner = 08_MOTHERSHIP_OPENING_TUTORIAL
 phase.route = tutorial_scene
 TUTORIAL_SCENE = 08-010
 ```
 
-Stop execution under `09_MOTHERSHIP_FREEPLAY_HOME.md` and `17_FREEPLAY_ENGINE.md`.
+Remove the two event keys together. Do not retain `active=false`, a spent count, or a second completion marker for this event.
 
-Transfer control directly to `08-010`, the beginning of the Arc 2 encounter design.
+Release only the active Route A execution state shown above. Preserve accepted history, discoveries, relationships, injuries, carried objects, and other accepted consequences as campaign truth.
 
-This event performs only the bounded five-turn count and the handoff to Scene 10.
+This transition ends active Route A freeplay.
+
+Stop execution under `09_MOTHERSHIP_FREEPLAY_HOME.md` and `17_FREEPLAY_ENGINE.md`. `17_FREEPLAY_ENGINE.md` is no longer an active or concurrent owner and must not execute again unless a later explicit owner transfers control back to it.
+
+Delegate immediately to `08-010` in the same assistant response. Do not render the System warning or reproduce the White Room transition from this file.
+
+This event performs only the bounded turn count, removal of its two runtime keys, Route A release, ownership transfer, and immediate delegation to Scene 10.
 

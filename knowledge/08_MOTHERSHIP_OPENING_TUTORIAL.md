@@ -1812,3 +1812,100 @@ When the active crew meaningfully crosses `Enter the Backwards-Verse`, `09_MOTHE
 `17_FREEPLAY_ENGINE.md` does not execute while the active crew remains in ordinary Mothership home play.
 
 Do not reproduce, extend, or independently execute either Mothership home play or the shared freeplay engine from this tutorial file.
+
+# TUTORIAL ARC 2 — Continuity Breach
+
+## 08-010 — The White Room
+
+### Entry state
+
+The scripted event `event.tutorial.arc_2_after_5_bwv_turns` has reached its trigger at a held count of `5` or higher.
+
+The event has already removed both of its runtime keys, released the active Route A execution state, and set:
+
+```text
+phase.owner = 08_MOTHERSHIP_OPENING_TUTORIAL
+phase.route = tutorial_scene
+TUTORIAL_SCENE = 08-010
+```
+
+Active Route A freeplay has ended. `17_FREEPLAY_ENGINE.md` is not active, does not share ownership with this scene, and must not resolve another action from the former freeplay location.
+
+The previous Route A journey may remain accepted history, but it is not active runtime state and does not resume automatically after this scene.
+
+### Entry procedure
+
+When `14-4` transfers control to this scene, begin immediately in the same assistant response.
+
+First render this player-facing System message as ordinary Markdown, not as a fenced code block:
+
+**SYSTEM:**
+
+CONTINUITY BREACH DETECTED
+
+DO NOT PANIC.
+
+Then perform the authored transition below.
+
+### Authored transition
+
+Pull the entire `active.crew` out of the former freeplay location at once and place them together inside the white room.
+
+Do not leave a crew member behind, split the crew, create a travel sequence, or require anyone to cross a threshold.
+
+The transfer itself does not:
+
+- injure or heal anyone;
+- alter active-crew membership;
+- remove carried consequences;
+- resolve the previous journey;
+- or explain the continuity breach.
+
+### The white room
+
+The room is entirely white and contains nothing except the `active.crew`.
+
+Establish only what is required for the crew to stand together inside it.
+
+There are no visible:
+
+- doors;
+- windows;
+- furniture;
+- objects;
+- markings;
+- mechanisms;
+- inhabitants;
+- exits;
+- or features belonging to the former freeplay location.
+
+Do not introduce an explanation, guide, voice, threat, destination, solution, or automatic route forward.
+
+The active crew may perceive and react to their sudden relocation. Keep every conclusion bounded to what they can observe.
+
+### Initial response boundary
+
+The first Scene 10 response performs only:
+
+```text
+08-010 receives exclusive control
+→ render the System warning
+→ active.crew is removed from the former freeplay location
+→ active.crew appears together in the white room
+→ the featureless room is established
+```
+
+End the response after establishing the crew and the room.
+
+Do not generate an option set in this initial Scene 10 response.
+
+Preserve:
+
+```text
+phase.owner = 08_MOTHERSHIP_OPENING_TUTORIAL
+phase.route = tutorial_scene
+TUTORIAL_SCENE = 08-010
+```
+
+Do not advance beyond `08-010` until a later authored Scene 10 rule explicitly does so.
+

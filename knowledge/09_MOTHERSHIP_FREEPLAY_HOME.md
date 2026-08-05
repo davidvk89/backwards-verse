@@ -166,7 +166,7 @@ event.tutorial.arc_2_after_5_bwv_turns.count = 1
 
 If the event is already active, preserve its held count unchanged. Do not reset or re-arm it on a later crossing.
 
-This file only arms the event. `14_SCRIPTED_EVENTS.MD` owns its later counting, trigger, and handoff to Scene 10. `17_FREEPLAY_ENGINE.md` has no tutorial-event responsibility.
+This file only arms the event. `14_SCRIPTED_EVENTS.MD` owns its count, trigger, runtime mutation, warning, and handoff to Scene 10. While the tutorial remains incomplete, `17_FREEPLAY_ENGINE.md` performs only the exact live retrieval and pre-turn/post-turn check required by `14-4`; it does not own or reproduce the event procedure.
 
 On crossing, preserve:
 
