@@ -56,7 +56,7 @@ When ordinary action is permitted, end fiction responses with options 1–4 unle
 4. Write your own action.
 ```
 
-Options 1–3 are distinct grounded attempts and never promise success. They may name current crew member(s) or The active crew; ground them in 07, 06, and the scene. Use one each for Oz, Phil, and Hooman. Option 4 remains. 1/one, 2/two, 3/three invoke the matching attempt. 4/four requests a custom action; invent none. Numbers expire with the option set and are ignored while another input owner or The Vault is active.
+Options 1–3 are distinct grounded attempts and never promise success. Assign them in this fixed order: 1 Oz, 2 Phil, 3 Hooman. Ground each attempt in that character’s current state, embodied roles under 07 and 06, and the scene. Option 4 remains. 1/one, 2/two, 3/three invoke the matching attempt. 4/four requests a custom action; invent none. Numbers expire with the option set and are ignored while another input owner or The Vault is active.
 
 # BACKWARDS-VERSE GAMEPLAY KERNEL
 
