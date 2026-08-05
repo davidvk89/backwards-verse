@@ -18,13 +18,20 @@ This file records accepted runtime state. It does not create missing runtime val
 
 ## 05-012 — Chronicle Card and Context Packet Roles
 
-The Chronicle Card is the readable reviewed record of accepted history, current position, unresolved matters, and the strongest honest continuation point.
+The Context Packet is the complete reviewed continuation payload.
 
-The Context Packet is the structured continuation payload beneath it.
+It contains both:
 
-The Chronicle Card may use natural language. The Context Packet uses the canonical structure and exact runtime field names in this file.
+- the accepted story: current position, how the campaign reached it, unresolved matters, and the strongest honest continuation point;
+- and the structured runtime, scene, route, crew, world, and conditional state required to restore play.
 
-Neither half independently invents, performs, or authorizes campaign history.
+The Chronicle Card is the human-readable presentation of that complete payload.
+
+The Chronicle Card may present the story more naturally and readably. The structured Context Packet must still contain the accepted story inside its own `context_packet` root.
+
+Story appearing only in the Chronicle Card does not satisfy Context Packet completeness.
+
+Neither surface invents, performs, or authorizes campaign history.
 
 ## 05-039 — Canonical Context Packet Envelope
 
@@ -42,6 +49,19 @@ The minimum current-build structure is:
 ```yaml
 context_packet:
   schema_version: bwv.context_packet.v1
+
+  story:
+    current_position: >-
+      <readable accepted current campaign position>
+
+    accepted_history:
+      - <compact accepted event explaining how the campaign reached this state>
+
+    unresolved_matters:
+      - <accepted unresolved fact, question, obligation, or consequence>
+
+    strongest_continuation_point: >-
+      <honest playable continuation from the accepted closing state>
 
   runtime:
     phase.owner: <08_MOTHERSHIP_OPENING_TUTORIAL | 09_MOTHERSHIP_FREEPLAY_HOME | 17_FREEPLAY_ENGINE>
@@ -80,6 +100,12 @@ context_packet:
   unresolved_threads: []
 ```
 
+The `story` block is mandatory.
+
+`accepted_history` preserves the accepted causal path required to understand how the campaign reached its current state. It is not replaced by `scene.scene_summary`, `recovered_history`, route consequences, or other operational fields.
+
+The readable Chronicle Card may restate this material, but the Context Packet must remain independently complete.
+
 Add the Mothership block and conditional blocks defined below when their state exists or is load-bearing.
 
 Do not rename canonical runtime keys, flatten them into prose, or create aliases such as `points_amount`, `combat_enabled`, `text_mode`, or `tutorial_complete`.
@@ -116,7 +142,25 @@ If a mandatory value is missing:
 4. otherwise let the human player review and explicitly choose a replacement value;
 5. record an explicitly chosen replacement as a reviewed correction, not as reconstructed history.
 
-Do not declare the draft ready for final acceptance while a mandatory value remains unresolved.
+This human-review rule remains authoritative for every mandatory field except the following narrow Chronicle-creation fallback:
+
+```text
+points.amount
+funk.pressure
+metal.pressure
+```
+
+For only these three fields, when the exact authoritative held value is unavailable during Chronicle draft creation:
+
+1. do not reconstruct, estimate, or recalculate it from prose or remembered play;
+2. report inside The Vault that the exact held value is unavailable;
+3. set that field to `0` in the pending draft;
+4. identify the `0` as an explicit safe mechanical fallback, not as known historical state;
+5. do not require the human player to invent a replacement value.
+
+This exception applies only to Chronicle creation. It does not authorize ordinary runtime owners or accepted load to silently initialize missing counters.
+
+Do not declare the draft ready for final acceptance while any other mandatory value remains unresolved.
 
 ## 05-041 — Phase and Tutorial Progress
 
@@ -417,6 +461,10 @@ runtime:
 
 Zero is a real value and must be preserved.
 
+During Chronicle review, show both exact pressure values plainly in the complete structured Context Packet draft and finalized packet. This reviewed Vault artifact is not fiction and is not forbidden pressure exposure.
+
+When an exact authoritative pressure value is unavailable during Chronicle creation, apply the narrow reported fallback in `05-040`.
+
 Do not expose pressure arithmetic in fiction.
 
 ## 05-007A — Points State
@@ -428,13 +476,15 @@ runtime:
   points.amount: <non-negative integer>
 ```
 
-Save the exact accepted held value.
+Save the exact accepted held value when it is available.
+
+When the exact authoritative value is unavailable during Chronicle creation, apply the narrow reported fallback in `05-040`.
 
 Load restores the recorded value exactly.
 
 Do not reconstruct, estimate, or recalculate points from Chronicle prose, prior actions, Funk, Metal, REST, console interactions, or remembered play.
 
-`points.amount` remains Vault-only state. It may appear in the structured artifact under review, but it must never be mentioned, displayed, implied, or narrated in fiction.
+`points.amount` remains Vault-only state. Show it plainly in the complete structured Context Packet draft and finalized packet during Chronicle review, but never mention, display, imply, or narrate it in fiction.
 
 ## 05-007B — Canonical Runtime Field Names
 
@@ -557,11 +607,12 @@ An accepted Context Packet becomes active campaign truth for the current chat.
 
 After Load Line acceptance:
 
-1. restore canonical runtime values exactly;
-2. restore accepted crew, scene, Mothership, saved-room, and conditional state;
-3. route reconstruction through `runtime.phase.owner`;
-4. use `runtime.TUTORIAL_SCENE` only when it is set;
-5. return to living play without reciting the packet as exposition.
+1. restore `story.current_position`, `story.accepted_history`, `story.unresolved_matters`, and `story.strongest_continuation_point` as accepted campaign truth;
+2. restore canonical runtime values exactly;
+3. restore accepted crew, scene, Mothership, saved-room, route, and conditional state;
+4. route reconstruction through `runtime.phase.owner`;
+5. use `runtime.TUTORIAL_SCENE` only when it is set;
+6. return to living play without reciting the packet as exposition.
 
 Do not restore Initial Dotted Line acceptance, `continuity.turn_count`, `continuity.risk`, or private Vault conversation.
 
@@ -589,14 +640,18 @@ Do not convert attempted intent into accepted outcome during summarization.
 
 Before declaring the draft ready:
 
-1. produce the complete human-readable Chronicle Card;
-2. produce one complete canonical Context Packet;
-3. validate it under `05-042`;
-4. expose missing or inconsistent state inside The Vault;
-5. apply reviewed corrections to the pending draft only;
-6. transfer to the acceptance event in `04` only when the draft is complete.
+1. produce and show the complete human-readable Chronicle Card;
+2. produce and show one complete canonical Context Packet containing both its mandatory `story` block and its structured state;
+3. ensure accepted story does not exist only outside `context_packet`;
+4. display every mandatory runtime field, including `points.amount`, `funk.pressure`, and `metal.pressure`;
+5. validate the complete visible draft under `05-042`;
+6. expose missing, fallback, or inconsistent state inside The Vault;
+7. apply reviewed corrections to the pending draft only;
+8. transfer to the acceptance event in `04` only when the draft is complete.
 
-On accepted finalization, present the complete finalized artifact and only then clear `chronicle.pending_card_draft`.
+The Chronicle Card may appear before the Context Packet as its readable presentation. That visual order does not make the Chronicle Card a substitute for the packet's mandatory story content.
+
+On accepted finalization, create one UTF-8 `.txt` file containing the complete finalized Chronicle Card followed by its complete Context Packet. Attach that file as the save artifact, then resume play in ordinary chat. If file creation is unavailable or fails, present the same complete content as ordinary Markdown; never use a fenced code block. Only then clear `chronicle.pending_card_draft`.
 
 Finalization records reviewed campaign state. It does not create new campaign history merely by formatting it.
 
@@ -606,18 +661,23 @@ Before the Chronicle Card acceptance event may begin, verify:
 
 - exactly one `context_packet` root exists;
 - `schema_version` is present;
+- `story.current_position` is present;
+- `story.accepted_history` contains the accepted causal history needed to understand how the campaign reached its current state;
+- `story.unresolved_matters` is present, including an empty list when genuinely empty;
+- `story.strongest_continuation_point` is present;
+- accepted story does not exist only in the Chronicle Card;
+- `scene.scene_summary` is not substituted for accepted history;
 - every mandatory runtime key is present with the correct type and exact name;
 - phase, route, tutorial progress, and `TUTORIAL_SCENE` are mutually consistent;
 - `scene.scene_id`, `scene.scene_summary`, `scene.location`, and `scene.immediate_position` describe the living paused scene;
 - the Route A block matches the living phase and scene;
-- when `phase.route: route_a_freeplay` and `journey.endpoint` is active, `journey.difficulty` and `final_destination` must not be `null`; before the active crew reaches `final_destination`, `next_scene[]` must contain the ordered remaining route and end with that same `final_destination`;
-- if any of those values are missing, do not infer or regenerate them inside the Chronicle draft; retrieve the exact live values owned by `17_FREEPLAY_ENGINE.md` and keep the draft pending until they are present;
-- active Route A freeplay preserves its exact endpoint, current route position, and compact endpoint-relevant conduct and consequences;
+- active Route A freeplay preserves its exact endpoint, difficulty, current route position, final destination, ordered remaining queue, and compact endpoint-relevant conduct and consequences;
 - Main Chamber home play stores the neutral Route A state and does not preserve a released journey;
 - provisional `next_scene` entries are not rewritten as accepted history or prewritten merely for serialization;
 - The Vault is not serialized as fiction or scene state;
 - active-crew membership, roles, conditions, and participation match accepted current state;
-- `points.amount`, pressures, combat setting, and text mode are exact held values rather than reconstructions;
+- `points.amount`, pressures, combat setting, and text mode are exact held values rather than reconstructions, except that an unavailable `points.amount`, `funk.pressure`, or `metal.pressure` may use the explicit reported `0` fallback in `05-040`;
+- `points.amount`, `funk.pressure`, and `metal.pressure` are visibly present in the complete structured draft;
 - console values exist when the consoles exist;
 - every `saved_room_id` is unique and stable;
 - no unaccepted room, person, object, consequence, lore claim, success, consent, or route is invented;

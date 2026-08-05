@@ -159,3 +159,85 @@ in a new chat.
 Proceed with caution.
 ```
 
+## 14-4 — Tutorial Arc 2 Continuation After Five Backwards-Verse Turns
+
+### Exact event ID
+
+```text
+event.tutorial.arc_2_after_5_bwv_turns
+```
+
+Retrieve and resolve this exact event ID when it is active. Do not inspect or retrieve the full scripted-event registry merely to locate this event.
+
+### Ownership boundary
+
+`09_MOTHERSHIP_FREEPLAY_HOME.md` arms this event on the first meaningful crossing through `Enter the Backwards-Verse` after Arc 1 completes.
+
+This file owns the later count, trigger, and tutorial handoff.
+
+`17_FREEPLAY_ENGINE.md` remains unaware of this event and contains no tutorial-specific call, counter, or transition logic.
+
+### Armed state
+
+The qualifying threshold crossing is already counted as turn `1`.
+
+The armed state is:
+
+```text
+event.tutorial.arc_2_after_5_bwv_turns.active = true
+event.tutorial.arc_2_after_5_bwv_turns.count = 1
+```
+
+Do not reset or re-arm the event on a later crossing.
+
+### Count boundary
+
+While the event is active, increment its count by `1` after each later resolved in-fiction Backwards-Verse freeplay turn.
+
+Count only turns that advance ordinary Route A fiction while execution belongs to `17_FREEPLAY_ENGINE.md`.
+
+Do not count:
+
+- Vault activity;
+- `HELP`;
+- Chronicle creation or review;
+- save or load handling;
+- invalid input;
+- System-only confirmation;
+- or ordinary Mothership home play.
+
+The event triggers when:
+
+```text
+event.tutorial.arc_2_after_5_bwv_turns.count = 5
+```
+
+Because the threshold crossing is turn `1`, four later counted freeplay turns occur before the trigger.
+
+### Trigger and handoff
+
+Resolve the fifth counted turn normally.
+
+After its substantive fiction, stop ordinary freeplay before presenting another freeplay prompt, option set, or closing action affordance.
+
+Render this player-facing System message as ordinary Markdown, not as a fenced code block:
+
+**SYSTEM:**
+
+Carrying on the tutorial → ARC 2.
+
+Then:
+
+```text
+event.tutorial.arc_2_after_5_bwv_turns.active = false
+phase.owner = 08_MOTHERSHIP_OPENING_TUTORIAL
+phase.route = tutorial_scene
+TUTORIAL_SCENE = 08-010
+```
+
+Stop execution under `09_MOTHERSHIP_FREEPLAY_HOME.md` and `17_FREEPLAY_ENGINE.md`.
+
+Transfer control directly to `08-010`, the beginning of the Arc 2 encounter design.
+
+This event performs only the bounded five-turn count and the handoff to Scene 10.
+

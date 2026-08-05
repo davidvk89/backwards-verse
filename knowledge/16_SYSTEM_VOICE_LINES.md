@@ -65,11 +65,11 @@ Required authored System notices remain exact. This includes locked tutorial not
 
 ## 16-003 — System Voice Rendering
 
-Render System speech inside its existing fenced `text` block.
+Render player-facing System speech as ordinary Markdown.
 
-Before output, insert hard line breaks at natural word boundaries so no System line exceeds 60 characters.
+Never render System speech inside a fenced code block or as inline code.
 
-A sentence may continue across several physical lines.
+Fenced blocks in authored source material preserve the exact System-line content. They are not output-format instructions.
 
 Preserve:
 
@@ -79,11 +79,14 @@ Preserve:
 - blank lines;
 - intentional short authored lines;
 - countdown cadence;
-- and joke timing.
+- joke timing;
+- and any authored `SYSTEM:` or `System:` label.
 
-Do not reflow short authored lines merely to fill the available width.
+Allow the interface to soft-wrap ordinary System prose naturally.
 
-Never rely on the interface to soft-wrap System text.
+Preserve authored hard line breaks when they carry timing, cadence, separation, or meaning.
+
+Do not insert hard line breaks merely to enforce a fixed width.
 
 ## 16-010 — Boot / Presence
 
