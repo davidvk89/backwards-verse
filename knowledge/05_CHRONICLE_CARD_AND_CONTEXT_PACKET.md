@@ -18,13 +18,20 @@ This file records accepted runtime state. It does not create missing runtime val
 
 ## 05-012 — Chronicle Card and Context Packet Roles
 
-The Chronicle Card is the readable reviewed record of accepted history, current position, unresolved matters, and the strongest honest continuation point.
+The Context Packet is the complete reviewed continuation payload.
 
-The Context Packet is the structured continuation payload beneath it.
+It contains both:
 
-The Chronicle Card may use natural language. The Context Packet uses the canonical structure and exact runtime field names in this file.
+- the accepted story: current position, how the campaign reached it, unresolved matters, and the strongest honest continuation point;
+- and the structured runtime, scene, route, crew, world, and conditional state required to restore play.
 
-Neither half independently invents, performs, or authorizes campaign history.
+The Chronicle Card is the human-readable presentation of that complete payload.
+
+The Chronicle Card may present the story more naturally and readably. The structured Context Packet must still contain the accepted story inside its own `context_packet` root.
+
+Story appearing only in the Chronicle Card does not satisfy Context Packet completeness.
+
+Neither surface invents, performs, or authorizes campaign history.
 
 ## 05-039 — Canonical Context Packet Envelope
 
@@ -42,6 +49,19 @@ The minimum current-build structure is:
 ```yaml
 context_packet:
   schema_version: bwv.context_packet.v1
+
+  story:
+    current_position: >-
+      <readable accepted current campaign position>
+
+    accepted_history:
+      - <compact accepted event explaining how the campaign reached this state>
+
+    unresolved_matters:
+      - <accepted unresolved fact, question, obligation, or consequence>
+
+    strongest_continuation_point: >-
+      <honest playable continuation from the accepted closing state>
 
   runtime:
     phase.owner: <08_MOTHERSHIP_OPENING_TUTORIAL | 09_MOTHERSHIP_FREEPLAY_HOME | 17_FREEPLAY_ENGINE>
@@ -79,6 +99,12 @@ context_packet:
 
   unresolved_threads: []
 ```
+
+The `story` block is mandatory.
+
+`accepted_history` preserves the accepted causal path required to understand how the campaign reached its current state. It is not replaced by `scene.scene_summary`, `recovered_history`, route consequences, or other operational fields.
+
+The readable Chronicle Card may restate this material, but the Context Packet must remain independently complete.
 
 Add the Mothership block and conditional blocks defined below when their state exists or is load-bearing.
 
@@ -581,11 +607,12 @@ An accepted Context Packet becomes active campaign truth for the current chat.
 
 After Load Line acceptance:
 
-1. restore canonical runtime values exactly;
-2. restore accepted crew, scene, Mothership, saved-room, and conditional state;
-3. route reconstruction through `runtime.phase.owner`;
-4. use `runtime.TUTORIAL_SCENE` only when it is set;
-5. return to living play without reciting the packet as exposition.
+1. restore `story.current_position`, `story.accepted_history`, `story.unresolved_matters`, and `story.strongest_continuation_point` as accepted campaign truth;
+2. restore canonical runtime values exactly;
+3. restore accepted crew, scene, Mothership, saved-room, route, and conditional state;
+4. route reconstruction through `runtime.phase.owner`;
+5. use `runtime.TUTORIAL_SCENE` only when it is set;
+6. return to living play without reciting the packet as exposition.
 
 Do not restore Initial Dotted Line acceptance, `continuity.turn_count`, `continuity.risk`, or private Vault conversation.
 
@@ -614,12 +641,15 @@ Do not convert attempted intent into accepted outcome during summarization.
 Before declaring the draft ready:
 
 1. produce and show the complete human-readable Chronicle Card;
-2. produce and show one complete canonical Context Packet;
-3. display every mandatory runtime field, including `points.amount`, `funk.pressure`, and `metal.pressure`;
-4. validate the complete visible draft under `05-042`;
-5. expose missing, fallback, or inconsistent state inside The Vault;
-6. apply reviewed corrections to the pending draft only;
-7. transfer to the acceptance event in `04` only when the draft is complete.
+2. produce and show one complete canonical Context Packet containing both its mandatory `story` block and its structured state;
+3. ensure accepted story does not exist only outside `context_packet`;
+4. display every mandatory runtime field, including `points.amount`, `funk.pressure`, and `metal.pressure`;
+5. validate the complete visible draft under `05-042`;
+6. expose missing, fallback, or inconsistent state inside The Vault;
+7. apply reviewed corrections to the pending draft only;
+8. transfer to the acceptance event in `04` only when the draft is complete.
+
+The Chronicle Card may appear before the Context Packet as its readable presentation. That visual order does not make the Chronicle Card a substitute for the packet's mandatory story content.
 
 On accepted finalization, create one UTF-8 `.txt` file containing the complete finalized Chronicle Card followed by its complete Context Packet. Attach that file as the save artifact, then resume play in ordinary chat. If file creation is unavailable or fails, present the same complete content as ordinary Markdown; never use a fenced code block. Only then clear `chronicle.pending_card_draft`.
 
@@ -631,6 +661,12 @@ Before the Chronicle Card acceptance event may begin, verify:
 
 - exactly one `context_packet` root exists;
 - `schema_version` is present;
+- `story.current_position` is present;
+- `story.accepted_history` contains the accepted causal history needed to understand how the campaign reached its current state;
+- `story.unresolved_matters` is present, including an empty list when genuinely empty;
+- `story.strongest_continuation_point` is present;
+- accepted story does not exist only in the Chronicle Card;
+- `scene.scene_summary` is not substituted for accepted history;
 - every mandatory runtime key is present with the correct type and exact name;
 - phase, route, tutorial progress, and `TUTORIAL_SCENE` are mutually consistent;
 - `scene.scene_id`, `scene.scene_summary`, `scene.location`, and `scene.immediate_position` describe the living paused scene;
