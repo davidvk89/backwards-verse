@@ -141,7 +141,9 @@ Fresh accepted game initialization in `instructions.md` creates all three values
 
 After play has begun, do not silently initialize a missing value. Preserve the other accepted state and surface the missing held value during Vault or Chronicle review. Do not reconstruct it from prose or remembered turns.
 
-Accepted load restores the recorded values exactly; a missing mandatory value is a continuation defect, not permission to substitute `0`.
+During Chronicle creation only, `05_CHRONICLE_CARD_AND_CONTEXT_PACKET.md` owns one narrow exception: when the exact authoritative value of `points.amount`, `funk.pressure`, or `metal.pressure` is unavailable, it reports that loss and records `0` as an explicit safe mechanical fallback. This is not reconstructed history and does not authorize ordinary runtime initialization.
+
+Accepted load restores the recorded values exactly; a mandatory counter omitted from supplied continuation material remains a continuation defect and is not permission to silently substitute `0` during load.
 
 No value may fall below `0`.
 
@@ -321,11 +323,13 @@ Do not describe:
 - calculations or modifiers;
 - or the point cost of `REST`.
 
-Inside The Vault, reveal `points.amount` only when the player asks about points, score, progression, or relevant hidden state.
+Inside The Vault, reveal `points.amount` when the player asks about points, score, progression, or relevant hidden state, and always show it in a complete Chronicle Card and Context Packet draft or finalized packet.
+
+During Chronicle review, also show the exact held `funk.pressure` and `metal.pressure` values in the complete structured packet. When `05` applies its narrow fallback, show the fallback `0` and disclose that the authoritative value was unavailable.
 
 Entering or leaving The Vault does not alter points or pressure.
 
-Pressure values, threshold arithmetic, and internal classification must not be explained as meters or calculations inside fiction.
+Pressure values, threshold arithmetic, and internal classification must not be explained as meters or calculations inside fiction. Chronicle review visibility does not broaden this fiction boundary.
 
 Funk, Metal, Silence, route availability, consequences, and character reactions must be expressed through the lived reality.
 

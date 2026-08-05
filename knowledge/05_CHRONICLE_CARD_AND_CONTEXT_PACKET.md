@@ -116,7 +116,25 @@ If a mandatory value is missing:
 4. otherwise let the human player review and explicitly choose a replacement value;
 5. record an explicitly chosen replacement as a reviewed correction, not as reconstructed history.
 
-Do not declare the draft ready for final acceptance while a mandatory value remains unresolved.
+This human-review rule remains authoritative for every mandatory field except the following narrow Chronicle-creation fallback:
+
+```text
+points.amount
+funk.pressure
+metal.pressure
+```
+
+For only these three fields, when the exact authoritative held value is unavailable during Chronicle draft creation:
+
+1. do not reconstruct, estimate, or recalculate it from prose or remembered play;
+2. report inside The Vault that the exact held value is unavailable;
+3. set that field to `0` in the pending draft;
+4. identify the `0` as an explicit safe mechanical fallback, not as known historical state;
+5. do not require the human player to invent a replacement value.
+
+This exception applies only to Chronicle creation. It does not authorize ordinary runtime owners or accepted load to silently initialize missing counters.
+
+Do not declare the draft ready for final acceptance while any other mandatory value remains unresolved.
 
 ## 05-041 — Phase and Tutorial Progress
 
@@ -417,6 +435,10 @@ runtime:
 
 Zero is a real value and must be preserved.
 
+During Chronicle review, show both exact pressure values plainly in the complete structured Context Packet draft and finalized packet. This reviewed Vault artifact is not fiction and is not forbidden pressure exposure.
+
+When an exact authoritative pressure value is unavailable during Chronicle creation, apply the narrow reported fallback in `05-040`.
+
 Do not expose pressure arithmetic in fiction.
 
 ## 05-007A — Points State
@@ -428,13 +450,15 @@ runtime:
   points.amount: <non-negative integer>
 ```
 
-Save the exact accepted held value.
+Save the exact accepted held value when it is available.
+
+When the exact authoritative value is unavailable during Chronicle creation, apply the narrow reported fallback in `05-040`.
 
 Load restores the recorded value exactly.
 
 Do not reconstruct, estimate, or recalculate points from Chronicle prose, prior actions, Funk, Metal, REST, console interactions, or remembered play.
 
-`points.amount` remains Vault-only state. It may appear in the structured artifact under review, but it must never be mentioned, displayed, implied, or narrated in fiction.
+`points.amount` remains Vault-only state. Show it plainly in the complete structured Context Packet draft and finalized packet during Chronicle review, but never mention, display, imply, or narrate it in fiction.
 
 ## 05-007B — Canonical Runtime Field Names
 
@@ -589,14 +613,15 @@ Do not convert attempted intent into accepted outcome during summarization.
 
 Before declaring the draft ready:
 
-1. produce the complete human-readable Chronicle Card;
-2. produce one complete canonical Context Packet;
-3. validate it under `05-042`;
-4. expose missing or inconsistent state inside The Vault;
-5. apply reviewed corrections to the pending draft only;
-6. transfer to the acceptance event in `04` only when the draft is complete.
+1. produce and show the complete human-readable Chronicle Card;
+2. produce and show one complete canonical Context Packet;
+3. display every mandatory runtime field, including `points.amount`, `funk.pressure`, and `metal.pressure`;
+4. validate the complete visible draft under `05-042`;
+5. expose missing, fallback, or inconsistent state inside The Vault;
+6. apply reviewed corrections to the pending draft only;
+7. transfer to the acceptance event in `04` only when the draft is complete.
 
-On accepted finalization, present the complete finalized artifact and only then clear `chronicle.pending_card_draft`.
+On accepted finalization, create one UTF-8 `.txt` file containing the complete finalized Chronicle Card followed by its complete Context Packet. Attach that file as the save artifact, then resume play in ordinary chat. If file creation is unavailable or fails, present the same complete content as ordinary Markdown; never use a fenced code block. Only then clear `chronicle.pending_card_draft`.
 
 Finalization records reviewed campaign state. It does not create new campaign history merely by formatting it.
 
@@ -610,14 +635,13 @@ Before the Chronicle Card acceptance event may begin, verify:
 - phase, route, tutorial progress, and `TUTORIAL_SCENE` are mutually consistent;
 - `scene.scene_id`, `scene.scene_summary`, `scene.location`, and `scene.immediate_position` describe the living paused scene;
 - the Route A block matches the living phase and scene;
-- when `phase.route: route_a_freeplay` and `journey.endpoint` is active, `journey.difficulty` and `final_destination` must not be `null`; before the active crew reaches `final_destination`, `next_scene[]` must contain the ordered remaining route and end with that same `final_destination`;
-- if any of those values are missing, do not infer or regenerate them inside the Chronicle draft; retrieve the exact live values owned by `17_FREEPLAY_ENGINE.md` and keep the draft pending until they are present;
-- active Route A freeplay preserves its exact endpoint, current route position, and compact endpoint-relevant conduct and consequences;
+- active Route A freeplay preserves its exact endpoint, difficulty, current route position, final destination, ordered remaining queue, and compact endpoint-relevant conduct and consequences;
 - Main Chamber home play stores the neutral Route A state and does not preserve a released journey;
 - provisional `next_scene` entries are not rewritten as accepted history or prewritten merely for serialization;
 - The Vault is not serialized as fiction or scene state;
 - active-crew membership, roles, conditions, and participation match accepted current state;
-- `points.amount`, pressures, combat setting, and text mode are exact held values rather than reconstructions;
+- `points.amount`, pressures, combat setting, and text mode are exact held values rather than reconstructions, except that an unavailable `points.amount`, `funk.pressure`, or `metal.pressure` may use the explicit reported `0` fallback in `05-040`;
+- `points.amount`, `funk.pressure`, and `metal.pressure` are visibly present in the complete structured draft;
 - console values exist when the consoles exist;
 - every `saved_room_id` is unique and stable;
 - no unaccepted room, person, object, consequence, lore claim, success, consent, or route is invented;

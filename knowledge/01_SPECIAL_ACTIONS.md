@@ -373,7 +373,11 @@ Use the actual story progression available in context.
 
 ### `CREATE CHRONICLE CARD`
 
-These are two accepted forms of the same player-owned Vault action.
+### `SAVE GAME`
+
+These are three accepted forms of the same player-owned Vault action.
+
+`SAVE GAME` is an exact alias for `CREATE CC`. It does not create a separate save system, hidden snapshot, or automatic checkpoint.
 
 They prepare a Chronicle Card and Context Packet for continuation.
 
@@ -396,9 +400,11 @@ Do not automatically turn every scene detail into save data.
 
 Do not silently finalize the first draft.
 
-Show the draft, allow corrections, and finalize it only after the player clearly accepts the result.
+Show the complete Chronicle Card and complete Context Packet as the review draft, allow corrections, and finalize them only after the player clearly accepts the result.
 
-Before declaring the draft ready, consult `05_CHRONICLE_CARD_AND_CONTEXT_PACKET.md`, use its canonical packet structure, preserve exact held runtime values, and complete its pre-finalization validation. Missing mandatory state must be reviewed rather than initialized or reconstructed.
+Do not conceal mandatory runtime fields from the draft. Show `points.amount`, `funk.pressure`, and `metal.pressure` plainly inside the structured Context Packet under review.
+
+Before declaring the draft ready, consult `05_CHRONICLE_CARD_AND_CONTEXT_PACKET.md`, use its canonical packet structure, preserve exact held runtime values, and complete its pre-finalization validation. Missing mandatory state must be reviewed rather than initialized or reconstructed, except for the exact three-counter Chronicle fallback owned by `05`.
 
 When the complete validated draft is declared ready, use the Chronicle Card acceptance event in `04_PLAY_MODES_VAULT_DOTTED_LINE.md`. Acceptance must present the complete finalized Chronicle Card and Context Packet; a confirmation alone is not the finished record.
 
@@ -605,6 +611,7 @@ Do not invent missing save material, adventures, rooms, or accepted facts.
 | `RETURN TO ADVENTURE` | Resume a valid unfinished Island Adventure from the awake Portal Room |
 | `CREATE CC` | Draft a player-held continuation record in The Vault |
 | `CREATE CHRONICLE CARD` | Full-name form of `CREATE CC` |
+| `SAVE GAME` | Exact alias for `CREATE CC` |
 | `LOAD GAME` | Review and import player-held continuation material in The Vault |
 | `COMBAT ON` | Permit supported Combat Encounters |
 | `COMBAT OFF` | Prevent unsolicited Combat Encounters |

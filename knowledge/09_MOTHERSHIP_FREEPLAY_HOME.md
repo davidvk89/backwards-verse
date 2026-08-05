@@ -139,6 +139,35 @@ Approaching, inspecting, discussing, testing, or remaining near the threshold re
 
 Route A begins only when the active crew meaningfully crosses the threshold.
 
+### Between-arc tutorial event arm
+
+On the first meaningful crossing after Arc 1 completes, arm only the exact scripted event:
+
+```text
+event.tutorial.arc_2_after_5_bwv_turns
+```
+
+Use the event definition under `14-4` in `14_SCRIPTED_EVENTS.MD`. Do not inspect or retrieve the full scripted-event registry when this exact event is the required target.
+
+Arm it only when:
+
+```text
+tutorial.arc_1_complete = true
+tutorial.arc_2_complete = false
+event.tutorial.arc_2_after_5_bwv_turns.active != true
+```
+
+The qualifying threshold crossing is counted as turn `1`. Set:
+
+```text
+event.tutorial.arc_2_after_5_bwv_turns.active = true
+event.tutorial.arc_2_after_5_bwv_turns.count = 1
+```
+
+If the event is already active, preserve its held count unchanged. Do not reset or re-arm it on a later crossing.
+
+This file only arms the event. `14_SCRIPTED_EVENTS.MD` owns its later counting, trigger, and handoff to Scene 10. `17_FREEPLAY_ENGINE.md` has no tutorial-event responsibility.
+
 On crossing, preserve:
 
 - the exact `active.crew`;
