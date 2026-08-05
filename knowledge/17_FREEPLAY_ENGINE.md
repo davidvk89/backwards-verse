@@ -712,16 +712,19 @@ Before resolving an eligible ordinary Route A Play Mode fiction input:
 1. retrieve the exact event ID;
 2. if it is absent or not active, continue ordinary execution;
 3. if it is active and its held count is below `5`, continue ordinary execution;
-4. if it is active and its held count is `5` or higher, delegate immediately to `14-4` and do not resolve another action in the former Route A scene.
+4. if it is active and its held count is `5` or higher, tail-delegate immediately to the complete atomic Scene 10 hijack in `14-4` and do not resolve another action in the former Route A scene.
 
 ### Post-turn check
 
 After a later eligible Route A fiction turn has resolved, turn and scene state have been promoted, and `12` has been applied exactly once:
 
 1. retrieve the exact event ID again;
-2. if it is active, delegate the count increment, `>= 5` comparison, runtime-key removal, Route A release, ownership transfer, and immediate Scene 10 delegation entirely to `14-4`;
-3. if `14-4` transfers ownership, stop this engine before route-position evaluation, options, or another closing affordance;
-4. otherwise continue the ordinary freeplay loop.
+2. if it is active, delegate the count increment and `>= 5` comparison to `14-4`;
+3. if the updated count remains below `5`, return to this engine and continue the ordinary freeplay loop;
+4. if `14-4` transfers ownership, the delegation becomes a mandatory tail call into its complete atomic Scene 10 hijack; this engine becomes inactive immediately and must not perform route-position evaluation, destination resolution, options, or another closing affordance;
+5. stopping this engine does not end the assistant response: `14-4` must complete runtime-key removal, Route A release, ownership transfer, the System warning, full-crew relocation, and White Room establishment before the response may end.
+
+After the event reaches threshold, do not return to this engine and do not interpret the ownership transfer itself as permission to stop the response early.
 
 The exclusions and Vault freeze in `14-4` remain authoritative. `VAULT`, Vault activity, and `EXIT VAULT` do not execute this turn check or increment the event. After `EXIT VAULT`, the next eligible ordinary Route A fiction input runs the pre-turn check before any former-scene action resolves.
 
@@ -730,7 +733,8 @@ This engine must not:
 - create a local tutorial counter;
 - mutate the event independently;
 - retain either event key after `14-4` removes them;
-- reproduce the warning, Route A release, or Scene 10 transition independently;
+- reproduce the warning, Route A release, crew relocation, or White Room transition independently;
+- produce former-scene options after ownership transfers;
 - or re-arm the event.
 
 ## 17-012 — Traceable Continuity and Anti-Reset Rules

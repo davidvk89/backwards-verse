@@ -1817,11 +1817,11 @@ Do not reproduce, extend, or independently execute either Mothership home play o
 
 ## 08-010 — The White Room
 
-### Entry state
+### Ownership and entry state
 
 The scripted event `event.tutorial.arc_2_after_5_bwv_turns` has reached its trigger at a held count of `5` or higher.
 
-The event has already removed both of its runtime keys, released the active Route A execution state, and set:
+`14-4` performs the one-time atomic Scene 10 hijack inside the same assistant response that detects the trigger. It has already removed both event keys, released the active Route A execution state, and set:
 
 ```text
 phase.owner = 08_MOTHERSHIP_OPENING_TUTORIAL
@@ -1829,15 +1829,17 @@ phase.route = tutorial_scene
 TUTORIAL_SCENE = 08-010
 ```
 
-Active Route A freeplay has ended. `17_FREEPLAY_ENGINE.md` is not active, does not share ownership with this scene, and must not resolve another action from the former freeplay location.
+This file owns the White Room as the living authored scene from the moment those fields are set. `14-4` is only the one-time entry executor; it does not retain scene ownership after the room is established.
+
+Active Route A freeplay has ended. `09_MOTHERSHIP_FREEPLAY_HOME.md` and `17_FREEPLAY_ENGINE.md` are inactive, do not share ownership with this scene, and must not resolve dialogue, reactions, consequences, options, or another action from the former freeplay location.
 
 The previous Route A journey may remain accepted history, but it is not active runtime state and does not resume automatically after this scene.
 
-### Entry procedure
+Do not wait for another player input to begin this scene. Do not replay the warning or relocation on a later input or accepted load when the White Room is already the living scene.
 
-When `14-4` transfers control to this scene, begin immediately in the same assistant response.
+### One-time atomic entry content
 
-First render this player-facing System message as ordinary Markdown, not as a fenced code block:
+As the mandatory final part of the triggering assistant response, `14-4` first renders this player-facing System message as ordinary Markdown, not as a fenced code block:
 
 **SYSTEM:**
 
@@ -1845,13 +1847,13 @@ CONTINUITY BREACH DETECTED
 
 DO NOT PANIC.
 
-Then perform the authored transition below.
+It then performs the authored transition below without returning control to the former scene.
 
 ### Authored transition
 
 Pull the entire `active.crew` out of the former freeplay location at once and place them together inside the white room.
 
-Do not leave a crew member behind, split the crew, create a travel sequence, or require anyone to cross a threshold.
+Do not leave a crew member behind, split the crew, create a travel sequence, require anyone to cross a threshold, or let the former location react to the transfer.
 
 The transfer itself does not:
 
@@ -1885,18 +1887,22 @@ The active crew may perceive and react to their sudden relocation. Keep every co
 
 ### Initial response boundary
 
-The first Scene 10 response performs only:
+The triggering response completes this exact sequence:
 
 ```text
-08-010 receives exclusive control
+fifth counted Route A turn resolves
+→ 14-4 takes over the remainder of the response
+→ Route A execution state is released
+→ 08-010 becomes the exclusive fiction owner
 → render the System warning
 → active.crew is removed from the former freeplay location
 → active.crew appears together in the white room
 → the featureless room is established
 ```
 
-End the response after establishing the crew and the room.
+End the authored Scene 10 entry prose after establishing the crew and the room.
 
+This scene does not state `OPTIONS: none`. When ordinary action is permitted, the standard 1–4 options rule in Instructions still applies. Any options must arise only from the established White Room and must not preserve or offer affordances from the former Route A scene.
 
 Preserve:
 
@@ -1907,4 +1913,3 @@ TUTORIAL_SCENE = 08-010
 ```
 
 Do not advance beyond `08-010` until a later authored Scene 10 rule explicitly does so.
-
