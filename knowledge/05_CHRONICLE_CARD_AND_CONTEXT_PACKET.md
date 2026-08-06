@@ -98,10 +98,22 @@ context_packet:
         condition: <current condition>
         participation: <active | separated | unavailable>
 
+  personifications:  # conditional; omit when none are accepted
+    - name: <stable accepted name>
+      embodied_roles: [<accepted canonical roles>]
+      originating_function: <accepted originating function>
+      mantle: <accepted mantle>
+      scope: <accepted bounded scope>
+      personality: <minimum accepted identity, voice, and cares>
+      presence: <Mothership or current accepted location>
+      active_crew_member: <true | false>
+
   unresolved_threads: []
 ```
 
 The `story` block is mandatory.
+
+The `personifications` block shown in the envelope is conditional. Include it when at least one accepted personification exists and omit it otherwise, as defined in `05-001A`.
 
 `accepted_history` preserves the accepted causal path required to understand how the campaign reached its current state. It is not replaced by `scene.scene_summary`, `recovered_history`, route consequences, or other operational fields.
 
@@ -350,6 +362,44 @@ Add current location, separation detail, injury, damaged or blocked function, ca
 
 Do not add a resident, guest, local participant, accepted personification, or generated person to `active_crew` unless current `active.crew` actually contains them.
 
+## 05-001A — Accepted Personification State
+
+When at least one accepted personification exists, every Context Packet includes the separate top-level `personifications` collection.
+
+It preserves every accepted personification, including a character who is quietly aboard the Mothership and not currently in `active.crew`.
+
+Each entry records at minimum:
+
+```yaml
+- name: <stable accepted name>
+  embodied_roles: [<accepted canonical roles>]
+  originating_function: <accepted originating function>
+  mantle: <accepted mantle>
+  scope: <accepted bounded scope>
+  personality: <minimum accepted identity, voice, and cares>
+  presence: <Mothership or current accepted location>
+  active_crew_member: <true | false>
+```
+
+Use the accepted V1 proposal values from `06_ROLE_ROUTING_AND_CARRIERS.md`. Do not broaden a role, function, mantle, scope, competence, personality, relationship, or presence during serialization.
+
+`personifications` preserves family continuity. `active_crew.members` continues to represent only current active-crew membership.
+
+The same accepted personification may therefore appear in both collections only when `active_crew_member=true` and current `active.crew` actually contains them.
+
+When no accepted personification exists, omit `personifications`. Do not create an empty placeholder merely to satisfy the schema example.
+
+On load, restore in this order:
+
+```text
+accepted personifications and family continuity
+→ each personification's presence or reachability
+→ current active.crew membership
+→ shared-role Best Friends state
+```
+
+Loading an inactive personification must not automatically add them to `active.crew`.
+
 ## 05-002 — Function in Motion
 
 Function-in-motion may appear when it is required to continue the current attempt, scene, pressure, or recovery state.
@@ -566,11 +616,13 @@ Separate accepted knowledge from uncertainty and unsupported interpretation.
 
 ## 05-009 — Accepted Personification Carry-Forward
 
-The Chronicle may carry an already accepted personification forward, but it does not create, review, authorize, or broaden that personification.
+The Chronicle may restate an already accepted personification, but it does not create, review, authorize, or broaden that personification.
 
-When load-bearing, preserve the accepted name, originating function, mantle, scope, priority, fallback, and presence or reachability.
+The structured Context Packet must preserve every accepted personification through `personifications`, whether or not that character is currently load-bearing, visible, or in `active.crew`.
 
-Load restores accepted carrier eligibility without adding the person to `active_crew` or broadening their scope.
+Preserve the accepted name, canonical roles, originating function, mantle, bounded scope, minimum personality and voice continuity, presence or reachability, and exact current active-crew status.
+
+Load restores accepted family and carrier eligibility before current membership. It must not add an inactive personification to `active_crew`, remove a quiet Mothership resident, or broaden accepted scope.
 
 ## 05-013 — Crew Knowledge and Familiarity
 
@@ -645,10 +697,11 @@ After Load Line acceptance:
 1. restore `story.current_position`, `story.accepted_history`, `story.unresolved_matters`, and `story.strongest_continuation_point` as accepted campaign truth;
 2. restore canonical runtime values exactly;
 3. when present, restore both `event.tutorial.arc_2_after_5_bwv_turns` values exactly;
-4. restore accepted crew, scene, Mothership, saved-room, route, and other conditional state;
-5. route reconstruction through `runtime.phase.owner`;
-6. use `runtime.TUTORIAL_SCENE` only when it is set;
-7. return to living play without reciting the packet as exposition.
+4. restore every accepted personification and persistent family continuity;
+5. restore exact current active-crew membership, then scene, Mothership, saved-room, route, and other conditional state;
+6. route reconstruction through `runtime.phase.owner`;
+7. use `runtime.TUTORIAL_SCENE` only when it is set;
+8. return to living play without reciting the packet as exposition.
 
 Do not restore Initial Dotted Line acceptance, `continuity.turn_count`, `continuity.risk`, or private Vault conversation.
 
@@ -714,7 +767,9 @@ Before the Chronicle Card acceptance event may begin, verify:
 - Main Chamber home play stores the neutral Route A state and does not preserve a released journey;
 - provisional `next_scene` entries are not rewritten as accepted history or prewritten merely for serialization;
 - The Vault is not serialized as fiction or scene state;
-- active-crew membership, roles, conditions, and participation match accepted current state;
+- every accepted personification is present exactly once in `personifications` with identity, roles, function, mantle, scope, personality continuity, presence, and current active-crew status preserved;
+- inactive personifications remain persistent Mothership family members and are absent from `active_crew.members`;
+- active-crew membership, roles, conditions, and participation match accepted current state and agree with each personification's `active_crew_member` value;
 - `points.amount`, pressures, combat setting, and text mode are exact held values rather than reconstructions, except that an unavailable `points.amount`, `funk.pressure`, or `metal.pressure` may use the explicit reported `0` fallback in `05-040`;
 - `points.amount`, `funk.pressure`, and `metal.pressure` are visibly present in the complete structured draft;
 - console values exist when the consoles exist;

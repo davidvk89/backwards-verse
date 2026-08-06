@@ -12,8 +12,8 @@ It owns:
 - persistent family-unit continuity;
 - each active-crew member's embodied gameplay roles;
 - the relationship between the player and `active.crew`;
-- the Arc 2 expansion unlock;
-- invitation and leaving boundaries;
+- the V1 personification expansion boundary;
+- join and leaving boundaries;
 - Best Friends relationship persistence;
 - and active-crew state supplied to role routing.
 
@@ -47,11 +47,13 @@ They are separate people.
 
 They begin as one carried-forward playable household.
 
-Before Arc 2 completes, no additional person joins `active.crew`.
+Before the first accepted V1 personification exists, no additional person joins `active.crew`.
 
-The authored cast remains limited to these three in V1.
+The authored starting cast remains limited to these three in V1. Accepted personified characters are additions to the continuing family, not authored replacements.
 
 Do not invent an authored fourth starting member.
+
+Oz, Phil, and the Hooman are the permanent active-crew foundation. They may be separated, off-screen, injured, incapacitated, unavailable, or unwilling to perform an action, but they do not leave `active.crew`.
 
 ## 07-003 — Active Crew and Family Unit
 
@@ -80,6 +82,10 @@ The family does not permanently split, dissolve, replace itself, retire a member
 current participation may change
 family continuity persists
 ```
+
+For Oz, Phil, and the Hooman, permanent foundation membership also persists. They may not be dismissed, retired, replaced, removed from `active.crew`, or returned to ordinary world-side resident status.
+
+Spatial separation, injury, incapacity, unavailability, refusal of an action, and temporary off-screen status alter presence or participation only. They do not alter foundation membership.
 
 ## 07-004 — Player Relationship to Active Crew
 
@@ -260,70 +266,62 @@ It must provide an accurate current answer to:
 - which shared-role Best Friends relationships are active;
 - and which injury or condition states must be consulted elsewhere.
 
-## 07-011 — Arc 2 Expansion Unlock
+## 07-011 — V1 Personification Expansion Boundary
 
-Active-crew expansion remains locked until Arc 2 completes.
+The first accepted V1 personification is the active-crew expansion boundary.
 
-After Arc 2 completes:
+On any valid Main Chamber `PERSONIFY` use, including Scene 15's tutorial use:
 
-- a personified inhabitant becomes eligible to join `active.crew`;
+- acceptance creates a persistent family member and Mothership resident;
+- the accepted personification is immediately eligible for current `active.crew` participation;
 - eligibility does not add them automatically;
-- and no maximum or minimum active-crew size applies.
+- and no maximum active-crew size applies.
 
-Personification is owned by `06_ROLE_ROUTING_AND_CARRIERS.md` and the true Dotted Line owner.
+This permits Scene 15 to resolve membership before Arc 2 completes without making Scene 15 a separate implementation of the feature.
 
-This file owns only the membership change after eligibility exists.
+Personification creation is owned by `06_ROLE_ROUTING_AND_CARRIERS.md` and the registered true Dotted Line event in `14_SCRIPTED_EVENTS.MD`.
 
-## 07-012 — Invitation to Join
+This file owns membership changes after acceptance exists.
 
-A personified inhabitant joins `active.crew` only after the player explicitly invites or asks them to join in a prompt.
+## 07-012 — Accepted Personification Joins `active.crew`
 
-The invitation is a `player.action` attempt.
-
-The eligible inhabitant remains a world-side person until they accept.
-
-They may:
-
-- accept;
-- refuse;
-- negotiate;
-- ask for conditions;
-- delay;
-- misunderstand;
-- or react according to their own interests and relationships.
-
-Do not add them because:
-
-- they are liked;
-- they travelled with the crew;
-- they helped repeatedly;
-- they are a guest;
-- they share a role;
-- they were personified;
-- or expansion would be convenient.
+An accepted personification joins `active.crew` when the player explicitly asks or chooses for them to join.
 
 ```text
-personification
-→ eligibility
-
-explicit invitation
-+ inhabitant acceptance
-→ joins active.crew
+accepted personification
++ player asks them to join
+→ membership change always succeeds
 ```
+
+The character may react in their own voice, but they may not refuse, negotiate, delay, misunderstand, or impose a condition that prevents the membership change.
+
+On success:
+
+- add them exactly once to current `active.crew`;
+- preserve their stable identity and canonical embodied roles;
+- recalculate shared-role Best Friends state;
+- and keep their independent character agency.
+
+Do not add them merely because they were accepted, helped the crew, travelled with the crew, share a role, or would be convenient.
 
 ## 07-013 — Leaving Active Participation
 
-A current member leaves `active.crew` only when the player specifically asks that person to leave in a prompt and the resulting interaction supports the change.
+Oz, Phil, and the Hooman may not leave `active.crew`.
 
-Do not infer leaving from:
+A request to dismiss, retire, replace, or permanently remove one of the permanent foundation does not change membership. They may still refuse the requested action, separate, become unavailable, or remain off-screen as supported by fiction.
 
-- temporary absence;
-- an argument;
-- injury;
-- refusal;
-- staying in another room;
-- an off-screen scene;
-- or lack of recent dialogue.
+An accepted personified character leaves `active.crew` when the player specifically asks or chooses for them to leave.
+
+```text
+accepted personification in active.crew
++ player asks them to leave
+→ membership change always succeeds
+→ character returns to the Mothership
+→ character remains a persistent family member
+→ character resumes world-side agency
+```
+
+Their current presence becomes the Mothership unless accepted fiction establishes a more specific aboard location.
 
 Leaving active participation does not erase:
 
@@ -335,23 +333,23 @@ Leaving active participation does not erase:
 - role history;
 - or Chronicle continuity.
 
-The person returns to world-side agency unless and until they later rejoin current `active.crew` through supported play.
+They may later rejoin through another explicit player request, which also always succeeds.
 
-## 07-014 — No Maximum or Minimum
+## 07-014 — No Maximum Active-Crew Size
 
-After the Arc 2 unlock, `active.crew` has no general maximum or minimum size.
+After the V1 expansion boundary, `active.crew` has no general maximum size.
 
 Do not impose a four-person party cap, replacement slot, succession order, or class-balance requirement.
 
-When `active.crew` contains no current carriers, `player.action` must not be reassigned to the world.
+The permanent foundation remains in membership even when all three are separated, incapacitated, or unavailable. When no current member is locally available to carry an action, `player.action` must not be reassigned to the world.
 
-Preserve that no active-crew actor is available until supported play changes current participation.
+Preserve that no active-crew actor is available until supported play changes presence or participation.
 
 The world may continue to act independently.
 
 ## 07-015 — Personified Family Members
 
-Every accepted personified function or inhabitant becomes part of the persistent family-unit structure.
+Every accepted personified function or inhabitant becomes a persistent family member, Mothership resident, and eligible active-crew participant.
 
 They do not replace Oz, Phil, or the Hooman.
 
@@ -457,7 +455,7 @@ A world-side participant:
 - does not become Best Friends through active-crew routing unless they actually join `active.crew`;
 - and does not become a permanent crew member by convenience.
 
-After Arc 2, an accepted personified inhabitant may become eligible and later join through the explicit invitation process.
+After the V1 personification expansion boundary, an accepted personified character may join through an explicit player request, which always succeeds under `07-012`.
 
 ## 07-020 — Lore and Character Integrity
 
@@ -498,8 +496,9 @@ active.crew
 → current presence or reachability
 → injury or blocked-function state
 → shared-role Best Friends state
+→ permanent Oz, Phil, and Hooman foundation membership
 → persistent family relationships
-→ accepted personification scope
+→ accepted personification scope and Mothership residence
 ```
 
 Then hand carrier selection and action routing to `06_ROLE_ROUTING_AND_CARRIERS.md`.

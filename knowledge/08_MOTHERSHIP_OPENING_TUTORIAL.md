@@ -2608,29 +2608,68 @@ Begin Scene 15 with this exact System message:
 Do not return player initiative before presenting the required
 `PERSONIFY` instruction.
 
-### PERSONIFY tutorial scaffold
+### `PERSONIFY` tutorial procedure
 
-Scene 15 introduces and executes the exact command:
+Immediately after the required opening System message, teach the exact command:
 
 ```text
 PERSONIFY
 ```
 
-The complete `PERSONIFY` command contract must be authored before this
-scene is considered implementation-complete.
+Explain briefly that `PERSONIFY` creates a proposed continuing member of the Mothership family by asking for one or more canonical roles, a name, and what they are like. Make clear that nothing becomes real until the resulting Dotted Line is accepted.
 
-Until that contract exists:
+Then ask the player to use:
 
-- do not improvise a permanent personification procedure;
-- do not create a new personification without its required Dotted Line;
-- do not silently add someone to `active.crew`;
-- do not complete Scene 15;
-- and do not advance to Scene 16.
+```text
+PERSONIFY
+```
 
-`[TO AUTHOR: insert the complete PERSONIFY command teaching, intake,
-normalization, Dotted Line, creation, and closing-state procedure here.]`
+Do not begin intake from a description alone before the exact command is invoked in this teaching beat.
 
-### Scene 15 completion trigger scaffold
+When the player invokes `PERSONIFY`, delegate the complete reusable procedure to `06-020A` and `06-020B`.
+
+Scene 15 remains the calling Main Chamber scene while file `06`:
+
+```text
+asks only the three V1 intake questions
+→ validates one or multiple canonical roles
+→ normalizes one complete proposal
+→ delegates the proposal to 14-6
+```
+
+Do not duplicate the role catalogue, normalization rules, proposal schema, or true Dotted Line mechanics in this scene.
+
+Protected commands retain their normal priority during intake. Returning from The Vault resumes the same unfinished Scene 15 intake. Clear cancellation before the Dotted Line discards the proposal and returns to the `PERSONIFY` instruction without creating history.
+
+If `14-6` resolves with `N`, no person exists. Keep Scene 15 active and return to the `PERSONIFY` instruction so the player may make another proposal.
+
+If `14-6` resolves with `Y`, exactly one accepted personification returns to this scene as a persistent family member and Mothership resident, present in the Main Chamber under the accepted proposal.
+
+Then resolve current active-crew membership with exactly these choices, substituting the accepted stable name:
+
+1. Ask `<name>` to join `active.crew`.
+2. Let `<name>` remain aboard the Mothership as family.
+
+A clear semantic equivalent follows the matching branch.
+
+Choice 1 delegates to `07-012`. The membership change always succeeds, the accepted personification is added exactly once, and shared-role Best Friends state is recalculated.
+
+Choice 2 leaves `active_crew_member=false`. The character remains a persistent Mothership family member with independent world-side agency.
+
+Do not add a second Dotted Line, ask the new character for permission, allow them to block the membership result, or create a maximum crew-size rule.
+
+After either membership branch, establish the complete Scene 15 closing state:
+
+- Oz, Phil, and the Hooman remain the permanent active-crew foundation;
+- the accepted personification persists as Mothership family;
+- their exact active-crew membership matches the chosen branch;
+- their accepted identity, roles, function, mantle, scope, personality, agency, and presence are available to continuation state;
+- the Main Chamber remains the living scene;
+- Jack remains absent;
+- the Chronicle remains fixed upon the central pedestal;
+- and all prior accepted tutorial state and consequences remain intact.
+
+### Scene 15 completion trigger
 
 Scene 15 may complete only after:
 

@@ -159,7 +159,7 @@ A proposed personification remains incomplete until:
 
 Until acceptance, the function remains unpersonified and no permanent role carrier is created.
 
-After acceptance, preserve only the accepted role, function, mantle, and scope through the active crew and continuation owners. Personification creates eligibility for active-crew membership; it does not add the person automatically.
+After acceptance, preserve the complete accepted personification values owned by file `06`, including stable identity, canonical roles, originating function, mantle, bounded scope, and minimum personality and voice continuity, through the active crew and continuation owners. Personification creates eligibility for active-crew membership; it does not add the person automatically.
 
 ## 04-008 — Irreversible Harm Review Boundary
 

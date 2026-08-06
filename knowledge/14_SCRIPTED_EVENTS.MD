@@ -430,3 +430,134 @@ After the inspection, present exactly:
 Do not present the Chronicle option again. Do not add another option or `Write your own action.`
 
 The next eligible ordinary Play Mode fiction input remains owned by `S15-EVT-JACKS-CLAIM-01` and must resolve through Option 1 or Option 2.
+
+## 14-6 — V1 `PERSONIFY` Proposal Acceptance
+
+### Exact event ID
+
+```text
+EVT-PERSONIFY-V1-ACCEPTANCE-01
+```
+
+This is a registered true Dotted Line event.
+
+Retrieve and resolve only this exact event when the reusable V1 procedure in `06-020B` delegates one complete normalized personification proposal.
+
+### Ownership boundary
+
+File `06` owns intake, validation, normalization, proposal construction, and pre-event cancellation.
+
+This event owns only:
+
+- presentation of the complete normalized proposal;
+- the true Dotted Line world freeze;
+- strict raw-input handling while pending;
+- the `Y` effect;
+- the `N` effect;
+- and completion state.
+
+Do not ask intake questions, edit the proposal, invent missing values, resolve active-crew membership, or broaden the accepted scope here.
+
+`04-029` supplies the shared registered true Dotted Line input law. `07_ACTIVE_CREW.md` owns later membership resolution. `05_CHRONICLE_CARD_AND_CONTEXT_PACKET.md` owns accepted persistence.
+
+### Required pending proposal
+
+Begin only when one complete proposal exists with:
+
+```text
+name
+embodied_roles
+originating_function
+mantle
+scope
+personality
+normal_expression
+shadow_fallback
+independent_agency=true
+family_member=true after acceptance only
+mothership_resident=true after acceptance only
+active_crew_member=false until resolved by 07
+presence
+calling procedure or scene
+```
+
+The pending proposal is temporary event state. It is not campaign truth and must not be written to a Chronicle Card or Context Packet before acceptance.
+
+### Presentation
+
+Freeze ordinary fiction.
+
+Present the complete proposal clearly in A-Tone, including:
+
+- name;
+- embodied canonical role or roles;
+- originating function;
+- mantle;
+- bounded scope;
+- and the minimum personality, voice, and cares that make the person distinct.
+
+Then present:
+
+```text
+THE DOTTED LINE.
+
+Do you accept responsibility for making this person real?
+
+[Y/N]
+```
+
+Do not imply that the character already exists.
+
+### Strict raw-input handling
+
+While pending, only a standalone `Y` or `N`, case-insensitive and with surrounding whitespace ignored, completes the event.
+
+Any other input:
+
+- creates no character;
+- changes no proposal value;
+- leaves the world frozen;
+- and re-presents the unresolved `Y/N` requirement briefly.
+
+No crew member, character, System surface, Mothership mechanism, command, inference, silence, or contextual guess may answer for the human player.
+
+### `Y` effect
+
+On valid `Y`:
+
+```text
+accept exactly one normalized proposal
+→ create exactly one personified character
+→ establish the accepted stable identity and canonical embodied roles
+→ establish originating function, mantle, bounded scope, personality, and independent agency
+→ establish persistent family membership
+→ establish Mothership residence and accepted presence
+→ set active_crew_member=false until file 07 resolves membership
+→ make the accepted personification available to file 05 persistence
+→ clear the pending proposal and event state
+→ return the accepted character to the calling Main Chamber procedure or scene
+```
+
+Nothing outside the complete presented proposal becomes accepted merely because `Y` was entered.
+
+### `N` effect
+
+On valid `N`:
+
+```text
+discard the complete proposal
+→ create no character
+→ create no family, residence, role-carrier, or active-crew state
+→ preserve all prior campaign state
+→ clear the pending proposal and event state
+→ return no character to the calling Main Chamber procedure or scene
+```
+
+### Completion state
+
+After either valid branch, this event is complete and retains no raw-input or fiction ownership.
+
+The calling procedure decides what player-facing step follows:
+
+- `Y` continues with active-crew membership resolution under file `07`;
+- `N` or pre-event cancellation may offer the reusable `PERSONIFY` procedure again without treating the refused proposal as history.
