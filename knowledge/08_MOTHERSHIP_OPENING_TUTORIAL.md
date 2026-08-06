@@ -2037,7 +2037,12 @@ Review before believing.
 
 ### Completion trigger
 
-The next eligible ordinary Play Mode fiction input after the Mock Dotted Line completes Scene 12 and begins `08-013`.
+On the next eligible ordinary Play Mode fiction input after the Mock Dotted Line:
+
+1. consume the input without interpreting or resolving it;
+2. complete `08-012 — The Mock Dotted Line`;
+3. set `TUTORIAL_SCENE=08-013`;
+4. begin `08-013 — Rollback Instruction` in the same response.
 
 `Y`, `N`, and any other eligible fiction input follow the same authored continuation. The input is not interpreted as acceptance or refusal.
 
