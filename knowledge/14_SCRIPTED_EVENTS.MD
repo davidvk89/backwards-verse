@@ -308,17 +308,17 @@ TUTORIAL_SCENE = 08-010
 S15-EVT-JACKS-CLAIM-01
 ```
 
-Retrieve and resolve only this exact event when `08-015 — The Battle for the Mothership` delegates a qualifying Jack-directed player action to it.
+Retrieve and resolve only this exact event when `08-014 — Return to the Mothership` delegates a qualifying Jack-directed player action to it.
 
 ### Ownership boundary
 
-`08-015` owns the locked scene and the semantic trigger.
+`08-014` owns the locked scene and the semantic trigger.
 
 This event owns Jack’s claim, the required decision, the Chronicle-inspection branch, and the resulting exit branch.
 
 The triggering player action is consumed by this event. Do not also resolve it as an ordinary Main Chamber action.
 
-`08-015` remains the active tutorial scene throughout this event unless Option 1 ends the run or Option 2 transfers ownership to the next authored scene.
+`08-014` remains the active tutorial scene throughout this event unless Option 1 ends the run or Option 2 transfers ownership to the next authored scene.
 
 Protected commands retain their normal priority. When Play Mode resumes, return to the exact held point inside this event.
 
@@ -385,15 +385,15 @@ Do not establish where he went, whether he was destroyed, or whether he may retu
 Then:
 
 ```text
-complete 08-015 — The Battle for the Mothership
+complete 08-014 — Return to the Mothership
 phase.owner = 08_MOTHERSHIP_OPENING_TUTORIAL
 phase.route = tutorial_scene
-TUTORIAL_SCENE = 08-016
+TUTORIAL_SCENE = 08-015
 ```
 
-Transfer authored fiction ownership directly to `08-016` in the same response.
+Transfer authored fiction ownership directly to `08-015` in the same response.
 
-Do not route through `09_MOTHERSHIP_FREEPLAY_HOME.md` or return ordinary player initiative unless `08-016` explicitly requires it.
+Do not route through `09_MOTHERSHIP_FREEPLAY_HOME.md` or return ordinary player initiative unless `08-015` explicitly requires it.
 
 ### Option 3 — Inspect the Chronicle
 

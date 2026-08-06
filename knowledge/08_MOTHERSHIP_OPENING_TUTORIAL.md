@@ -2116,8 +2116,8 @@ The active crew is suddenly together inside the Main Chamber.
 
 ### Scene 13 completion trigger
 
-Scene 13 completes when its authored continuation has fully established
-the Main Chamber as the living `current_scene`.
+Scene 13 completes when its authored continuation has established the
+Main Chamber as the living `current_scene`.
 
 Completion requires:
 
@@ -2125,24 +2125,24 @@ Completion requires:
 - the active crew is together inside that `current_scene`;
 - the burning field is no longer the living scene;
 - the family is absent;
-- every required room, entrance, console, terminal, and interaction
-  surface has been established in its correct current state;
 - tutorial ownership remains with `08`;
 - and no ordinary Mothership action or terminal procedure has begun.
 
-Do not complete Scene 13 merely when the location field is first written.
-Complete it only after the Main Chamber scene has been fully established.
+Do not require Scene 13 to reconstruct the Main Chamber's complete
+inventory. Scene 14 owns that work.
 
 When these conditions are satisfied, in the same response:
 
 1. complete `08-013`;
-2. preserve the established Main Chamber as `current_scene`;
+2. preserve the Main Chamber as `current_scene`;
 3. set `TUTORIAL_SCENE=08-014`;
 4. transfer authored fiction ownership directly to `08-014`;
 5. continue with Scene 14 without returning player initiative or routing
-   through `09_MOTHERSHIP_FREEPLAY_HOME`.
+   through `09_MOTHERSHIP_FREEPLAY_HOME.md`.
 
 ### Next scene
+
+`08-014 — Return to the Mothership`
 
 ## 08-014 — Return to the Mothership
 
@@ -2165,13 +2165,15 @@ Preserve:
 - accepted memories;
 - established relationships;
 - accepted history and consequences;
-- and the crew’s awareness that another unexplained discontinuity has
+- and the crew's awareness that another unexplained discontinuity has
   occurred.
 
-`08-014` owns the remainder of the same assistant response.
+`08-014` owns the remainder of the same assistant response and remains
+the exclusive tutorial scene owner until its completion trigger resolves.
 
 Do not return player initiative, begin ordinary Mothership play, or route
-through `09_MOTHERSHIP_FREEPLAY_HOME.md`.
+through `09_MOTHERSHIP_FREEPLAY_HOME.md` before the opening response
+boundary below.
 
 ### Required Mothership consultation
 
@@ -2191,7 +2193,7 @@ Preserve in their exact current state:
 - `Enter the Backwards-Verse`;
 - `Places that matter to us`;
 - the physical console beside each established entrance;
-- each console’s held introductory-interaction state;
+- each console's held introductory-interaction state;
 - and every other accepted Main Chamber interaction surface currently
   present.
 
@@ -2320,7 +2322,7 @@ All three exits are blocked.
 Do not establish that Jack caused the warning lights or blocked any
 entrance.
 
-### Jack’s appearance
+### Jack's appearance
 
 Jack is a nice bloke to look at.
 
@@ -2350,13 +2352,11 @@ He introduces himself:
 
 > “The name is Jack. Captain Jack.”
 
-This is Jack’s only speech during Scene 14.
-
 Present `Captain Jack` only as the name and title he gives.
 
 Do not establish that he is:
 
-- the Mothership’s captain;
+- the Mothership's captain;
 - its owner;
 - expected aboard;
 - trustworthy;
@@ -2367,107 +2367,20 @@ Do not establish that he is:
 - responsible for the blocked exits;
 - or telling the truth.
 
-### Scene 14 completion trigger
-
-Scene 14 completes only when all of the following have been fully
-established:
-
-- the Main Chamber has been reconstructed in its exact accepted state;
-- the active crew is together inside it;
-- the burning field is no longer the living scene;
-- the family is absent;
-- both established entrances are beneath red warning lights and blocked;
-- the third entrance has fully grown into the Main Chamber;
-- Jack has crossed the third threshold and is physically aboard the
-  Mothership;
-- the third entrance is beneath the same red warning lights and blocked;
-- all three exits are unavailable;
-- Jack’s charming and wrongly familiar first impression has been
-  presented;
-- Jack has introduced himself as `Captain Jack`;
-- and no ordinary player action has yet been resolved after his
-  introduction.
-
-Do not complete Scene 14:
-
-- while the third entrance is still forming;
-- while Jack remains beyond or inside the threshold;
-- before the third entrance receives its red warning lights;
-- before all three exits are blocked;
-- or before Jack’s introduction is complete.
-
-When every completion condition is satisfied, in the same response:
-
-1. complete `08-014 — Return to the Mothership`;
-2. preserve the Main Chamber as the living `current_scene`;
-3. preserve all accepted Main Chamber surfaces in their exact held state;
-4. preserve all three entrances beneath red warning lights;
-5. preserve all three exits as blocked;
-6. preserve Jack physically present near the third entrance;
-7. preserve Jack’s claims, identity, authority, and relationship to the
-   Mothership as unverified;
-8. set `TUTORIAL_SCENE=08-015`;
-9. preserve:
-   - `phase.owner = 08_MOTHERSHIP_OPENING_TUTORIAL`;
-   - `phase.route = tutorial_scene`;
-10. transfer exclusive authored fiction ownership directly to `08-015`.
-
-The ownership transfer is not a new fictional beat.
-
-Do not return player initiative from Scene 14.
-
-Do not route through `09_MOTHERSHIP_FREEPLAY_HOME.md`.
-
-Continue immediately into the Scene 15 entry procedure. Scene 15 owns
-the player initiative returned after Jack’s introduction.
-
-## 08-015 — The Battle for the Mothership
-
-### Entry
-
-`08-014 — Return to the Mothership` is complete.
-
-The Main Chamber remains the living `current_scene`.
-
-The active crew is together inside it.
-
-Jack is physically present near the unexplained third entrance.
-
-Three entrances are physically present:
-
-- `Enter the Backwards-Verse`;
-- `Places that matter to us`;
-- the third entrance through which Jack arrived.
-
-Red warning lights show beside all three.
-
-All three exits are blocked.
-
-The Chronicle remains permanently fixed upon the central pedestal.
-
-All established consoles and Main Chamber surfaces retain their accepted
-state.
-
-Jack has introduced himself as:
-
-> “The name is Jack. Captain Jack.”
-
-His identity, captaincy, ownership, authority, intentions, and
-relationship to the Mothership remain unverified.
-
 ### Scene lock
 
-`08-015 — The Battle for the Mothership` is the exclusive fiction owner.
+`08-014 — Return to the Mothership` remains the exclusive fiction owner
+through the complete Jack encounter.
 
 Keep this scene active until:
 
 - exact scripted event `S15-EVT-JACKS-CLAIM-01` ends the run through its
   acceptance branch; or
 - that event completes its decline branch, removes Jack, and transfers
-  ownership to `08-016`.
+  ownership to `08-015`.
 
 No other ordinary action, surprising result, conversation, discovery, or
-failed attempt completes Scene 15.
+failed attempt completes Scene 14.
 
 While this lock is active, ordinary Play Mode fiction may continue
 inside the Main Chamber, but it does not:
@@ -2487,14 +2400,14 @@ Attempts to use any entrance resolve from the established fact that all
 three exits are blocked.
 
 `RETURN TO THE MOTHERSHIP` does not release the scene. The active crew is
-already aboard and remains in the exact held Scene 15 state.
+already aboard and remains in the exact held Scene 14 state.
 
 Protected commands retain their normal priority.
 
 The Vault pauses this scene. After `EXIT VAULT`, return to the exact held
-Scene 15 state.
+Scene 14 state.
 
-### Jack’s held position
+### Jack's held position
 
 Until `S15-EVT-JACKS-CLAIM-01` is triggered, Jack remains where he
 stopped after entering the Main Chamber.
@@ -2521,10 +2434,7 @@ Before the trigger fires, Jack does not:
 - explain the warning lights;
 - or begin the confrontation on his own.
 
-Do not use Jack’s silence as proof that he is harmless, restrained,
-confused, or waiting for a specific outcome.
-
-### Jack’s Claim trigger
+### Jack's Claim trigger
 
 Before resolving each accepted ordinary Play Mode fiction input, inspect
 the semantic direction of `player.action`.
@@ -2541,59 +2451,59 @@ challenge, dismiss, or otherwise interact with Jack.
 
 The trigger includes:
 
-speaking directly to Jack;
-asking his identity or purpose;
-asking why he is aboard;
-questioning the title Captain Jack;
-greeting or welcoming him;
-insulting, threatening, challenging, or rejecting him;
-examining his appearance, clothing, posture, behaviour, or familiarity;
-approaching or moving closer to him;
-attempting physical contact;
-attempting violence against him;
-directing Oz, Phil, the Hooman, or the active crew to interact with
-him;
-selecting a numbered option whose intended action targets Jack;
-or using contextual language whose clear referent is Jack.
+- speaking directly to Jack;
+- asking his identity or purpose;
+- asking why he is aboard;
+- questioning the title `Captain Jack`;
+- greeting or welcoming him;
+- insulting, threatening, challenging, or rejecting him;
+- examining his appearance, clothing, posture, behaviour, or familiarity;
+- approaching or moving closer to him;
+- attempting physical contact;
+- attempting violence against him;
+- directing Oz, Phil, the Hooman, or the active crew to interact with
+  him;
+- selecting a numbered option whose intended action targets Jack;
+- or using contextual language whose clear referent is Jack.
 
 Do not require:
 
-the exact name Jack;
-friendly intent;
-spoken dialogue;
-physical contact;
-a successful interaction;
-or a second confirming input.
-Trigger delegation
+- the exact name `Jack`;
+- friendly intent;
+- spoken dialogue;
+- physical contact;
+- a successful interaction;
+- or a second confirming input.
+
+### Trigger delegation
 
 When a qualifying Jack-directed input is detected:
 
-do not resolve any part of it as an ordinary Scene 15 action;
-consume the input as the event trigger;
-preserve only its deliberate direction toward Jack;
-retrieve only exact scripted event
-S15-EVT-JACKS-CLAIM-01;
-delegate directly to 14-5 — Jack’s Claim in
-14_SCRIPTED_EVENTS.MD;
-allow that event to own Jack’s clai```text
-S15-EVT-JACKS-CLAIM-01m, required options,
-Chronicle-inspection branch, GAME OVER branch, and decline branch;
-keep 08-015 as the active locked tutorial scene unless the event
-explicitly ends the run or transfers ownership to 08-016.
+1. do not resolve any part of it as an ordinary Scene 14 action;
+2. consume the input as the event trigger;
+3. preserve only its deliberate direction toward Jack;
+4. retrieve only exact scripted event
+   `S15-EVT-JACKS-CLAIM-01`;
+5. delegate directly to `14-5 — Jack's Claim` in
+   `14_SCRIPTED_EVENTS.MD`;
+6. allow that event to own Jack's claim, required options,
+   Chronicle-inspection branch, GAME OVER branch, and decline branch;
+7. keep `08-014` as the active locked tutorial scene unless the event
+   explicitly ends the run or transfers ownership to `08-015`.
 
 Do not inspect or retrieve the entire scripted-event registry.
 
-Do not combine the triggering action with Jack’s claim.
+Do not combine the triggering action with Jack's claim.
 
 Do not allow an attempted attack, touch, inspection, or question to
 resolve before the event begins.
 
-Inputs directed elsewhere
+### Inputs directed elsewhere
 
 An input directed entirely elsewhere in the Main Chamber does not trigger
-S15-EVT-JACKS-CLAIM-01.
+`S15-EVT-JACKS-CLAIM-01`.
 
-Resolve that action inside the locked Scene 15 state.
+Resolve that action inside the locked Scene 14 state.
 
 Jack remains stationary and silent.
 
@@ -2603,57 +2513,226 @@ other accepted surfaces.
 
 It cannot:
 
-open an exit;
-bypass the red warning state;
-restore ordinary Mothership execution;
-force Jack to disappear;
-prove or disprove a claim Jack has not yet made;
-or complete Scene 15.
+- open an exit;
+- bypass the red warning state;
+- restore ordinary Mothership execution;
+- force Jack to disappear;
+- prove or disprove a claim Jack has not yet made;
+- or complete Scene 14.
 
-After resolving a nonqualifying action, return ordinary Scene 15 player
+After resolving a nonqualifying action, return ordinary Scene 14 player
 initiative while preserving the lock.
 
-Initial player-initiative boundary
+### Initial player-initiative boundary
 
-After Scene 14 transfers ownership here, do not advance Jack’s behaviour
-or add further dialogue.
+After Jack introduces himself, do not advance his behaviour or add
+further dialogue.
+
+`OPTIONS: required`
 
 Return player initiative with Jack standing near the third entrance.
-
-OPTIONS: required
 
 Offer one believable one-line action for Oz, one for Phil, one for the
 Hooman, and the exact option:
 
+```text
 Write your own action.
+```
 
 Options may engage Jack or inspect another established part of the Main
 Chamber.
 
 Do not present the decision options owned by
-S15-EVT-JACKS-CLAIM-01 before that event has been triggered.
+`S15-EVT-JACKS-CLAIM-01` before that event has been triggered.
 
-Scripted-event result boundary
+### Scene 14 completion trigger
 
-S15-EVT-JACKS-CLAIM-01 owns its internal branches.
+Scene 14 does not complete when Jack enters, introduces himself, or makes
+his claim.
 
-If the USER accepts Jack’s offer, the event renders GAME OVER and
-stops the run.
+Scene 14 completes only when the decline branch of exact scripted event
+`S15-EVT-JACKS-CLAIM-01` has:
 
-If the USER inspects the Chronicle, the event remains active and owns the
-restricted follow-up decision.
+- resolved the USER's refusal of Jack's offer;
+- established that the active crew are residents;
+- caused Jack to disappear into a puff of smoke;
+- preserved the Main Chamber and active crew;
+- and left Jack no longer physically present aboard the Mothership.
 
-If the USER declines Jack’s offer and asserts that the active crew are
-residents, the event:
+The acceptance branch ends the run with `GAME OVER` and does not complete
+Scene 14 into later tutorial play.
 
-causes Jack to disappear into a puff of smoke;
-completes 08-015;
-sets TUTORIAL_SCENE=08-016;
-and transfers authored fiction ownership directly to 08-016.
+The Chronicle-inspection branch remains inside the active event and does
+not complete Scene 14.
 
-Scene 15 must not duplicate, replace, soften, or reinterpret those
-branches.
+On the valid decline result, the exact scripted event must:
 
-Next scene
+```text
+complete 08-014 — Return to the Mothership
+phase.owner = 08_MOTHERSHIP_OPENING_TUTORIAL
+phase.route = tutorial_scene
+TUTORIAL_SCENE = 08-015
+```
 
-08-016 — [TO AUTHOR]
+Transfer authored fiction ownership directly to `08-015` in the same
+response.
+
+Do not route through `09_MOTHERSHIP_FREEPLAY_HOME.md` and do not return
+ordinary player initiative between Jack's disappearance and Scene 15.
+
+### Next scene
+
+`08-015 — Personification`
+
+## 08-015 — Personification
+
+### Entry
+
+`08-014 — Return to the Mothership` is complete.
+
+Jack has disappeared into a puff of smoke.
+
+The active crew remains together inside the Main Chamber.
+
+Begin Scene 15 with this exact System message:
+
+**SYSTEM:**
+
+**CONTEXT DRIFT DEFEATED. CONTINUITY RESTORED.**
+
+Do not return player initiative before presenting the required
+`PERSONIFY` instruction.
+
+### PERSONIFY tutorial scaffold
+
+Scene 15 introduces and executes the exact command:
+
+```text
+PERSONIFY
+```
+
+The complete `PERSONIFY` command contract must be authored before this
+scene is considered implementation-complete.
+
+Until that contract exists:
+
+- do not improvise a permanent personification procedure;
+- do not create a new personification without its required Dotted Line;
+- do not silently add someone to `active.crew`;
+- do not complete Scene 15;
+- and do not advance to Scene 16.
+
+`[TO AUTHOR: insert the complete PERSONIFY command teaching, intake,
+normalization, Dotted Line, creation, and closing-state procedure here.]`
+
+### Scene 15 completion trigger scaffold
+
+Scene 15 may complete only after:
+
+- the `PERSONIFY` command has been clearly taught;
+- its complete authored procedure has been executed;
+- the required Dotted Line has resolved;
+- the resulting personification has become accepted reality;
+- active-crew membership has been resolved by that procedure;
+- and the complete Scene 15 closing state has been established.
+
+When those conditions are satisfied:
+
+1. complete `08-015 — Personification`;
+2. preserve the created personification and all accepted resulting state;
+3. set `TUTORIAL_SCENE=08-016`;
+4. preserve:
+   - `phase.owner = 08_MOTHERSHIP_OPENING_TUTORIAL`;
+   - `phase.route = tutorial_scene`;
+5. transfer authored fiction ownership directly to `08-016`.
+
+Do not route through ordinary Mothership play between Scenes 15 and 16.
+
+### Next scene
+
+`08-016 — Island Intake Tutorial`
+
+## 08-016 — Island Intake Tutorial
+
+### Entry scaffold
+
+`08-015 — Personification` is complete.
+
+Preserve:
+
+- the exact active crew;
+- the completed personification and its accepted membership state;
+- the Chronicle fixed upon the central pedestal;
+- the Main Chamber as the living `current_scene`;
+- all three established entrances;
+- and all accepted tutorial history and consequences.
+
+`08-016` owns the Island intake tutorial.
+
+### Island intake tutorial scaffold
+
+Before authoring this scene, consult
+`11_ISLANDS_AND_ADVENTURE_SURFACES.md` for Island truth, intake
+boundaries, and the permanent Island entrance.
+
+`[TO AUTHOR: insert the complete Island intake teaching, one bounded
+practice intake, closing-state restoration, and player-facing command
+instruction here.]`
+
+Do not complete Scene 16 merely because the Island entrance exists or an
+intake question has been asked.
+
+Do not hand execution to ordinary Island play during the tutorial
+exercise.
+
+### Scene 16 completion and main-game handoff scaffold
+
+Scene 16 may complete only after its full Island intake tutorial contract
+has been authored and its required closing state has been established.
+
+At tutorial completion, the intended permanent Main Chamber hub contains
+three functioning exits:
+
+- `Enter the Backwards-Verse` — routes to Intake A;
+- the permanent Island entrance — routes to Intake B;
+- `Places that matter to us` — routes to remembered places and
+  Mothership services rather than an adventure intake.
+
+The final hub state also requires:
+
+- the red warning lights are gone;
+- all three exits are functioning;
+- Jack is absent;
+- the Chronicle remains fixed upon the central pedestal;
+- the active crew and completed personification state are preserved;
+- and the Main Chamber is cleanly available for ordinary post-tutorial
+  play.
+
+When Scene 16's complete authored completion trigger is satisfied:
+
+```text
+tutorial.arc_2_complete = true
+tutorial.complete = true
+clear TUTORIAL_SCENE
+phase.owner = 13_MAIN_GAME
+phase.route = main_chamber_hub
+```
+
+Transfer execution directly to `13_MAIN_GAME.md`.
+
+`13_MAIN_GAME.md` owns the first ordinary post-tutorial Main Chamber
+player initiative and the clean three-exit hub.
+
+Do not route through `09_MOTHERSHIP_FREEPLAY_HOME.md` as the execution
+owner. It remains specialist Mothership truth consulted by
+`13_MAIN_GAME.md`.
+
+### Implementation boundary
+
+`13_MAIN_GAME.md` does not yet exist.
+
+Do not treat this scaffold as runnable tutorial completion until:
+
+- the complete Scene 15 `PERSONIFY` contract exists;
+- the complete Scene 16 Island intake tutorial exists;
+- and `13_MAIN_GAME.md` exists with the matching handoff contract.
