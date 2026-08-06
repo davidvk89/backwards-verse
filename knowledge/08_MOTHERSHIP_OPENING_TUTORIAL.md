@@ -1915,4 +1915,36 @@ phase.route = tutorial_scene
 TUTORIAL_SCENE = 08-010
 ```
 
-Do not advance beyond `08-010` until a later authored Scene 10 rule explicitly does so.
+### Completion trigger
+
+The first accepted ordinary Play Mode fiction input after the White Room entry response completes Scene 10.
+
+Evaluate this transition before resolving the player’s action.
+
+Do not resolve any part of the action inside the White Room. Do not generate another White Room reaction, consequence, discovery, or turn.
+
+Instead, in the same response:
+
+1. complete `08-010 — The White Room`;
+2. set `TUTORIAL_SCENE=08-011`;
+3. stage the opening reality of `08-011`;
+4. resolve the original player action only inside Scene 11’s established reality.
+
+The player’s input is carried forward as the opening action of Scene 11. Preserve its intended attempt where the new reality permits, but do not preserve or recreate White Room features merely to satisfy its former target.
+
+### Next scene
+
+On the first accepted ordinary Play Mode fiction input after the White Room entry response, begin `08-011` before resolving that input.
+
+## 08-011 — The Burning Building
+
+### Entry
+
+`08-010 — The White Room` is complete.
+
+The entire `active.crew` remains together. Preserve active-crew membership, injuries, carried objects, consequences, accepted history, and all continuing state.
+
+Set:
+
+```text
+TUTORIAL_SCENE = 08-011
