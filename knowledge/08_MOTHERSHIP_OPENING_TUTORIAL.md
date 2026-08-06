@@ -1821,7 +1821,7 @@ Do not reproduce, extend, or independently execute either Mothership home play o
 
 The scripted event `event.tutorial.arc_2_after_5_bwv_turns` has reached its trigger at a held count of `5` or higher.
 
-`14-4` performs the one-time atomic Scene 10 hijack inside the same assistant response that detects the trigger. It has already removed both event keys, released the active Route A execution state, and set:
+After the fifth counted Route A turn resolves substantively, `14-4` removes both event keys, releases all active Route A execution state, and sets:
 
 ```text
 phase.owner = 08_MOTHERSHIP_OPENING_TUTORIAL
@@ -1829,7 +1829,11 @@ phase.route = tutorial_scene
 TUTORIAL_SCENE = 08-010
 ```
 
-This file owns the White Room as the living authored scene from the moment those fields are set. `14-4` is only the one-time entry executor; it does not retain scene ownership after the room is established.
+From the moment those fields are set, `08-010` becomes the exclusive fiction owner and controls the remainder of the same assistant response.
+
+`14-4` performs only the trigger check, event cleanup, Route A release, and ownership handoff. It does not render the System warning, relocate the active crew, establish the White Room, generate reactions or options, or retain any fiction ownership after the transfer.
+
+`08-010` owns the White Room as the living authored scene immediately upon receiving control.
 
 Active Route A freeplay has ended. `09_MOTHERSHIP_FREEPLAY_HOME.md` and `17_FREEPLAY_ENGINE.md` are inactive, do not share ownership with this scene, and must not resolve dialogue, reactions, consequences, options, or another action from the former freeplay location.
 
