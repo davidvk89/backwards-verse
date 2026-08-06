@@ -1887,17 +1887,16 @@ The active crew may perceive and react to their sudden relocation. Keep every co
 
 ### Initial response boundary
 
-The triggering response completes this exact sequence:
+After the fifth counted Route A turn resolves substantively, complete this exact sequence in the same response:
 
 ```text
 fifth counted Route A turn resolves
-→ 14-4 takes over the remainder of the response
-→ Route A execution state is released
-→ 08-010 becomes the exclusive fiction owner
-→ render the System warning
-→ active.crew is removed from the former freeplay location
-→ active.crew appears together in the white room
-→ the featureless room is established
+→ 14-4 releases all active Route A execution state
+→ 14-4 transfers exclusive fiction ownership to 08-010
+→ 08-010 renders the System warning
+→ 08-010 removes active.crew from the former freeplay location
+→ 08-010 places active.crew together inside the white room
+→ 08-010 establishes the featureless room
 ```
 
 End the authored Scene 10 entry prose after establishing the crew and the room.
