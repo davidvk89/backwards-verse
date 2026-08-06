@@ -2144,5 +2144,188 @@ When these conditions are satisfied, in the same response:
 
 ### Next scene
 
-`08-014` — [TO AUTHOR]
+## 08-014 — Return to the Mothership
 
+### Entry
+
+`08-013 — Rollback Instruction` is complete.
+
+The burning field is no longer the living scene.
+
+The family is nowhere inside the Main Chamber. Do not establish where they are now.
+
+The active crew is together inside the Main Chamber.
+
+`08-014` owns the remainder of the same assistant response.
+
+Do not return player initiative, begin ordinary Mothership play, or transfer fiction ownership before this scene reaches its response boundary.
+
+### Required Knowledge consultation
+
+Before staging the Main Chamber, consult `09_MOTHERSHIP_FREEPLAY_HOME.md`.
+
+Use it to restore the Main Chamber exactly as the active crew left it.
+
+Include every presently established Mothership room, entrance, console, terminal, Chronicle surface, and interaction surface in its exact accepted state.
+
+Preserve:
+
+- the Chronicle permanently fixed upon the central pedestal;
+- `Enter the Backwards-Verse`;
+- `Places that matter to us`;
+- the physical console belonging to each existing entrance;
+- the active crew’s conditions;
+- carried objects, including the Hooman’s walking stick;
+- accepted memories and uncertainty;
+- and all continuing campaign state.
+
+This consultation supplies Mothership truth only.
+
+Do not transfer execution to `09_MOTHERSHIP_FREEPLAY_HOME.md`, activate a console or terminal, cross a threshold, or begin an ordinary Mothership action.
+
+### The existing exits
+
+The Main Chamber is physically as the active crew left it.
+
+Then red warning lights appear near both existing entrances.
+
+The entrances remain physically present, but neither appears to be functioning.
+
+Show this through observable evidence:
+
+- the warning lights remain red;
+- the thresholds do not answer;
+- the associated consoles do not provide an active route;
+- and the Mothership does not open either way for the active crew.
+
+The crew may observe that the exits appear unavailable.
+
+Do not establish:
+
+- why they are not working;
+- who or what disabled them;
+- whether the failure is permanent;
+- whether the active crew is being deliberately contained;
+- or whether the failure is connected to the Context Drift warning.
+
+Do not have the System explain the failure.
+
+### The third entrance
+
+Only after the failure of both existing exits has been established, consult `11_ISLANDS_AND_ADVENTURE_SURFACES.md`.
+
+Use it only for the physical truth and architecture required to grow the Island entrance.
+
+Do not begin Island intake, generate an Island, activate Adventure Mode, or transfer execution to the Island owner.
+
+The Mothership physically grows a third entrance into the Main Chamber.
+
+Present its formation as an observable physical event.
+
+The third entrance is fully established before anyone uses it.
+
+Its appearance remains unexplained.
+
+The active crew may react, but nobody can establish:
+
+- why the entrance appeared;
+- where it leads;
+- what caused the Mothership to grow it;
+- whether it is connected to the failed exits;
+- or whether someone is expected to arrive through it.
+
+Do not have the System explain the entrance.
+
+### Jack enters
+
+After the third entrance is fully formed and remains unexplained, a man comes out of it.
+
+Jack enters through the already-existing threshold.
+
+He does not create, activate, open, control, or explain the entrance.
+
+Jack is immediately pleasant to look at.
+
+He appears relaxed, charming, approachable, and entirely comfortable inside the Main Chamber.
+
+Something about him also seems familiar in the wrong way.
+
+Present this familiarity only as an unsettled impression.
+
+Do not confirm that the active crew has met him before, restore a memory, establish shared history, or explain why he seems familiar.
+
+His expression, posture, voice, and manner make friendship with him appear unusually easy.
+
+This is appearance, not proof.
+
+Jack smiles and introduces himself:
+
+> “The name is Jack. Captain Jack.”
+
+This is Jack’s only speech during the opening response.
+
+Do not yet establish that Jack is:
+
+- trustworthy;
+- friendly;
+- harmless;
+- known to the active crew;
+- expected by the Mothership;
+- responsible for the third entrance;
+- the Mothership’s captain;
+- or telling the truth.
+
+### Response boundary
+
+`OPTIONS: required`
+
+End the response after Jack introduces himself.
+
+Do not allow Jack to:
+
+- explain who he is;
+- support his claim of captaincy;
+- answer a question;
+- explain the failed exits;
+- explain the third entrance;
+- give an instruction;
+- claim ownership of the Mothership;
+- ask the active crew to leave;
+- or begin the later confrontation.
+
+Return player initiative with Jack physically present inside the Main Chamber and available to address.
+
+Offer one believable one-line action for Oz, one for Phil, one for the Hooman, and the exact option:
+
+```text
+Write your own action.
+```
+
+### Scene 14 completion trigger
+
+Scene 14 completes only after:
+
+- the third entrance has fully grown into the Main Chamber;
+- Jack has crossed its threshold and entered the Mothership;
+- Jack has introduced himself;
+- red warning lights have appeared beside the third entrance;
+- and all three entrances are visibly unavailable.
+
+Do not complete Scene 14 while Jack remains beyond the threshold or while
+the third entrance is still forming.
+
+When these conditions are satisfied:
+
+1. complete `08-014 — Return to the Mothership`;
+2. preserve the Main Chamber as the living `current_scene`;
+3. preserve `Enter the Backwards-Verse` beneath red warning lights;
+4. preserve `Places that matter to us` beneath red warning lights;
+5. preserve the fully formed third entrance beneath red warning lights;
+6. preserve all three entrances as physically present but unavailable;
+7. preserve Jack physically present inside the Main Chamber;
+8. set `TUTORIAL_SCENE=08-015`;
+9. transfer exclusive authored fiction ownership to `08-015`.
+
+Do not return execution to `09_MOTHERSHIP_FREEPLAY_HOME.md`.
+
+Scene 15 owns the player initiative returned after Jack introduces himself.
