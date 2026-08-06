@@ -64,8 +64,8 @@ context_packet:
       <honest playable continuation from the accepted closing state>
 
   runtime:
-    phase.owner: <08_MOTHERSHIP_OPENING_TUTORIAL | 09_MOTHERSHIP_FREEPLAY_HOME | 11_ISLANDS_AND_ADVENTURE_SURFACES | 17_FREEPLAY_ENGINE>
-    phase.route: <tutorial_scene | mothership_home | portal_room | route_b_intake | route_a_freeplay | route_b_freeplay>
+    phase.owner: <08_MOTHERSHIP_OPENING_TUTORIAL | 09_MOTHERSHIP_FREEPLAY_HOME | 11_ISLANDS_AND_ADVENTURE_SURFACES | 13_MAIN_GAME | 17_FREEPLAY_ENGINE>
+    phase.route: <tutorial_scene | mothership_home | main_chamber_hub | portal_room | route_b_intake | route_a_freeplay | route_b_freeplay>
     tutorial.complete: <true | false>
     tutorial.arc_1_complete: <true | false>
     tutorial.arc_2_complete: <true | false>
@@ -192,6 +192,7 @@ Current-pass values are:
 08_MOTHERSHIP_OPENING_TUTORIAL
 09_MOTHERSHIP_FREEPLAY_HOME
 11_ISLANDS_AND_ADVENTURE_SURFACES
+13_MAIN_GAME
 17_FREEPLAY_ENGINE
 ```
 
@@ -200,6 +201,7 @@ Current-pass values are:
 ```text
 tutorial_scene
 mothership_home
+main_chamber_hub
 portal_room
 route_b_intake
 route_a_freeplay
@@ -237,6 +239,8 @@ A packet is inconsistent when:
 - `tutorial.complete=true` while either Arc completion value is false;
 - `TUTORIAL_SCENE` is set while `tutorial.complete=true`;
 - `TUTORIAL_SCENE` is set while `phase.owner` is not `08_MOTHERSHIP_OPENING_TUTORIAL`;
+- `phase.owner=13_MAIN_GAME` while `phase.route` is not `main_chamber_hub`;
+- `phase.route=main_chamber_hub` while `phase.owner` is not `13_MAIN_GAME`;
 - `phase.owner=11_ISLANDS_AND_ADVENTURE_SURFACES` while `phase.route` is neither `portal_room` nor `route_b_intake`;
 - `phase.route=route_b_intake` while `route_b.intake` is absent;
 - `phase.route=route_b_freeplay` while `phase.owner` is not `17_FREEPLAY_ENGINE` or `route_b.active_adventure` is absent;

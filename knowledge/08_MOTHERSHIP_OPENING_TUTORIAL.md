@@ -2694,11 +2694,11 @@ Do not route through ordinary Mothership play between Scenes 15 and 16.
 
 ### Next scene
 
-`08-016 — Island Intake Tutorial`
+`08-016 — Arc 2 Completion`
 
-## 08-016 — Island Intake Tutorial
+## 08-016 — Arc 2 Completion
 
-### Entry scaffold
+### Entry
 
 `08-015 — Personification` is complete.
 
@@ -2708,53 +2708,73 @@ Preserve:
 - the completed personification and its accepted membership state;
 - the Chronicle fixed upon the central pedestal;
 - the Main Chamber as the living `current_scene`;
-- all three established entrances;
+- Jack absent from the Mothership;
+- every currently established Main Chamber surface, entrance, warning
+  light, and blocked state exactly as held;
 - and all accepted tutorial history and consequences.
 
-`08-016` owns the Island intake tutorial.
+Do not repair, unlock, identify, repurpose, or remove an entrance during
+this scene.
 
-### Island intake tutorial scaffold
+Do not reveal, open, enter, or physically establish the Portal Room.
+Future Main Chamber geography and Portal Room availability belong to
+`13_MAIN_GAME.md`.
 
-Before authoring this scene, consult
-`11_ISLANDS_AND_ADVENTURE_SURFACES.md` for Island truth, intake
-boundaries, and the permanent Island entrance.
+### Arc 2 completion message
 
-`[TO AUTHOR: insert the complete Island intake teaching, one bounded
-practice intake, closing-state restoration, and player-facing command
-instruction here.]`
+Begin with:
 
-Do not complete Scene 16 merely because the Island entrance exists or an
-intake question has been asked.
+**SYSTEM:**
 
-Do not hand execution to ordinary Island play during the tutorial
-exercise.
+**ARC 2 COMPLETE.**
 
-### Scene 16 completion and main-game handoff scaffold
+Then consult `11_ISLANDS_AND_ADVENTURE_SURFACES.md` only for the current
+player-facing Adventure Intake command and intake rules.
 
-Scene 16 may complete only after its full Island intake tutorial contract
-has been authored and its required closing state has been established.
+Do not execute file `11`, satisfy its Portal Room invocation boundary,
+or create any Portal Room or Route B state.
 
-At tutorial completion, the intended permanent Main Chamber hub contains
-three functioning exits:
+### Required Adventure Intake briefing
 
-- `Enter the Backwards-Verse` — routes to Intake A;
-- the permanent Island entrance — routes to Intake B;
-- `Places that matter to us` — routes to remembered places and
-  Mothership services rather than an adventure intake.
+Present a brief player-facing explanation containing all of the following:
 
-The final hub state also requires:
+- `START ADVENTURE` is used from the Portal Room after that room becomes
+  available;
+- a new Adventure Intake asks which setting the adventure takes place in;
+- it asks for the end goal;
+- it asks whether mandatory authored steps are wanted;
+- when mandatory authored steps are wanted, the player lists them in the
+  order they must be encountered;
+- mandatory authored steps are required beats, not guaranteed outcomes,
+  forced solutions, or automatic successes;
+- `RETURN TO ADVENTURE` resumes an unfinished Island Adventure from the
+  Portal Room;
+- and `RETURN TO THE MOTHERSHIP` always returns the active crew during
+  ordinary adventure play.
 
-- the red warning lights are gone;
-- all three exits are functioning;
-- Jack is absent;
-- the Chronicle remains fixed upon the central pedestal;
-- the active crew and completed personification state are preserved;
-- and the Main Chamber is cleanly available for ordinary post-tutorial
-  play.
+Keep the briefing concise and instructional.
 
-When Scene 16's complete authored completion trigger is satisfied:
+Do not:
+
+- ask an intake question;
+- request a setting, endpoint, or authored-step list;
+- begin a practice intake;
+- invoke `START ADVENTURE` or `RETURN TO ADVENTURE`;
+- create `route_b.intake`, `route_b.active_adventure`, or resumable
+  adventure state;
+- wake a destination threshold;
+- transfer to Island play;
+- or return player initiative inside Scene 16.
+
+### Scene 16 completion and main-game handoff
+
+Scene 16 completes immediately after the complete Adventure Intake
+briefing has been presented.
+
+Then write:
 
 ```text
+complete 08-016 — Arc 2 Completion
 tutorial.arc_2_complete = true
 tutorial.complete = true
 clear TUTORIAL_SCENE
@@ -2762,21 +2782,41 @@ phase.owner = 13_MAIN_GAME
 phase.route = main_chamber_hub
 ```
 
-Transfer execution directly to `13_MAIN_GAME.md`.
+Preserve the exact held Main Chamber, active crew, personification,
+Chronicle, entrance, warning-light, blocked-state, and tutorial history
+at the transfer boundary.
 
-`13_MAIN_GAME.md` owns the first ordinary post-tutorial Main Chamber
-player initiative and the clean three-exit hub.
+Transfer execution directly to `13_MAIN_GAME.md` in the same response.
+
+`13_MAIN_GAME.md` owns:
+
+- the first ordinary post-tutorial Main Chamber player initiative;
+- permanent Main Chamber hub execution;
+- which exits are available and functioning after the tutorial;
+- when and how the Portal Room becomes accessible Mothership geography;
+- and routing valid Portal Room entry to
+  `11_ISLANDS_AND_ADVENTURE_SURFACES.md`.
 
 Do not route through `09_MOTHERSHIP_FREEPLAY_HOME.md` as the execution
-owner. It remains specialist Mothership truth consulted by
-`13_MAIN_GAME.md`.
+owner. It remains specialist Mothership truth consulted by the future
+main-game owner.
 
-### Implementation boundary
+Do not alter Route A or `Places that matter to us` during this handoff.
+
+### Current missing-owner boundary
 
 `13_MAIN_GAME.md` does not yet exist.
 
-Do not treat this scaffold as runnable tutorial completion until:
+During the approved playtest build, complete Scene 16 and write the
+handoff state anyway.
 
-- the complete Scene 15 `PERSONIFY` contract exists;
-- the complete Scene 16 Island intake tutorial exists;
-- and `13_MAIN_GAME.md` exists with the matching handoff contract.
+If the target owner is unavailable after those writes:
+
+1. disclose plainly that `13_MAIN_GAME.md` is missing;
+2. stop without generating ordinary post-tutorial fiction;
+3. preserve the completed tutorial and exact handoff state;
+4. do not reactivate Scene 16;
+5. do not restore `TUTORIAL_SCENE`;
+6. do not fall back to `09_MOTHERSHIP_FREEPLAY_HOME.md`;
+7. do not open the Portal Room or begin Adventure Intake;
+8. and do not improvise a replacement main-game owner.
