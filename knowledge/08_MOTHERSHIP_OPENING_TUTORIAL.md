@@ -1843,7 +1843,7 @@ Do not wait for another player input to begin this scene. Do not replay the warn
 
 ### One-time atomic entry content
 
-As the mandatory final part of the triggering assistant response, `14-4` renders this player-facing System message as ordinary Markdown, not as a fenced code block:
+As the mandatory final part of the triggering assistant response, `08-010` renders this player-facing System message as ordinary Markdown, not as a fenced code block:
 
 **SYSTEM:**
 
@@ -2006,7 +2006,7 @@ While frozen:
 
 The Hooman, Oz, Phil, and the active crew cannot answer for `USER`.
 
-### Unique true Dotted Line
+### Dotted Line render
 
 Present the authored Dotted Line here.
 
