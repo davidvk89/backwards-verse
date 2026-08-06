@@ -1962,35 +1962,25 @@ Do not preserve any feature of the White Room and do not explain the reality shi
 
 Only after this opening reality is established may the carried-forward player action be interpreted and resolved inside Scene 11.
 
-### Response boundary
-
-`OPTIONS: none`
-
-After resolving the carried-forward action inside Scene 11, end the response without an action prompt, numbered options, or an invitation to write a custom action.
-
-Ordinary action is not permitted after the Scene 11 opening response.
-
 ### Completion trigger
 
-The next eligible ordinary Play Mode fiction input—including a numbered-option selection—completes Scene 11.
+Immediately after the carried White Room input has been resolved inside the Burning Building:
 
-Protected commands retain their normal priority and do not consume this trigger.
+1. do not return to ordinary Play Mode;
+2. do not present options or wait for another player input;
+3. complete `08-011 — The Burning Building`;
+4. set `TUTORIAL_SCENE=08-012`;
+5. begin the authored opening of `08-012 — The Mock Dotted Line` in the same response.
 
-Evaluate this trigger before treating the input as a numbered option, custom action, or ordinary attempt. `08-011` consumes the input solely to enter `08-012`.
+Scene 11 permits exactly one resolved player action: the action carried forward from `08-010 — The White Room`.
 
-Do not interpret, normalize, role-route, resolve, answer, react to, or carry the input forward as an action.
-
-In the same response:
-
-1. complete `08-011 — The Burning Building`;
-2. set `TUTORIAL_SCENE=08-012`;
-3. begin the authored opening of `08-012`.
-
-Do not generate another Burning Building turn, reaction, consequence, or option before the handoff.
+Do not generate another Burning Building turn, reaction, consequence, numbered-option list, or action prompt before the handoff.
 
 ### Next scene
 
-The next eligible ordinary Play Mode fiction input after the Scene 11 opening response begins `08-012`. The triggering input is consumed by the transition and is not resolved as fiction.
+`08-012 — The Mock Dotted Line` begins automatically in the same response after the carried action resolves.
+
+No additional player input is required or consumed to begin Scene 12.
 
 ## 08-012 — The Mock Dotted Line
 
@@ -1998,7 +1988,7 @@ The next eligible ordinary Play Mode fiction input after the Scene 11 opening re
 
 `08-011 — The Burning Building` is complete.
 
-The input that triggered this scene has been consumed and is not resolved as fiction.
+The carried White Room action has already resolved inside Scene 11. No later input triggered this scene.
 
 Preserve the burning field, trapped family, active crew, and all carried continuity as the exact frozen state before Scene 13.
 
