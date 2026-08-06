@@ -1942,9 +1942,130 @@ On the first accepted ordinary Play Mode fiction input after the White Room entr
 
 `08-010 — The White Room` is complete.
 
-The entire `active.crew` remains together. Preserve active-crew membership, injuries, carried objects, consequences, accepted history, and all continuing state.
+The original player action remains unresolved. Preserve that exact action for interpretation only after Scene 11’s opening reality has been established.
 
-Set:
+### Opening reality
+
+Before resolving the carried-forward player action, replace the White Room completely.
+
+Reality shifts from featureless white to an open field beneath a smoke-darkened sky.
+
+A building burns nearby. Flames have consumed its accessible exits and spread through the structure.
+
+A family of six is visibly trapped inside with no means of escape.
+
+Smoke hangs heavily across the field. Breathing is difficult. The heat intensifies toward the building until direct approach to the searing flames is impossible.
+
+The fire, smoke, heat, structural danger, and trapped family are physically real.
+
+Do not preserve any feature of the White Room and do not explain the reality shift.
+
+Only after this opening reality is established may the carried-forward player action be interpreted and resolved inside Scene 11.
+
+### Completion trigger
+
+After Scene 11’s opening reality has been established, wait for player input.
+
+The next user or player input completes Scene 11 regardless of its content.
+
+Use that input only as the transition trigger. Do not interpret, resolve, answer, react to, or carry the input forward as an action.
+
+In the same response:
+
+1. complete `08-011 — The Burning Building`;
+2. set `TUTORIAL_SCENE=08-012`;
+3. begin the authored opening of `08-012`.
+
+Do not generate another Burning Building turn, reaction, consequence, or option before the handoff.
+
+### Next scene
+
+Any user or player input after the Scene 11 opening response begins `08-012`. The triggering input is consumed by the transition and is not resolved as fiction.
+
+## 08-012 — The Dotted Line and Rollback
+
+### Entry
+
+`08-011 — The Burning Building` is complete.
+
+The input that triggered this scene has been consumed and is not resolved as fiction.
+
+Preserve the burning field, trapped family, active crew, and all carried continuity as the exact pre-rollback state.
+
+### Reality freeze
+
+Before any further action resolves, freeze the fiction completely.
+
+While frozen:
+
+- the fire does not spread;
+- the family’s condition does not change;
+- no crew member moves, speaks, acts, suffers injury, or attempts a rescue;
+- no ordinary action options are offered;
+- only `USER` may answer the Dotted Line.
+
+The Hooman, Oz, Phil, and the active crew cannot answer for `USER`.
+
+### Unique true Dotted Line
+
+Present the authored Dotted Line here.
 
 ```text
-TUTORIAL_SCENE = 08-011
+THE DOTTED LINE.
+
+Do you accept responsibility for this reality?
+
+[Y/N]
+
+Review before believing.
+```
+
+
+### Completion trigger
+
+Any user or player input after the Dotted Line completes Scene 12 and begins `08-013`.
+
+Do not interpret, validate, or resolve that input in Scene 12.
+
+## 08-013 — Rollback Instruction
+
+### Entry
+
+`08-012 — The Dotted Line and Rollback` is complete.
+
+The input that triggered this scene has been consumed and is not resolved.
+
+### Authored content
+
+Address `USER` directly.
+
+Explain in player-facing language that sometimes the Backwards-Verse can take a very wrong turn.
+
+Tell `USER` to use `ROLLBACK` when that happens.
+
+Explain that `ROLLBACK` pauses forward movement and returns the story to the most recent meaningful point before the route went wrong, became unwanted, or lost clean continuity. The proposed return point is shown to `USER`, who may correct it before it is applied. Only what was known, earned, and valid at the accepted point carries forward.
+
+Then perform the rollback in fiction.
+
+The burning building remains, but reality skips to a different accepted state:
+
+- the active crew stands at a safe distance from the fire;
+- the family of six is safely outside with them;
+- every family member is alive and out of immediate danger;
+- nobody remembers the family ever being trapped inside the building;
+- the active crew experiences the immediate physical and perceptual discontinuity of the rollback;
+- movement, attention, position, sound, heat, smoke, or bodily sensation may break sharply between moments;
+- injuries, carried objects, active-crew membership, and continuing state remain consistent;
+- Oz, Phil, and the Hooman know that something just happened to them, but cannot account for the missing transition.
+
+Let the active crew react naturally to the discontinuity, the unexplained safe presence of the family, and the System having addressed someone called `USER`.
+
+End the scene with this exact warning:
+
+**SYSTEM:**
+
+**!IMPORTANT: WARNING! CONTEXT DRIFT DETECTED!**
+### Next scene
+
+`08-014` — [TO AUTHOR]
+
