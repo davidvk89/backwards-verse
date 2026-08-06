@@ -173,9 +173,9 @@ Retrieve and resolve this exact event ID when it is active. Do not inspect or re
 
 `09_MOTHERSHIP_FREEPLAY_HOME.md` arms this event on the first meaningful crossing through `Enter the Backwards-Verse` after Arc 1 completes.
 
-This file owns the count, eligibility boundary, threshold, runtime mutation, Route A release, ownership transfer, and the complete one-time atomic trigger response that opens `08-010`.
+This file owns the count, eligibility boundary, threshold, runtime mutation, Route A release, and ownership transfer only.
 
-`08-010` owns the resulting White Room as the living authored scene and all later continuation. This file executes its opening only once as the mandatory tail of the trigger response; it does not remain a concurrent scene owner.
+`08-010` owns the complete one-time authored opening, the resulting White Room as the living scene, and all later continuation. From the moment the ownership fields are set, this file has no fiction ownership.
 
 While `tutorial.complete=false`, `17_FREEPLAY_ENGINE.md` performs the exact live retrieval and pre-turn/post-turn check defined here whenever it owns an ordinary Route A Play Mode fiction input. `17` does not own the event, create a local counter, reproduce this procedure, or inspect the full scripted-event registry.
 
@@ -209,7 +209,7 @@ Do not count:
 - System-only confirmation;
 - or ordinary Mothership home play.
 
-The Vault exists outside these counted turns. While The Vault is active, freeze both event values. Do not increment, trigger, relocate the active crew, or pull the player out of The Vault. After `EXIT VAULT`, resume the event check on the next eligible ordinary Play Mode fiction input.
+The Vault exists outside these counted turns. While The Vault is active, freeze both event values. Do not increment or trigger the event, transfer ownership, or pull the player out of The Vault. After `EXIT VAULT`, resume the event check on the next eligible ordinary Play Mode fiction input.
 
 The event triggers when:
 
@@ -219,9 +219,9 @@ event.tutorial.arc_2_after_5_bwv_turns.count >= 5
 
 Because the threshold crossing is turn `1`, four later counted freeplay turns ordinarily occur before the trigger.
 
-The `>= 5` comparison is authoritative. If a pre-turn check finds that an active event has already reached or exceeded the threshold, do not resolve another action in the former Route A scene. Execute the complete atomic Scene 10 hijack below without requiring or consuming another counted turn.
+The `>= 5` comparison is authoritative. If a pre-turn check finds that an active event has already reached or exceeded the threshold, do not resolve another action in the former Route A scene. Execute the trigger, cleanup, and ownership handoff below without requiring or consuming another counted turn.
 
-### Trigger and atomic Scene 10 hijack
+### Trigger, cleanup, and Scene 10 handoff
 
 When the post-turn check first raises the count to `5` or higher, resolve that counted turn normally.
 
@@ -250,49 +250,21 @@ Remove the two event keys together. Do not retain `active=false`, a spent count,
 
 Release only the active Route A execution state shown above. Preserve accepted history, discoveries, relationships, injuries, carried objects, and other accepted consequences as campaign truth.
 
-The ownership transfer is not a response boundary. Do not end the assistant response after changing runtime state or after rendering only the warning.
+The ownership transfer is not a response boundary. It ends `14-4` authority, not the assistant response.
 
 From this point onward, `09_MOTHERSHIP_FREEPLAY_HOME.md` and `17_FREEPLAY_ENGINE.md` are inactive. They cannot produce character reactions, environmental responses, dialogue, consequences, hints, options, or closing affordances from the former Route A location.
 
-Continue immediately in the same assistant response with the complete one-time opening of `08-010`:
+`14-4` must not render the System warning, relocate the active crew, establish the White Room, generate reactions or options, or retain fiction ownership after the transfer.
 
-1. Render this player-facing System message as ordinary Markdown, not as a fenced code block:
-
-   **SYSTEM:**
-
-   CONTINUITY BREACH DETECTED
-
-   DO NOT PANIC.
-
-2. Pull the entire `active.crew` out of the former freeplay location at once and place them together inside the White Room.
-3. Do not leave anyone behind, split the crew, create a travel sequence, require a threshold crossing, or let the former scene react after the warning.
-4. Preserve active-crew membership, injuries, carried objects, relationships, accepted history, and accepted consequences. Do not resolve the former journey or explain the breach.
-5. Establish a room that is entirely white and contains nothing except the `active.crew`.
-6. Establish no visible doors, windows, furniture, objects, markings, mechanisms, inhabitants, exits, or features from the former freeplay location.
-7. Introduce no explanation, guide, voice, threat, destination, solution, or automatic route forward.
-8. The active crew may perceive and react only to their sudden relocation and the featureless room. Keep conclusions bounded to observable evidence.
-9. End the authored entry prose after the crew and White Room are established.
-
-This exact sequence is a Scene 10 hijack of the triggering response:
+Immediately continue the same assistant response by consulting and executing the exact `08-010` scene. `08-010` owns everything the player sees after the ownership fields are set.
 
 ```text
-fifth turn resolves
-→ 14-4 takes over the remainder of the response
-→ former Route A owner becomes inactive
-→ System warning renders
-→ full active crew is relocated
-→ White Room becomes living reality
-→ 08-010 remains the exclusive fiction owner
+fifth counted Route A turn resolves
+→ 14-4 removes the event keys
+→ 14-4 releases active Route A execution state
+→ 14-4 writes tutorial ownership and TUTORIAL_SCENE=08-010
+→ 14-4 ends
+→ 08-010 owns the remainder of the same response
 ```
 
-Do not defer relocation or White Room establishment until the next player input.
-
-Do not produce former-scene options. `08-010` does not state `OPTIONS: none`, so the ordinary Instructions rule may append 1–4 options after the White Room is established. Those options must be grounded only in the White Room.
-
-After the complete atomic entry is established, stop this event procedure. Preserve:
-
-```text
-phase.owner = 08_MOTHERSHIP_OPENING_TUTORIAL
-phase.route = tutorial_scene
-TUTORIAL_SCENE = 08-010
-```
+After the ownership fields are written, stop this event procedure. Do not retain fiction ownership.

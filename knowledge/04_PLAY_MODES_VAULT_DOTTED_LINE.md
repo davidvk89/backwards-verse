@@ -7,7 +7,7 @@ This file owns the shared pause, review-channel, responsibility-gate, and review
 It owns:
 
 - The Vault pause boundary;
-- the distinction between Initial, true, and gag Dotted Line appearances;
+- the distinction between Initial, true, mock, and gag Dotted Line appearances;
 - the Load Line import-authority boundary;
 - raw-input ownership and review behavior for registered true Dotted Line events;
 - the generic `ROLLBACK` review transaction;
@@ -35,6 +35,7 @@ Keep these interaction classes distinct:
 
 - **Initial Dotted Line:** the hardcoded pre-fiction responsibility gate owned by `instructions.md`;
 - **true Dotted Line:** a registered human-responsibility boundary that freezes the world and owns raw input until its event resolves;
+- **Mock Dotted Line:** an authored imitation of visible Dotted Line framing that does not activate true Dotted Line consent or raw-input mechanics;
 - **gag Dotted Line:** brief in-scene paperwork that does not interrupt the human player;
 - **Load Line:** the final Vault import-authority gate for proposed continuation state;
 - **review transaction:** a bounded review procedure such as generic `ROLLBACK` or Chronicle Card draft acceptance;
@@ -196,16 +197,15 @@ When invoked:
 
 This transaction's correction handling does not become a general Dotted Line answer loop.
 
-A registered authored forced-rollback event may define different answer handling.
+The Arc 2 family-fire sequence is not a forced-rollback exception.
 
-The family-in-fire event remains the accepted exception:
+It uses an authored **Mock Dotted Line** owned by `08-012`.
 
-- establish `branch.last_viable_position` before the fire becomes unavoidable;
-- both `Y` and `N` return to that authored viable position;
-- the Hooman gets the family out before the building catches fire;
-- request no additional confirmation.
+A Mock Dotted Line imitates the visible responsibility framing of a true Dotted Line, but it is not a registered true Dotted Line, consent gate, strict Y/N raw-input owner, or generic `ROLLBACK` transaction.
 
-The generic command is not a true Dotted Line. The authored family-fire event remains a registered true Dotted Line.
+Its eligible input follows the fixed authored continuation under `08`; it is not interpreted as acceptance or refusal.
+
+`08-013` then advances the tutorial forward. It does not execute a rollback or create an exception to the generic `ROLLBACK` rules above.
 
 ## 04-032 — Load Line Import-Authority Gate
 

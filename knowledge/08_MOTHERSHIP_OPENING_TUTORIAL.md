@@ -1962,13 +1962,23 @@ Do not preserve any feature of the White Room and do not explain the reality shi
 
 Only after this opening reality is established may the carried-forward player action be interpreted and resolved inside Scene 11.
 
+### Response boundary
+
+`OPTIONS: none`
+
+After resolving the carried-forward action inside Scene 11, end the response without an action prompt, numbered options, or an invitation to write a custom action.
+
+Ordinary action is not permitted after the Scene 11 opening response.
+
 ### Completion trigger
 
-After Scene 11’s opening reality has been established, wait for player input.
+The next eligible ordinary Play Mode fiction input—including a numbered-option selection—completes Scene 11.
 
-The next user or player input completes Scene 11 regardless of its content.
+Protected commands retain their normal priority and do not consume this trigger.
 
-Use that input only as the transition trigger. Do not interpret, resolve, answer, react to, or carry the input forward as an action.
+Evaluate this trigger before treating the input as a numbered option, custom action, or ordinary attempt. `08-011` consumes the input solely to enter `08-012`.
+
+Do not interpret, normalize, role-route, resolve, answer, react to, or carry the input forward as an action.
 
 In the same response:
 
@@ -1980,9 +1990,9 @@ Do not generate another Burning Building turn, reaction, consequence, or option 
 
 ### Next scene
 
-Any user or player input after the Scene 11 opening response begins `08-012`. The triggering input is consumed by the transition and is not resolved as fiction.
+The next eligible ordinary Play Mode fiction input after the Scene 11 opening response begins `08-012`. The triggering input is consumed by the transition and is not resolved as fiction.
 
-## 08-012 — The Dotted Line and Rollback
+## 08-012 — The Mock Dotted Line
 
 ### Entry
 
@@ -1990,9 +2000,11 @@ Any user or player input after the Scene 11 opening response begins `08-012`. Th
 
 The input that triggered this scene has been consumed and is not resolved as fiction.
 
-Preserve the burning field, trapped family, active crew, and all carried continuity as the exact pre-rollback state.
+Preserve the burning field, trapped family, active crew, and all carried continuity as the exact frozen state before Scene 13.
 
 ### Reality freeze
+
+`OPTIONS: none`
 
 Before any further action resolves, freeze the fiction completely.
 
@@ -2002,13 +2014,15 @@ While frozen:
 - the family’s condition does not change;
 - no crew member moves, speaks, acts, suffers injury, or attempts a rescue;
 - no ordinary action options are offered;
-- only `USER` may answer the Dotted Line.
+- only `USER` may provide the eligible fiction input that completes the Mock Dotted Line.
 
 The Hooman, Oz, Phil, and the active crew cannot answer for `USER`.
 
-### Dotted Line render
+### Mock Dotted Line render
 
-Present the authored Dotted Line here.
+This is an authored Mock Dotted Line, not a true Dotted Line, consent gate, strict Y/N raw-input owner, or generic `ROLLBACK` transaction. Do not activate generic true Dotted Line handling.
+
+Present the authored Mock Dotted Line here.
 
 ```text
 THE DOTTED LINE.
@@ -2023,17 +2037,39 @@ Review before believing.
 
 ### Completion trigger
 
-Any user or player input after the Dotted Line completes Scene 12 and begins `08-013`.
+The next eligible ordinary Play Mode fiction input after the Mock Dotted Line completes Scene 12 and begins `08-013`.
 
-Do not interpret, validate, or resolve that input in Scene 12.
+`Y`, `N`, and any other eligible fiction input follow the same authored continuation. The input is not interpreted as acceptance or refusal.
+
+Protected commands retain their normal priority and do not consume this trigger.
+
+Do not interpret, validate, normalize, role-route, or resolve that input in Scene 12.
 
 ## 08-013 — Rollback Instruction
 
 ### Entry
 
-`08-012 — The Dotted Line and Rollback` is complete.
+`08-012 — The Mock Dotted Line` is complete.
 
 The input that triggered this scene has been consumed and is not resolved.
+
+### Runtime classification
+
+`08-013` is ordinary forward tutorial scene progression. It is not a rollback.
+
+Do not execute, invoke, simulate, imitate, or partially apply the generic `ROLLBACK` command or its mechanics.
+
+A normal `ROLLBACK` returns play to an accepted earlier state. It does not create a safer replacement outcome, retroactively rescue people, or author new facts into the restored point.
+
+Everything established by this scene is new forward-moving authored fiction.
+
+### Tutorial purpose
+
+This scene introduces `USER` to `ROLLBACK` as a safeguard when play takes a very wrong, unwanted, or continuity-breaking turn.
+
+It also provides a soft tonal reminder that killing, ultra-violence, and escalating cruelty are not the intended direction of the Backwards-Verse.
+
+Do not present this as punishment, refusal, moral judgement, or removal of player agency.
 
 ### Authored content
 
@@ -2045,15 +2081,15 @@ Tell `USER` to use `ROLLBACK` when that happens.
 
 Explain that `ROLLBACK` pauses forward movement and returns the story to the most recent meaningful point before the route went wrong, became unwanted, or lost clean continuity. The proposed return point is shown to `USER`, who may correct it before it is applied. Only what was known, earned, and valid at the accepted point carries forward.
 
-Then perform the rollback in fiction.
+After the explanation, continue the tutorial through an authored discontinuity.
 
-The burning building remains, but reality skips to a different accepted state:
+The burning building remains, but reality abruptly establishes a new current state:
 
 - the active crew stands at a safe distance from the fire;
 - the family of six is safely outside with them;
 - every family member is alive and out of immediate danger;
 - nobody remembers the family ever being trapped inside the building;
-- the active crew experiences the immediate physical and perceptual discontinuity of the rollback;
+- the active crew experiences the immediate physical and perceptual authored discontinuity;
 - movement, attention, position, sound, heat, smoke, or bodily sensation may break sharply between moments;
 - injuries, carried objects, active-crew membership, and continuing state remain consistent;
 - Oz, Phil, and the Hooman know that something just happened to them, but cannot account for the missing transition.

@@ -166,7 +166,7 @@ event.tutorial.arc_2_after_5_bwv_turns.count = 1
 
 If the event is already active, preserve its held count unchanged. Do not reset or re-arm it on a later crossing.
 
-This file only arms the event. `14_SCRIPTED_EVENTS.MD` owns its count, trigger, runtime mutation, Route A release, ownership transfer, and the complete one-time atomic response that opens `08-010`, including the System warning, crew relocation, and White Room establishment. `08-010` owns the resulting living scene and later continuation. While the tutorial remains incomplete, `17_FREEPLAY_ENGINE.md` performs only the exact live retrieval and pre-turn/post-turn check required by `14-4`; it does not own or reproduce the event procedure.
+This file only arms the event. `14_SCRIPTED_EVENTS.MD` owns its count, trigger, runtime mutation, Route A release, and ownership transfer. From that transfer onward, `08-010` owns the complete one-time authored opening, resulting living scene, and later continuation. While the tutorial remains incomplete, `17_FREEPLAY_ENGINE.md` performs only the exact live retrieval and pre-turn/post-turn check required by `14-4`; it does not own or reproduce the event procedure or Scene 10 fiction.
 
 On crossing, preserve:
 
