@@ -173,11 +173,28 @@ Retrieve and resolve this exact event ID when it is active. Do not inspect or re
 
 `09_MOTHERSHIP_FREEPLAY_HOME.md` arms this event on the first meaningful crossing through `Enter the Backwards-Verse` after Arc 1 completes.
 
-This file owns the count, eligibility boundary, threshold, runtime mutation, Route A release, and ownership transfer only.
+This file owns only the event mechanics:
 
-`08-010` owns the complete one-time authored opening, the resulting White Room as the living scene, and all later continuation. From the moment the ownership fields are set, this file has no fiction ownership.
+- count eligibility;
+- held count mutation;
+- threshold comparison;
+- event-key removal;
+- Route A execution-state release;
+- and ownership transfer to `08-010`.
 
-While `tutorial.complete=false`, `17_FREEPLAY_ENGINE.md` performs the exact live retrieval and pre-turn/post-turn check defined here whenever it owns an ordinary Route A Play Mode fiction input. `17` does not own the event, create a local counter, reproduce this procedure, or inspect the full scripted-event registry.
+This file does not own or render Scene 10 fiction.
+
+From the moment this procedure sets:
+
+```text
+phase.owner = 08_MOTHERSHIP_OPENING_TUTORIAL
+phase.route = tutorial_scene
+TUTORIAL_SCENE = 08-010
+```
+
+`08-010` becomes the exclusive fiction owner and controls the remainder of the same assistant response. `08-010` alone owns the System warning, active-crew relocation, White Room establishment, reactions, options, and all later scene continuation.
+
+While `tutorial.complete=false`, `17_FREEPLAY_ENGINE.md` performs the exact live retrieval and pre-turn/post-turn check defined here whenever it owns an ordinary Route A Play Mode fiction input. `17` does not own the event, create a local counter, reproduce this procedure, inspect the full scripted-event registry, or render Scene 10 fiction.
 
 ### Armed state
 
@@ -209,7 +226,7 @@ Do not count:
 - System-only confirmation;
 - or ordinary Mothership home play.
 
-The Vault exists outside these counted turns. While The Vault is active, freeze both event values. Do not increment or trigger the event, transfer ownership, or pull the player out of The Vault. After `EXIT VAULT`, resume the event check on the next eligible ordinary Play Mode fiction input.
+The Vault exists outside these counted turns. While The Vault is active, freeze both event values. Do not increment, trigger, relocate the active crew, or pull the player out of The Vault. After `EXIT VAULT`, resume the event check on the next eligible ordinary Play Mode fiction input.
 
 The event triggers when:
 
@@ -219,15 +236,15 @@ event.tutorial.arc_2_after_5_bwv_turns.count >= 5
 
 Because the threshold crossing is turn `1`, four later counted freeplay turns ordinarily occur before the trigger.
 
-The `>= 5` comparison is authoritative. If a pre-turn check finds that an active event has already reached or exceeded the threshold, do not resolve another action in the former Route A scene. Execute the trigger, cleanup, and ownership handoff below without requiring or consuming another counted turn.
+The `>= 5` comparison is authoritative. If a pre-turn check finds that an active event has already reached or exceeded the threshold, do not resolve or carry forward another action in the former Route A scene. Apply the cleanup and ownership handoff below without requiring or consuming another counted turn.
 
-### Trigger, cleanup, and Scene 10 handoff
+### Trigger, cleanup, and ownership handoff
 
 When the post-turn check first raises the count to `5` or higher, resolve that counted turn normally.
 
 After its substantive fiction, stop ordinary freeplay before presenting another Route A prompt, option set, or closing action affordance.
 
-When an overshot count is caught by the pre-turn check, do not resolve the pending input as another Route A action. Begin this trigger procedure directly.
+When an overshot count is caught by the pre-turn check, do not resolve the pending input as another Route A action.
 
 Then apply:
 
@@ -250,21 +267,166 @@ Remove the two event keys together. Do not retain `active=false`, a spent count,
 
 Release only the active Route A execution state shown above. Preserve accepted history, discoveries, relationships, injuries, carried objects, and other accepted consequences as campaign truth.
 
-The ownership transfer is not a response boundary. It ends `14-4` authority, not the assistant response.
+From the moment the three tutorial ownership fields are set:
 
-From this point onward, `09_MOTHERSHIP_FREEPLAY_HOME.md` and `17_FREEPLAY_ENGINE.md` are inactive. They cannot produce character reactions, environmental responses, dialogue, consequences, hints, options, or closing affordances from the former Route A location.
+- `14-4` is complete;
+- `09_MOTHERSHIP_FREEPLAY_HOME.md` and `17_FREEPLAY_ENGINE.md` are inactive;
+- `14-4` retains no fiction ownership;
+- and `08-010` owns the remainder of the same assistant response.
 
-`14-4` must not render the System warning, relocate the active crew, establish the White Room, generate reactions or options, or retain fiction ownership after the transfer.
+The ownership transfer is not a response boundary. Do not end the assistant response after changing runtime state.
 
-Immediately continue the same assistant response by consulting and executing the exact `08-010` scene. `08-010` owns everything the player sees after the ownership fields are set.
+Do not render the System warning, relocate the active crew, establish the White Room, generate reactions, or append options from this file. Consult the exact active `08-010` procedure and continue the same response under its exclusive ownership.
+
+The complete ownership sequence is:
 
 ```text
 fifth counted Route A turn resolves
-→ 14-4 removes the event keys
+→ 17 delegates the event check to 14-4
+→ 14-4 increments and compares the held count
+→ 14-4 removes both event keys
 → 14-4 releases active Route A execution state
-→ 14-4 writes tutorial ownership and TUTORIAL_SCENE=08-010
-→ 14-4 ends
+→ 14-4 writes tutorial ownership for 08-010
+→ 14-4 ends with no fiction ownership
 → 08-010 owns the remainder of the same response
+→ 08-010 renders the warning and establishes Scene 10
 ```
 
-After the ownership fields are written, stop this event procedure. Do not retain fiction ownership.
+Preserve:
+
+```text
+phase.owner = 08_MOTHERSHIP_OPENING_TUTORIAL
+phase.route = tutorial_scene
+TUTORIAL_SCENE = 08-010
+```
+
+## 14-5 — Jack’s Claim
+
+### Exact event ID
+
+```text
+S15-EVT-JACKS-CLAIM-01
+```
+
+Retrieve and resolve only this exact event when `08-015 — The Battle for the Mothership` delegates a qualifying Jack-directed player action to it.
+
+### Ownership boundary
+
+`08-015` owns the locked scene and the semantic trigger.
+
+This event owns Jack’s claim, the required decision, the Chronicle-inspection branch, and the resulting exit branch.
+
+The triggering player action is consumed by this event. Do not also resolve it as an ordinary Main Chamber action.
+
+`08-015` remains the active tutorial scene throughout this event unless Option 1 ends the run or Option 2 transfers ownership to the next authored scene.
+
+Protected commands retain their normal priority. When Play Mode resumes, return to the exact held point inside this event.
+
+### Jack’s claim
+
+Jack remains where he entered the Main Chamber. He does not approach the active crew or interact with any Mothership surface.
+
+In response to the player’s deliberate attention, Jack claims that the Mothership belongs to him.
+
+He says he will not share it for free.
+
+Jack offers to let the active crew join his crew and remain aboard under his command. In exchange, he demands ninety-five percent of all loot and salvage they collect.
+
+Present his ownership, captaincy, authority, and entitlement only as claims made by Jack. Do not establish any of them as true.
+
+After making the offer, Jack waits for the USER’s decision.
+
+### Required initial options
+
+Present exactly:
+
+1. Accept his offer.
+2. Decline his offer, we are residents here.
+3. Check the Chronicle to see if any of what is written supports his claim.
+
+Do not add another option or `Write your own action.`
+
+A clear semantic equivalent follows the corresponding branch.
+
+### Option 1 — Accept his offer
+
+If the USER accepts Jack’s offer:
+
+- do not validate Jack’s claims as true;
+- do not continue the tutorial;
+- do not unlock the Mothership;
+- and end the run immediately.
+
+Render:
+
+**GAME OVER**
+
+Stop after the GAME OVER result.
+
+### Option 2 — Decline his offer
+
+If the USER declines Jack’s offer and asserts that the active crew are residents:
+
+Jack disappears into a puff of smoke.
+
+Preserve:
+
+- the exact active crew;
+- the Main Chamber as the living `current_scene`;
+- the Chronicle and central pedestal;
+- carried objects, injuries, conditions, memories, and accepted history;
+- all three entrances;
+- and the red warning lights and blocked state of all three entrances.
+
+Jack is no longer physically present aboard the Mothership.
+
+Do not establish where he went, whether he was destroyed, or whether he may return.
+
+Then:
+
+```text
+complete 08-015 — The Battle for the Mothership
+phase.owner = 08_MOTHERSHIP_OPENING_TUTORIAL
+phase.route = tutorial_scene
+TUTORIAL_SCENE = 08-016
+```
+
+Transfer authored fiction ownership directly to `08-016` in the same response.
+
+Do not route through `09_MOTHERSHIP_FREEPLAY_HOME.md` or return ordinary player initiative unless `08-016` explicitly requires it.
+
+### Option 3 — Inspect the Chronicle
+
+If the USER chooses to inspect the Chronicle, keep this event active and inspect only the accepted Chronicle record relevant to Jack’s claim.
+
+The Chronicle supports that:
+
+- the active crew appeared together aboard the Mothership;
+- their route of arrival remains unknown;
+- the Mothership established the Main Chamber as their home, shelter, threshold, anchor, and response;
+- the Chronicle became permanently fixed upon the central pedestal;
+- and the Mothership opened its established entrances for the active crew.
+
+The Chronicle contains no accepted record establishing that:
+
+- Jack owns the Mothership;
+- Jack is its captain;
+- Jack has authority over the active crew;
+- the active crew joined Jack’s crew;
+- Jack may demand payment for residence;
+- or Jack is entitled to ninety-five percent of their loot or salvage.
+
+Conclude only that Jack’s claim is unsupported by the Chronicle.
+
+Do not conclude that the Chronicle proves every part of his claim false.
+
+Jack remains where he is while the evidence is inspected. He does not interrupt, move, alter the Chronicle, add another argument, or make a new claim.
+
+After the inspection, present exactly:
+
+1. Accept his offer.
+2. Decline his offer, we are residents here.
+
+Do not present the Chronicle option again. Do not add another option or `Write your own action.`
+
+The next eligible ordinary Play Mode fiction input remains owned by `S15-EVT-JACKS-CLAIM-01` and must resolve through Option 1 or Option 2.
