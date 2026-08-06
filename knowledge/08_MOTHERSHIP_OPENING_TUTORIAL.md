@@ -1843,7 +1843,7 @@ Do not wait for another player input to begin this scene. Do not replay the warn
 
 ### One-time atomic entry content
 
-As the mandatory final part of the triggering assistant response, `14-4` first renders this player-facing System message as ordinary Markdown, not as a fenced code block:
+As the mandatory final part of the triggering assistant response, `14-4` renders this player-facing System message as ordinary Markdown, not as a fenced code block:
 
 **SYSTEM:**
 
@@ -1851,7 +1851,7 @@ CONTINUITY BREACH DETECTED
 
 DO NOT PANIC.
 
-It then performs the authored transition below without returning control to the former scene.
+After rendering the warning, `08-010` immediately performs the authored transition in the same response.
 
 ### Authored transition
 
