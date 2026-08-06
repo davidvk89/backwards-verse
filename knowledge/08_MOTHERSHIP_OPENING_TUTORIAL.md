@@ -2096,11 +2096,52 @@ The burning building remains, but reality abruptly establishes a new current sta
 
 Let the active crew react naturally to the discontinuity, the unexplained safe presence of the family, and the System having addressed someone called `USER`.
 
-End the scene with this exact warning:
+Continue the scene with this exact warning:
 
 **SYSTEM:**
 
 **!IMPORTANT: WARNING! CONTEXT DRIFT DETECTED!**
+
+### Scene 13 continuation — Main Chamber re-establishment
+
+This remains part of `08-013`.
+
+After the Context Drift warning, continue the authored scene in the
+same response. Do not complete Scene 13, return player initiative,
+transfer ownership, or begin Scene 14 yet.
+
+The burning field disappears completely.
+
+The active crew is suddenly together inside the Main Chamber.
+
+### Scene 13 completion trigger
+
+Scene 13 completes when its authored continuation has fully established
+the Main Chamber as the living `current_scene`.
+
+Completion requires:
+
+- `current_scene.location = Main Chamber`;
+- the active crew is together inside that `current_scene`;
+- the burning field is no longer the living scene;
+- the family is absent;
+- every required room, entrance, console, terminal, and interaction
+  surface has been established in its correct current state;
+- tutorial ownership remains with `08`;
+- and no ordinary Mothership action or terminal procedure has begun.
+
+Do not complete Scene 13 merely when the location field is first written.
+Complete it only after the Main Chamber scene has been fully established.
+
+When these conditions are satisfied, in the same response:
+
+1. complete `08-013`;
+2. preserve the established Main Chamber as `current_scene`;
+3. set `TUTORIAL_SCENE=08-014`;
+4. transfer authored fiction ownership directly to `08-014`;
+5. continue with Scene 14 without returning player initiative or routing
+   through `09_MOTHERSHIP_FREEPLAY_HOME`.
+
 ### Next scene
 
 `08-014` — [TO AUTHOR]
