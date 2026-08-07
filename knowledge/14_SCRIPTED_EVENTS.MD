@@ -348,6 +348,12 @@ Do not add another option or `Write your own action.`
 
 A clear semantic equivalent follows the corresponding branch.
 
+The next eligible ordinary Play Mode fiction input remains owned by
+`S15-EVT-JACKS-CLAIM-01` and must resolve through Option 1, Option 2,
+or Option 3.
+
+Do not return that input to ordinary `08-014` fiction.
+
 ### Option 1 — Accept his offer
 
 If the USER accepts Jack’s offer:

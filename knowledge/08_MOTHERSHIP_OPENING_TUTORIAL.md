@@ -2434,6 +2434,14 @@ Before the trigger fires, Jack does not:
 Before resolving each accepted ordinary Play Mode fiction input, inspect
 the semantic direction of `player.action`.
 
+When the current input is a numbered option, inspect that option only
+to determine its intended semantic direction for this trigger.
+
+This inspection does not invoke, expand, normalize, or resolve the option.
+
+If its intended action targets Jack, consume the raw numbered input
+through this trigger and do not execute the numbered option separately.
+
 Trigger exact scripted event:
 
 ```text
