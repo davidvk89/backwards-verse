@@ -2,17 +2,20 @@
 
 ## 05-000 — Ownership
 
-This file owns the reviewed continuation artifact:
+This file owns continuation artifact serialization:
 
-- the human-readable Chronicle Card;
-- the structured Context Packet;
+- the ordinary reviewed human-readable Chronicle Card;
+- the ordinary reviewed structured Context Packet;
 - canonical continuation field names;
 - minimum packet completeness;
 - draft validation;
 - accepted packet authority;
-- and restoration boundaries.
+- restoration boundaries;
+- and the narrow best-effort tutorial-completion handoff defined in `05-031A`.
 
-This file records accepted runtime state. It does not create missing runtime values, perform commands, resolve fiction, authorize personification, decide responsibility, execute rollback, or invent Island state.
+The ordinary reviewed save path records exact accepted runtime state. It does not create missing runtime values, perform commands, resolve fiction, authorize personification, decide responsibility, execute rollback, or invent Island state.
+
+`05-031A` is deliberately different: it is a lossy tutorial-to-main-game continuity fallback. It preserves accepted history and durable people continuity while allowing retired tutorial execution state to be omitted or reset by the future main-game owner.
 
 `01_SPECIAL_ACTIONS.md` owns creation and load commands. `04_PLAY_MODES_VAULT_DOTTED_LINE.md` owns draft acceptance and the Load Line. Runtime specialists own the values that this file preserves.
 
@@ -952,34 +955,180 @@ On accepted finalization, create one UTF-8 `.txt` file containing the complete f
 
 Finalization records reviewed campaign state. It does not create new campaign history merely by formatting it.
 
-## 05-031A — Authored Tutorial-Completion Snapshot
+## 05-031A — Authored Tutorial-Completion Handoff
 
-An authored tutorial scene may require one automatic Chronicle Card and Context Packet snapshot at its closing boundary.
+`08-016 — Arc 2 Completion` invokes one automatic Chronicle Card and Context Packet handoff after the tutorial has genuinely completed.
 
-This path is valid only when the active authored scene explicitly invokes it after writing its accepted closing state and before handing execution to the next owner.
+This is an emergency continuity fallback for a player who may reach the end of the tutorial without a recent reviewed save. It is **not** an exact runtime snapshot and does not replace the ordinary `SAVE GAME`, `CREATE CC`, or `CREATE CHRONICLE CARD` procedure.
 
-This snapshot is not `SAVE GAME`, `CREATE CC`, or `CREATE CHRONICLE CARD`. It is not player input, does not enter The Vault, does not create `chronicle.pending_card_draft`, does not invoke the Chronicle acceptance event, and does not require another Dotted Line or player authorization.
+It is not player input, does not enter The Vault, does not create `chronicle.pending_card_draft`, does not invoke Chronicle acceptance, and does not require another Dotted Line or player authorization.
 
-When invoked:
+### Success law
 
-1. read the exact accepted closing state after the authored scene's final state writes;
-2. produce one complete human-readable Chronicle Card;
-3. produce one complete canonical Context Packet containing its mandatory `story` block and structured state;
-4. validate the complete snapshot under `05-042`;
-5. emit one save artifact containing the Chronicle Card followed by the Context Packet, using the finalized artifact format defined in `05-031`;
-6. only after that snapshot step resolves, return control to the invoking scene's existing handoff procedure.
+Once a completed Scene 16 invokes this procedure, produce the best truthful handoff artifact supported by the accepted context that remains available.
 
-Do not initialize, infer, estimate, recalculate, reconstruct, or silently correct missing state for this path. The three-counter `0` fallback in `05-040` is not available because this snapshot has no Vault review.
+Prefer an imperfect but useful handoff over no artifact.
 
-If any mandatory held value is unavailable or the snapshot fails validation, do not emit an incomplete artifact. Preserve the completed campaign state, disclose the snapshot failure plainly, and return control to the invoking scene's existing handoff or missing-owner boundary without inventing replacement state.
+For this path only, `05-031A` overrides the ordinary minimum-structure, mandatory-runtime, and blocking-validation requirements in `05-039`, `05-040`, and `05-042` wherever those requirements conflict with this best-effort handoff profile. The single `context_packet` root and `schema_version` remain the shared envelope.
 
-If file creation is unavailable or fails after a complete snapshot passes validation, present the same complete Chronicle Card followed by the same complete Context Packet as ordinary Markdown. This is the fallback presentation of the same snapshot, not a different save procedure.
+Missing obsolete tutorial mechanics, stale owner-specific values, unavailable counters, incomplete ordinary runtime fields, harmless structural inconsistency, or failure to satisfy the strict ordinary validator in `05-042` must **not** suppress this artifact.
 
-The snapshot records already accepted campaign truth. It does not create new history, consent, personification, route state, geography, success, or consequence.
+Do not use `05-040` mandatory-runtime completeness as a gate for this path. Do not require `points.amount`, `funk.pressure`, `metal.pressure`, `combat.enabled`, `text.mode`, route queues, tutorial event counters, temporary locks, temporary scene IDs, or other retired tutorial execution values merely because an ordinary reviewed save would require them.
+
+The future `13_MAIN_GAME.md` owns fresh Main Game runtime initialization and may discard, reset, normalize, or ignore stale tutorial runtime on load.
+
+### Required handoff focus
+
+Try hardest to preserve the following durable continuity:
+
+1. that the tutorial completed;
+2. compact accepted narrative history sufficient to understand how the campaign reached Main Game;
+3. important unresolved narrative matters;
+4. the current active crew;
+5. every accepted PERSONIFY person and the accepted function that makes that person persistent;
+6. accepted contacts and other persistent or reachable people;
+7. people the crew has previously met when remembered recognition may matter later;
+8. persistent relationships, obligations, known places, or consequences that remain narratively meaningful;
+9. the post-tutorial world anchor: the active crew is home aboard the **Mothership**, entering Main Game in the **Main Chamber**.
+
+The Mothership / Main Chamber anchor is authored directly by Scene 16 as the intended post-tutorial entry point, so this handoff may write that anchor without reconstructing uncertain runtime. Other exact Main Chamber execution state, entrance locks, warning lights, released route machinery, and tutorial-only geometry are not required merely because they existed at Scene 16 completion.
+
+### Best-effort Context Packet profile
+
+Use one `context_packet` root and `schema_version: bwv.context_packet.v1`, but mark this reduced profile explicitly so future load can distinguish it from an ordinary exact-runtime save:
+
+```yaml
+context_packet:
+  schema_version: bwv.context_packet.v1
+
+  handoff:
+    kind: tutorial_completion
+    tutorial_complete: true
+    target_owner: 13_MAIN_GAME
+    runtime_policy: reset_on_main_game_entry
+    home: Mothership
+    location: Main Chamber
+    warnings: []
+
+  story:
+    current_position: >-
+      <best truthful post-tutorial position anchored in the Main Chamber aboard the Mothership>
+    accepted_history:
+      - <compact accepted history still supported by context>
+    unresolved_matters:
+      - <important unresolved narrative matter; empty list is allowed>
+    strongest_continuation_point: >-
+      Begin Main Game from the Main Chamber aboard the Mothership with the preserved people and history.
+
+  active_crew:
+    members:
+      - name: <best supported stable accepted name>
+        embodied_roles: [<accepted roles when available>]
+
+  personifications:  # omit when none were accepted
+    - name: <stable accepted name>
+      embodied_roles: [<accepted roles when available>]
+      originating_function: <accepted function when available>
+      mantle: <accepted mantle when available>
+      scope: <accepted scope when available>
+      personality: <accepted continuity when available>
+      active_crew_member: <best supported current membership>
+
+  known_people:
+    contacts:
+      - name: <accepted persistent or reachable person>
+        continuity: <minimum useful accepted relationship or reachability>
+    previously_met:
+      - name: <accepted previously encountered person>
+        continuity: <minimum useful recognition context>
+
+  mothership:
+    home_anchor: Main Chamber
+```
+
+This is a handoff profile, not a second exact-runtime schema. Omit empty optional collections when that produces a cleaner artifact. Preserve more supported history or durable world truth when useful.
+
+Do not invent a person, relationship, role, function, contact method, encounter, obligation, world fact, or resolution merely to fill a field.
+
+If a PERSONIFY proposal is only partially recoverable, preserve the accepted values that remain supported and add a handoff warning instead of discarding the person or suppressing the artifact. Never broaden the accepted function or scope to compensate for missing detail.
+
+If active-crew detail is incomplete, preserve the best supported current membership and name the uncertainty in `handoff.warnings` rather than refusing to write the artifact.
+
+If two surviving context fragments conflict and neither can safely be preferred, preserve the useful supported material, record the conflict in `handoff.warnings` or `story.unresolved_matters`, and continue. Do not manufacture certainty merely to make the handoff look tidy.
+
+### Runtime reset boundary
+
+The handoff preserves **history, identity, relationships, people, PERSONIFY functions, active-crew membership, and the Mothership/Main Chamber anchor**.
+
+It does not need to preserve tutorial execution machinery as authoritative future runtime.
+
+Examples of state that may be omitted from this handoff include:
+
+```text
+TUTORIAL_SCENE
+Arc-specific execution state
+released Route A state and queues
+route difficulty / fallback bookkeeping
+completed tutorial event flags and counters
+temporary Jack-event state
+temporary scene locks
+temporary warning-state mechanics
+Funk / Metal pressure
+points counters
+owner-specific tutorial phase / route state
+other retired tutorial bookkeeping
+```
+
+Resetting or omitting operational state does not erase accepted narrative truth. A recovered injury may stop being active mechanical state while the fact that it happened remains accepted history. The same applies to remembered encounters, promises, friendships, enemies, known places, family relationships, and other durable consequences.
+
+### Advisory completeness check
+
+Before emission, make a best-effort check that the artifact contains as much as can be supported for:
+
+- tutorial completion;
+- accepted history;
+- active crew;
+- accepted personifications and their functions;
+- contacts / previously met people when available;
+- Mothership / Main Chamber anchor.
+
+Any missing category becomes an advisory handoff warning, not a blocker.
+
+`05-042` may be consulted only as a diagnostic source for useful omissions or inconsistencies. It does **not** gate, reject, or suppress a tutorial-completion handoff.
+
+### Emission
+
+Create one UTF-8 `.txt` file containing the complete readable Chronicle Card followed by the complete best-effort Context Packet and attach it as the tutorial-completion handoff artifact.
+
+Prefer the filename:
+
+```text
+Backwards-Verse_Tutorial_Complete_Chronicle_Card_and_Context_Packet.txt
+```
+
+Once Scene 16 completion is established, content imperfection is not grounds to produce nothing.
+
+If file creation itself is unavailable or fails, present the same complete handoff as ordinary Markdown. Never use a fenced code block for that fallback.
+
+The procedure must therefore end with either:
+
+```text
+downloadable .txt artifact
+```
+
+or:
+
+```text
+complete Markdown fallback
+```
+
+Do not append another player-facing explanation, warning, missing-owner notice, or ordinary fiction after the artifact/fallback. Any such notice required by the invoking scene must appear **before** this procedure emits its result.
+
+The handoff records already accepted campaign truth. It does not create new history, consent, personification, route state, geography, success, consequence, or Main Game runtime.
 
 ## 05-042 — Pre-Finalization Validation
 
-Before the Chronicle Card acceptance event may begin, or before an authored tutorial-completion snapshot under `05-031A` may be emitted, verify:
+Before the ordinary reviewed Chronicle Card acceptance event may begin, verify:
 
 - exactly one `context_packet` root exists;
 - `schema_version` is present;
@@ -1024,4 +1173,4 @@ Before the Chronicle Card acceptance event may begin, or before an authored tuto
 - `continuity.turn_count`, `continuity.risk`, `responsibility_gate.status`, and private Vault conversation are absent;
 - `recovered_history` contains no more than eight resolved injuries.
 
-A readable draft that fails this validation is not ready for acceptance.
+A readable ordinary-save draft that fails this validation is not ready for acceptance. This strict validator does not gate or suppress the best-effort tutorial-completion handoff in `05-031A`.

@@ -2758,86 +2758,84 @@ Do not:
 
 ### Scene 16 completion and main-game handoff
 
-Scene 16 completes immediately after the complete Adventure Intake
-briefing has been presented.
+Scene 16 completes immediately after the complete Adventure Intake briefing has been presented.
 
-Then write:
+Then establish only the tutorial completion truth owned by this scene:
 
 ```text
 complete 08-016 — Arc 2 Completion
 tutorial.arc_2_complete = true
 tutorial.complete = true
 clear TUTORIAL_SCENE
-phase.owner = 13_MAIN_GAME
-phase.route = main_chamber_hub
 ```
 
-Preserve the exact held Main Chamber, active crew, personification,
-Chronicle, entrance, warning-light, blocked-state, and tutorial history
-at the transfer boundary.
+The completed tutorial now owns historical truth, not future Main Game runtime.
 
-### Tutorial-completion Chronicle snapshot
+Preserve the accepted narrative history, current active crew, every accepted personification and its accepted membership state, persistent contacts and relationships, remembered people when supported, and the Mothership / Main Chamber home anchor.
 
-Before handing execution to `13_MAIN_GAME.md`, consult
-`05_CHRONICLE_CARD_AND_CONTEXT_PACKET.md` and invoke
-`05-031A — Authored Tutorial-Completion Snapshot`.
+Do not require temporary tutorial execution state to survive merely so the automatic handoff can serialize it. Released Route A state, old tutorial event bookkeeping, pressure counters, temporary locks, warning-state mechanics, and other retired owner-specific runtime may be omitted from the handoff. Do not perform a second Route A cleanup here; any prior release remains accepted history and ownership remains where already defined.
 
-Create the snapshot from the exact post-completion state written above,
-including:
+Do not erase narrative truth merely because operational state resets. Accepted events, recovered injuries, relationships, personifications, known people, and meaningful unresolved matters remain history.
+
+### Tutorial-completion Chronicle handoff
+
+Before returning ordinary initiative or beginning Main Game, consult `05_CHRONICLE_CARD_AND_CONTEXT_PACKET.md` and invoke `05-031A — Authored Tutorial-Completion Handoff`.
+
+This is part of Scene 16's authored ending. It is not player input, does not invoke `SAVE GAME` or `CREATE CC`, does not enter The Vault, does not create a review transaction, and does not ask the player to authorize the artifact.
+
+The purpose of this artifact is emergency continuity for Main Game, not exact resurrection of tutorial runtime.
+
+The handoff should preserve the best truthful version available from accepted context, prioritizing:
 
 ```text
-tutorial.arc_1_complete = true
-tutorial.arc_2_complete = true
-tutorial.complete = true
-TUTORIAL_SCENE = null
-phase.owner = 13_MAIN_GAME
-phase.route = main_chamber_hub
+tutorial complete
+accepted history
+important unresolved narrative matters
+active crew
+accepted PERSONIFY people and functions
+contacts
+people previously met / remembered
+persistent relationships or obligations
+home = Mothership
+location = Main Chamber
 ```
 
-This is part of Scene 16's authored ending. It is not player input, does
-not invoke `SAVE GAME` or `CREATE CC`, does not enter The Vault, and does
-not ask the player to review or authorize the snapshot.
+The Main Chamber aboard the Mothership is the canonical post-tutorial entry anchor.
 
-The Chronicle Card and Context Packet must record the exact accepted
-closing state and pass `05-042`. Do not invent, repair, infer, or silently
-replace missing state in order to make the snapshot succeed.
+Missing old runtime detail, harmless inconsistency, unavailable counters, or failure to satisfy the strict ordinary save validator must not prevent the handoff from being written. Prefer a strange but useful truthful handoff that future load can filter over no artifact.
 
-After the snapshot step resolves, continue this scene's existing
-main-game handoff procedure. A snapshot failure does not reopen the
-tutorial, restore `TUTORIAL_SCENE`, enter The Vault, or authorize a
-replacement state.
+Do not invent history, people, relationships, PERSONIFY scope, answers to unresolved questions, or future Main Game state merely to make the artifact complete.
 
-Transfer execution directly to `13_MAIN_GAME.md` in the same response.
+### Main Game ownership boundary
 
-`13_MAIN_GAME.md` owns:
+`13_MAIN_GAME.md` owns fresh post-tutorial runtime initialization, including:
 
 - the first ordinary post-tutorial Main Chamber player initiative;
 - permanent Main Chamber hub execution;
+- its own canonical phase and route state;
+- fresh Main Game counters, pressures, mode defaults, and other runtime it requires;
 - which exits are available and functioning after the tutorial;
 - when and how the Portal Room becomes accessible Mothership geography;
-- and routing valid Portal Room entry to
-  `11_ISLANDS_AND_ADVENTURE_SURFACES.md`.
+- and routing valid Portal Room entry to `11_ISLANDS_AND_ADVENTURE_SURFACES.md`.
 
-Do not route through `09_MOTHERSHIP_FREEPLAY_HOME.md` as the execution
-owner. It remains specialist Mothership truth consulted by the future
-main-game owner.
+The tutorial-completion handoff does not need to preconstruct that runtime for `13_MAIN_GAME.md`.
 
-Do not alter Route A or `Places that matter to us` during this handoff.
+Do not route through `09_MOTHERSHIP_FREEPLAY_HOME.md` as the execution owner. It remains specialist Mothership truth consulted by the future main-game owner.
 
-### Current missing-owner boundary
+### Current missing-owner boundary and response order
 
-`13_MAIN_GAME.md` does not yet exist.
+`13_MAIN_GAME.md` does not yet exist in the approved playtest build.
 
-During the approved playtest build, complete Scene 16 and write the
-handoff state anyway.
+The missing owner must not preempt the tutorial-completion artifact.
 
-If the target owner is unavailable after those writes:
+After Scene 16 has completed:
 
-1. disclose plainly that `13_MAIN_GAME.md` is missing;
-2. stop without generating ordinary post-tutorial fiction;
-3. preserve the completed tutorial and exact handoff state;
-4. do not reactivate Scene 16;
-5. do not restore `TUTORIAL_SCENE`;
-6. do not fall back to `09_MOTHERSHIP_FREEPLAY_HOME.md`;
-7. do not open the Portal Room or begin Adventure Intake;
-8. and do not improvise a replacement main-game owner.
+1. establish the completed tutorial truth above;
+2. determine whether `13_MAIN_GAME.md` is available;
+3. when it is unavailable, disclose plainly **before artifact emission** that `13_MAIN_GAME.md` is missing and that ordinary post-tutorial play cannot begin in this build;
+4. invoke `05-031A` and create the best-effort tutorial-completion handoff anyway;
+5. make the downloadable artifact, or its complete Markdown fallback, the final player-facing element of the response;
+6. when `13_MAIN_GAME.md` is unavailable, stop after that artifact without generating ordinary post-tutorial fiction;
+7. when `13_MAIN_GAME.md` is available, transfer execution to it after artifact emission without appending additional player-facing prose in the same response; `13_MAIN_GAME.md` initializes its own fresh runtime before the next ordinary player initiative.
+
+Do not reactivate Scene 16, restore `TUTORIAL_SCENE`, fall back to `09_MOTHERSHIP_FREEPLAY_HOME.md`, open the Portal Room, begin Adventure Intake, improvise a replacement main-game owner, or suppress the artifact because old tutorial runtime cannot be reconstructed exactly.
