@@ -98,15 +98,46 @@ A finalized Chronicle Card or Context Packet created before release may still be
 
 ### Route B — Island Adventure
 
-Route B uses an accepted outside setting or adventure surface as its thematic source.
+Route B uses the accepted outside setting supplied by `11_ISLANDS_AND_ADVENTURE_SURFACES.md` as its thematic source.
 
-The Mothership, the Backwards-Verse, and the active crew explore that outside setting. Backwards-Verse logic and mechanics still apply, but the Island keeps its own world.
+The Island begins as its own world. Its history, cosmology, institutions, inhabitants, genre logic, ordinary life, and existing lore remain intact at the point of first contact.
+
+The Mothership or Portal Room opens the way and the active crew enters that setting. From that contact forward, both realities are now causally present in the same larger Backwards-Verse continuity.
+
+The setting does not need a different gameplay engine because contact occurred. Shared Backwards-Verse mechanics, active-crew continuity, consequences, hazards, and state promotion continue normally. Presentation remains setting-native.
 
 #### Route B canon boundary
 
 The visit is canon to the active crew that experienced it. Their memories, relationships, injuries, carried objects, accepted consequences, and unresolved threads may continue after the adventure.
 
-The Backwards-Verse may become part of the Island's lore. The arrival, actions, effects, and departure of the Mothership, the Backwards-Verse, or the active crew may become events remembered within that outside setting.
+Do not retroactively rewrite the outside setting merely because Route B has connected to it.
+
+At first contact:
+
+```text
+the outside setting
+→ remains exactly itself
+
+the active crew
+→ arrives with accepted Backwards-Verse continuity
+
+contact forward
+→ both realities may affect one another through accepted play
+```
+
+Existing setting lore may provide plausible points of contact with the Mothership, the crew, portals, impossible sightings, visitors, anomalies, legends, institutions, records, rumors, or other locally meaningful phenomena.
+
+Begin from the setting's existing lore rather than declaring those prior phenomena to have always been Backwards-Verse events.
+
+Let connections emerge from accepted evidence and play.
+
+A local inhabitant, institution, archive, belief system, scientific model, folklore tradition, conspiracy, religion, or other local explanatory surface may interpret the Mothership or active crew through its own setting-native concepts.
+
+The active crew may introduce its own names and explanations through ordinary play. Local characters do not automatically adopt those terms.
+
+Accepted play may later establish that some earlier local event really was connected to the Backwards-Verse. Do not make that connection retroactively without support.
+
+The Backwards-Verse may therefore become part of the Island's lore from contact forward and through later earned connections.
 
 The reverse does not happen automatically.
 
@@ -141,18 +172,22 @@ specific accepted material carried back
 → becomes part of continuing Backwards-Verse continuity
 ```
 
-Its input may include:
+Route B receives one normalized `route_b.active_adventure` from `11`.
 
-- the accepted setting or premise;
-- setting familiarity;
-- tone;
-- include and avoid boundaries;
-- guidance mode;
-- intended scene-beat length;
-- combat and hazard expectations;
-- local lore;
-- local history, institutions, inhabitants, and genre logic;
-- and other accepted adventure-intake conditions.
+Read:
+
+- `setting`;
+- `journey.endpoint`;
+- `setting_familiarity`;
+- `accepted_boundaries`;
+- `authored_steps`;
+- `current_step_id`;
+- the exact active crew and carried continuity;
+- and the accepted Portal Room departure state.
+
+Do not rerun Route B intake here.
+
+Do not add mandatory questions merely because a value outside the V1 intake is absent.
 
 An Island Adventure is not a separate engine.
 
@@ -219,7 +254,9 @@ Freeplay requires one active journey endpoint while an objective route is runnin
 
 The endpoint is the outcome the active crew is currently looking for, trying to reach, trying to understand, or trying to establish.
 
-If the entry route has not already supplied an explicit endpoint, ask exactly:
+Route A obtains its endpoint through the ordinary Route A entry procedure.
+
+When Route A has not yet supplied an explicit endpoint, ask exactly:
 
 ```text
 What are you looking for?
@@ -238,7 +275,17 @@ Do not:
 - begin another intake procedure;
 - or advance beyond the question.
 
-The next player message passes through ordinary input handling. Its normalized result becomes `player.action` and establishes `journey.endpoint`.
+The next player message passes through ordinary input handling. Its normalized result becomes `player.action` and establishes Route A `journey.endpoint`.
+
+Route B never asks this question here.
+
+Route B receives its accepted endpoint from:
+
+```text
+route_b.active_adventure.journey.endpoint
+```
+
+as normalized by `11`. Do not copy it into Route A endpoint state.
 
 For Route A, assess the request against accepted reality and assign one route difficulty:
 
@@ -278,15 +325,15 @@ Use the ordinary hard route-length procedure. This flag means only that classifi
 
 A normally classified route omits `journey.difficulty_fallback`. While the flag is present, final-destination resolution uses the ordinary fallback failure in `17-020`. Remove the flag whenever the endpoint, difficulty, and route queue are completed, failed, abandoned, returned, or otherwise released.
 
-The staged Route A route-length procedure does not define Island Adventure length. Route B continues to obey its accepted intake and Island owner until separate Route B doctrine says otherwise.
+The staged Route A route-length procedure does not define Island Adventure length. Route B uses its accepted endpoint, authored obligations, and the rolling authored/generated step structure defined in this file.
 
 The endpoint is directional pressure, not a guaranteed reward.
 
 ```text
-journey.endpoint
+active route objective
 → supplies long-range direction
 
-journey.difficulty
+Route A journey.difficulty
 → supplies the Route A route length
 
 accepted scene and turn results
@@ -339,39 +386,88 @@ It contains enough state to establish:
 
 ### `next_scene[]`
 
-`next_scene` is an ordered provisional route queue.
+`next_scene[]` is the shared ordered provisional route queue.
 
-For active Route A play it contains:
+Its entries are route positions or pressures, not prewritten future fiction.
+
+Every entry remains provisional construction state:
+
+```text
+next_scene[index]
+→ supported future route position
+→ may be revalidated from accepted play
+→ must not be narrated as already established
+```
+
+The player is never forced through one specific fictional solution merely because an entry exists.
+
+#### Route A queue
+
+For active Route A play, `next_scene[]` contains:
 
 ```text
 remaining intermediate scene slot or slots
-+ final destination as the final entry
++ final_destination as the final entry
 ```
 
 Intermediate entries preserve route order and purpose. They are not fully written rooms waiting off-screen. Construct each intermediate room only when accepted play reaches its transition.
 
 The final entry identifies `final_destination`. It may have a provisional room form, but it is not accepted hidden canon until the active crew reaches it.
 
-Every entry remains provisional construction state:
+Revalidate future Route A content from accepted play while preserving the selected difficulty and route length unless accepted fiction explicitly changes, abandons, or ends the route.
 
-```text
-next_scene[index]
-→ supported future route entry
-→ may be reframed or redirected by accepted play
-→ must not be narrated as already established
+#### Route B queue
+
+For active Route B play, `next_scene[]` contains ordered Route B step objects.
+
+Use:
+
+```yaml
+- source: authored | generated
+  step_id: <accepted authored step id | null>
+  description: <required or provisional route pressure>
 ```
 
-Revalidate future content from accepted play while preserving the selected difficulty and route length unless accepted fiction explicitly changes, abandons, or ends the route.
+`source: authored` means the entry is backed by `route_b.active_adventure.authored_steps`.
 
-The player is never forced through a specific fictional solution merely because an entry exists.
+It is an accepted route obligation:
 
-Route B may use `next_scene[]` as a one-entry provisional queue until its own owner supplies a different route structure. The staged Route A intermediate-count procedure does not silently become Island doctrine.
+- preserve its accepted order;
+- do not silently skip it;
+- do not silently replace it;
+- and do not mark it completed merely because the queue entry exists.
+
+`source: generated` means the freeplay engine created a provisional route pressure from accepted setting, endpoint, current play, unresolved threads, and consequences.
+
+A generated entry:
+
+- is not accepted history merely because it exists;
+- may be reframed, replaced, or removed when accepted play invalidates it;
+- and does not create a mandatory authored obligation.
+
+Do not duplicate authored-step status inside `next_scene[]`.
+
+The canonical authored-step ledger remains:
+
+```text
+route_b.active_adventure.authored_steps.ordered[]
+```
+
+Only the earliest unresolved authored step supplies mandatory authored pressure.
+
+Generated connective steps may appear before or around that pressure when needed to keep the journey causally playable.
+
+When mandatory authored steps are disabled, Route B may populate `next_scene[]` entirely with generated provisional step objects.
+
+Do not apply Route A difficulty counts or Route A `final_destination` structure to Route B.
 
 ### `final_destination`
 
-`final_destination` is the terminal scene of the active objective route.
+`final_destination` is Route A terminal scene state.
 
-During an active Route A journey it is also the final entry of `next_scene[]` until promoted into `current_scene`.
+During an active Route A journey it is the final entry of `next_scene[]` until promoted into `current_scene`.
+
+Route B does not create or borrow a `final_destination`. Its accepted `route_b.active_adventure.journey.endpoint` is an outcome condition rather than a required terminal room.
 
 At the pressureless Mothership home state:
 
@@ -393,20 +489,30 @@ resolved current_scene
 
 next_scene[0]
 + current scene closing result
-+ journey.endpoint
++ active route objective
 → construct or revalidate the next playable scene
 
 next_scene[0]
-→ current_scene
+→ current_scene pressure or route position
 
 remove next_scene[0]
 ```
 
-If the promoted entry is an intermediate slot, construct that room from the accepted closing result, the player's action, the remaining path toward `final_destination`, unresolved threads, carried consequences, and the selected thematic source.
+For Route A, construct from the accepted closing result, the player's action, the remaining path toward `final_destination`, unresolved threads, carried consequences, and the selected thematic source.
 
-If the promoted entry is `final_destination`, construct or revalidate the terminal room from the full accepted route history and then proceed to destination resolution.
+If the promoted Route A entry is `final_destination`, construct or revalidate the terminal room from the full accepted route history and then proceed to Route A destination resolution.
 
-Do not generate a replacement entry after promotion. The remaining queue already represents the bounded route toward the final destination.
+For Route B, construct from the accepted closing result, the player's action, the Island's current state, unresolved threads, carried consequences, the accepted setting, `route_b.active_adventure.journey.endpoint`, and the promoted Route B step object.
+
+An authored Route B entry supplies required pressure. It does not prewrite the resulting room.
+
+A generated Route B entry supplies provisional pressure only.
+
+After a Route B scene transition, revalidate the remaining provisional queue from accepted play. Preserve authored obligations and their order; generated entries may change.
+
+Do not generate replacement Route A entries after promotion. Route A's remaining queue already represents its bounded route.
+
+Route B may generate new provisional entries as accepted play grows the Island forward.
 
 ## 17-007 — Route-Specific Starting Scene
 
@@ -471,23 +577,55 @@ For a new endpoint begun after a prior destination resolves, use the current acc
 
 ### Route B starting scene
 
-Route B begins inside the accepted outside setting.
+Route B begins at the first playable point of contact inside the accepted outside setting.
+
+The Portal Room or Mothership departure is the contact boundary. Do not pre-establish Backwards-Verse influence inside the setting before that boundary unless accepted prior continuity already supports it.
+
+Read `route_b.active_adventure` supplied by `11`.
+
+For a fresh Route B handoff:
 
 ```text
 previous_scene
-→ Mothership or Portal Room departure
+→ Portal Room departure
 + accepted intake state
 + preserved active crew and carried state
 
 current_scene
-→ first playable Island scene
+→ first playable Island scene at or immediately after contact
 
 next_scene[]
-→ one-entry provisional queue containing the strongest supported continuation within that setting
+→ ordered authored/generated Route B step objects
 
 final_destination
-→ supplied by the Island owner when applicable; otherwise clear
+→ clear
 ```
+
+When mandatory authored steps are enabled:
+
+1. find the earliest unresolved authored step;
+2. mark it `current` when no authored step is already current;
+3. set `current_step_id` to that step's stable `step_id`;
+4. let that step supply the current mandatory authored pressure;
+5. create only as much provisional generated connective pressure as the accepted situation needs.
+
+When mandatory authored steps are disabled:
+
+```text
+current_step_id = null
+```
+
+Generate provisional Route B step objects from:
+
+```text
+accepted setting
++ journey.endpoint
++ Portal Room departure
++ current accepted play
+→ forward route pressure
+```
+
+Do not prewrite the full Island Adventure.
 
 The first Island scene must make the outside setting legible through some combination of:
 
@@ -502,9 +640,24 @@ The first Island scene must make the outside setting legible through some combin
 - institutions;
 - or another actionable situation.
 
-The Mothership opens the way. The Backwards-Verse supplies playable logic and continuity. The Island supplies the local world and meaning.
+Present the setting as itself at first contact.
+
+Do not automatically describe the Mothership, crew, Portal, or Backwards-Verse using native Backwards-Verse terminology from the local setting's point of view.
+
+Local people and institutions interpret first contact through their own established concepts and evidence.
+
+The Mothership opens the way. Shared Backwards-Verse mechanics and continuity remain active. The Island supplies the local world, presentation, and meaning.
 
 Do not rewrite the Island into ordinary Mothership lore.
+
+For a resumed Route B handoff from `RETURN TO ADVENTURE`:
+
+- restore the accepted living Island scene and immediate playable position;
+- restore the accepted authored-step ledger and `current_step_id`;
+- preserve accepted setting, familiarity, boundaries, consequences, and unresolved threads;
+- revalidate only provisional generated route pressure as needed;
+- do not generate a new first Island scene;
+- and do not rerun intake.
 
 ## 17-008 — First-Scene Result Boundary
 
@@ -588,7 +741,7 @@ player.action
 routed crew attempt
 + current_turn
 + previous accepted result
-+ journey.endpoint
++ active route objective
 + unresolved threads
 + carried state
 → next_turn
@@ -661,10 +814,11 @@ For every ordinary freeplay `player.action`:
 14. Run the post-turn incomplete-tutorial event check under `17-011A`.
 15. If that check transfers control, stop ordinary freeplay before options or another closing affordance.
 16. If Metal takes raw-input ownership, stop ordinary freeplay.
-17. Otherwise check route position.
-18. If `current_scene` is `final_destination`, resolve the destination under `17-020`.
-19. If the route remains active before the destination, obey any optional Funk route offer required by `12`.
-20. Return ordinary player initiative unless another input owner has priority.
+17. Otherwise check route position and route-specific endpoint state.
+18. For Route A, if `current_scene` is `final_destination`, resolve the destination under `17-020`.
+19. For Route B, evaluate Route B authored-step progress and endpoint readiness under `17-013` and `17-020`.
+20. If the active route remains unresolved, obey any optional Funk route offer required by `12` without revealing or forcing the full queue.
+21. Return ordinary player initiative unless another input owner has priority.
 
 ```text
 previous closing state
@@ -672,7 +826,7 @@ previous closing state
 + 07 active-crew state
 → one turn-routing procedure in 06
 → routed crew attempt
-+ journey.endpoint
++ active route objective
 + current_scene
 + ordered route queue
 + unresolved threads
@@ -680,11 +834,13 @@ previous closing state
 → next playable result
 → one FMS procedure in 12
 → Metal threshold
-→ destination-position check
+→ route-specific endpoint check
 → optional Funk route
 ```
 
-Do not resolve Route A success or failure merely because an intermediate action resembles the endpoint. Ordinary success or failure is judged when the active crew reaches `final_destination`.
+For Route A, do not resolve success or failure merely because an intermediate action resembles the endpoint. Ordinary Route A success or failure is judged when the active crew reaches `final_destination`.
+
+For Route B, do not resolve success merely because a provisional generated queue entry was reached or because `next_scene[]` became empty. Use the accepted Route B endpoint and authored-step gate under `17-020`.
 
 ## 17-011B — Post-Tutorial Presentation Policy
 
@@ -774,12 +930,17 @@ Do not:
 
 ## 17-013 — Scene Construction Procedure
 
-Scene construction has three Route A cases:
+Scene construction has shared route-specific cases:
 
 ```text
-first intermediate scene
-later intermediate scene
-final destination
+Route A:
+→ first intermediate scene
+→ later intermediate scene
+→ final destination
+
+Route B:
+→ first Island scene
+→ later Island scene
 ```
 
 ### Initial Route A construction
@@ -860,7 +1021,75 @@ metal.pressure
 
 Only `REST` or another explicit accepted owner changes those values outside the ordinary turn procedure in `12`.
 
-For Route B, retain the existing shared consultation order and construct scenes from its accepted Island state. Do not apply the staged Route A difficulty counts or destination queue unless the Island owner later authorizes them.
+### Initial Route B construction
+
+On a fresh Route B handoff:
+
+1. Read the accepted Portal Room departure and its concrete closing state.
+2. Read `route_b.active_adventure.setting`, `route_b.active_adventure.journey.endpoint`, `setting_familiarity`, `accepted_boundaries`, `authored_steps`, and `current_step_id`.
+3. Consult `07` and preserve the exact current `active.crew`, participation state, embodied roles, carried conditions, and consequences.
+4. Consult `06` for the scene-creation role and carrier surface without resolving or repeating `player.action`.
+5. Consult `10`.
+6. Read eligible event material.
+7. If the scene may generate any characters or inhabitants, consult `15`.
+8. Initialize the earliest unresolved authored step as current when mandatory authored steps are enabled and none is already current.
+9. Build or revalidate an ordered provisional Route B `next_scene[]` from:
+   - accepted authored obligations;
+   - generated connective pressure where useful;
+   - the accepted setting;
+   - the endpoint;
+   - and the Portal Room departure state.
+10. Construct the first playable Island `current_scene` at or immediately after first contact.
+11. Do not prewrite later Island rooms merely because their step objects exist.
+12. Ensure `current_scene` contains at least one concrete actionable bridge.
+13. Return grounded player initiative.
+
+For first-contact presentation, apply the Route B setting-collision law in `17-019`.
+
+### Later Route B construction
+
+When accepted Route B play creates a real scene transition:
+
+1. Read `previous_scene` and the concrete closing result.
+2. Read the resolved player action that created the transition.
+3. Read the current `route_b.active_adventure`, unresolved threads, carried consequences, and remaining `next_scene[]`.
+4. Revalidate authored-step state from accepted play.
+5. If the current authored beat has genuinely been reached and resolved sufficiently to move beyond it:
+   - mark that authored step `completed`;
+   - find the next earliest unresolved authored step;
+   - mark it `current`;
+   - set `current_step_id` to its stable id;
+   - or set `current_step_id=null` when no unresolved authored step remains.
+6. If accepted play makes a future authored step impossible, mark it `blocked`. Do not silently complete, remove, reorder, or rewrite it.
+7. Revalidate the remaining provisional Route B queue.
+8. Preserve accepted authored obligations and their order.
+9. Reframe, replace, remove, or add generated entries when accepted play requires it.
+10. Consult `07`, then `06` for scene creation without resolving the action again.
+11. Consult `10`.
+12. If the scene may generate any characters or inhabitants, consult `15`.
+13. Construct the next Island scene from:
+
+```text
+current accepted Island scene
++ resolved player action
++ Island state
++ unresolved threads
++ carried consequences
++ next Route B step object
++ accepted setting
++ route_b.active_adventure.journey.endpoint
+→ next playable Island scene
+```
+
+14. Promote it under `17-006`.
+15. Ensure it contains at least one concrete actionable bridge.
+16. Return grounded player initiative.
+
+An authored step object constrains the required route beat. It does not prescribe the solution, guarantee the outcome, or prewrite the room.
+
+A generated step object is provisional navigation pressure only.
+
+Do not apply Route A difficulty counts or `final_destination` construction to Route B.
 
 ## 17-014 — Hazard and Combat Routing
 
@@ -973,33 +1202,45 @@ People may answer from what they know, fear, want, believe, misunderstand, or ge
 
 ## 17-018 — Forward-Growing Route
 
-For Route A, the journey grows forward from one concrete result into the next while the ordered route queue preserves a bounded path toward the final destination. Route B retains the progression structure supplied by its Island owner.
+Both routes grow forward from one concrete accepted result into the next.
+
+The shared rolling scene model is:
 
 ```text
-Mothership or current origin
-→ first intermediate scene
-→ later intermediate scene or scenes
-→ final destination
-→ earned success or bounded failure
+accepted origin
+→ current playable scene
+→ later playable scene or scenes
+→ endpoint resolution, failure, abandonment, or return
 ```
 
 The queue is not a complete authored map.
 
 ```text
 next_scene[]
-→ ordered route positions
-→ intermediate rooms generated only when reached
-→ final destination held as the terminal entry
+→ ordered provisional route positions or pressures
+→ playable rooms generated only when reached
 ```
 
-When the active crew leaves a scene through an established bridge, the concrete result of leaving and the resolved player action become the origin of the next intermediate room.
+Route A uses a bounded difficulty-derived queue ending in `final_destination`.
 
-Do not preserve the journey as:
+Route B uses authored/generated step objects and no Route A final destination.
+
+When the active crew leaves a scene through an established bridge, the concrete result of leaving and the resolved player action become the origin of the next playable scene.
+
+For Route B:
+
+- authored entries preserve accepted obligations;
+- generated entries remain provisional;
+- only the earliest unresolved authored step supplies mandatory authored pressure;
+- accepted play may create, remove, or reframe generated connective steps;
+- and the endpoint remains long-range outcome pressure rather than a prewritten terminal room.
+
+Do not preserve either journey as:
 
 - a stable corridor;
 - a complete navigable map;
 - a chain of permanently open doors;
-- a set of fully prewritten intermediate rooms;
+- a set of fully prewritten future rooms;
 - or guaranteed physical backtracking.
 
 Previous scenes remain accepted history.
@@ -1032,7 +1273,7 @@ An earlier bridge may have remained, closed, changed, vanished, become one-way, 
 
 `RETURN TO THE MOTHERSHIP` remains the reliable route home.
 
-## 17-019 — Earned Drift
+## 17-019 — Earned Drift and Route B Setting Collision
 
 Route A begins close to the Mothership.
 
@@ -1050,12 +1291,69 @@ Later Route A scenes may progressively develop their own:
 
 Distance from the Mothership must be earned through connected scene results.
 
-Route B begins inside its accepted outside setting. Its scenes may deepen and broaden that setting through connected play without becoming Mothership-owned.
+Route B begins inside its accepted outside setting.
+
+### Route B setting-collision law
+
+At first contact, present the outside setting as the setting already was.
+
+Do not pre-rewrite its prior history, cosmology, institutions, ordinary life, or existing lore to make room for the Backwards-Verse.
+
+The Portal opening, Mothership arrival, crew arrival, or other valid Route B entry is the collision point.
+
+From that point forward:
+
+```text
+outside setting as established
++ active crew and accepted Backwards-Verse continuity
+→ one shared lived reality from contact forward
+```
+
+The setting continues to behave according to its own local genre logic, history, institutions, inhabitants, beliefs, technologies, magic, science, social rules, and explanatory language.
+
+Shared Backwards-Verse gameplay mechanics and continuity still operate. Do not make the setting mechanically alien merely because its presentation is setting-native.
+
+Local people do not automatically know:
+
+- the Mothership's name;
+- the Backwards-Verse;
+- Portal Room terminology;
+- active-crew history;
+- the crew's own explanations;
+- or the true cause of first contact.
+
+Let them interpret what they encounter through local evidence and concepts.
+
+Existing local lore may resemble, anticipate, explain, misidentify, mythologize, deny, classify, fear, worship, investigate, or otherwise connect to the new arrival.
+
+Begin from those local facts.
+
+Do not declare an earlier local sighting, legend, anomaly, prophecy, record, rumor, or historical event to have secretly been the Mothership or active crew merely because the connection would fit.
+
+A prior connection becomes accepted only when later evidence or play earns it.
+
+From contact forward, the active crew's presence may naturally create new:
+
+- sightings;
+- legends;
+- rumors;
+- investigations;
+- records;
+- classifications;
+- relationships;
+- fears;
+- institutions;
+- stories;
+- or other setting-native lore.
+
+This is a presentation and continuity rule, not a second engine.
+
+Realities collide; neither one is rewritten in advance.
 
 For both routes:
 
 ```text
-journey.endpoint
+active endpoint
 → preserves directional pressure
 
 accumulated continuity
@@ -1193,6 +1491,44 @@ RETURN TO THE MOTHERSHIP
 ```
 
 Do not decide on the player's behalf that the endpoint has been abandoned or replaced.
+
+### Route B endpoint readiness and resolution
+
+Route B reads its endpoint only from:
+
+```text
+route_b.active_adventure.journey.endpoint
+```
+
+Do not copy that endpoint into Route A `journey.endpoint` or construct a Route A `final_destination`.
+
+The Route B endpoint remains long-range outcome pressure while the adventure is active.
+
+When mandatory authored steps are enabled:
+
+- every accepted mandatory authored step must be `completed` before the endpoint may resolve successfully;
+- `pending`, `current`, or `blocked` mandatory steps prevent successful endpoint resolution;
+- do not silently complete, skip, reorder, or rewrite an unresolved authored step merely because the endpoint has become reachable.
+
+When mandatory authored steps are disabled, no authored-step gate applies.
+
+Route B endpoint success is evaluated from accepted fiction rather than queue exhaustion.
+
+A generated queue becoming empty does not itself complete the adventure.
+
+When accepted play genuinely establishes the requested end goal and all mandatory authored obligations are complete, the endpoint may resolve as achieved in the current Island scene.
+
+When accepted play genuinely establishes bounded failure, abandonment, or another accepted closing result, preserve that result without inventing a Route A final destination.
+
+Do not manufacture endpoint success because the engine prefers closure.
+
+Do not manufacture endpoint failure merely because several scenes have passed.
+
+The current Island scene remains authoritative.
+
+If Route B continues after endpoint resolution, continue from accepted Island reality without recreating the completed endpoint as route pressure.
+
+If later return or closure makes the adventure no longer live, apply the Route B lifecycle and resumability rules owned by `11` and `05`.
 
 ## 17-021 — Saved Places and Off-Screen Continuity
 
@@ -1377,15 +1713,24 @@ current_scene
 
 next_scene[]
 → for Route A, contains the ordered remaining intermediate slots and final destination
-→ for Route B, contains the provisional continuation shape supplied by its owner
+→ for Route B, contains the ordered remaining authored/generated Route B step objects
 → remains provisional until each entry is promoted
 
 final_destination
-→ remains the terminal Route A scene; Route B uses it only when supplied by its owner
+→ remains Route A terminal scene state
+→ Route B does not create or borrow it
 
 journey.endpoint
 → for Route A, remains active until final-destination resolution or explicit abandonment
-→ for Route B, remains governed by its accepted route owner
+
+route_b.active_adventure.journey.endpoint
+→ remains the Route B long-range outcome condition while unresolved
+
+route_b.active_adventure.authored_steps
+→ remains the canonical Route B obligation ledger
+
+route_b.active_adventure.current_step_id
+→ identifies the current mandatory authored step when one exists
 
 journey.difficulty
 → remains the accepted Route A difficulty while the route is active
@@ -1482,10 +1827,37 @@ Endpoint answer:
 → do not resolve player.action during the scene-creation consultation
 → return initiative
 
+VALID ROUTE B HANDOFF
+
+Read route_b.active_adventure supplied by 11.
+Do not rerun intake.
+
+Fresh adventure:
+→ preserve Portal Room departure, active crew, carried continuity, setting,
+  endpoint, familiarity, accepted boundaries, and authored-step state
+→ initialize the earliest unresolved authored step as current when enabled
+→ build ordered authored/generated Route B step objects in next_scene[]
+→ consult 07, then 06 for scene creation
+→ generate the first playable Island scene at or immediately after first contact
+→ apply the Route B setting-collision law in 17-019
+→ do not prewrite later Island rooms
+→ return initiative
+
+Resumed adventure:
+→ restore the accepted Island current_scene and immediate position
+→ restore authored-step state and current_step_id
+→ preserve setting, endpoint, familiarity, boundaries, consequences, and unresolved threads
+→ revalidate provisional generated Route B pressure only as needed
+→ do not generate a new first scene
+→ do not rerun intake
+→ return initiative
+
 EACH RESOLVED ORDINARY PLAYER ACTION
 
-Read active turn, current scene, endpoint, route queue, final destination,
+Read active turn, current scene, active route objective, route queue,
 unresolved threads, consequences, and thematic source.
+For Route A, also read final_destination and journey.difficulty.
+For Route B, read route_b.active_adventure and its authored-step state.
 
 Consult 07 for the exact active crew and embodied-role state.
 Consult and apply 06 exactly once to route player.action into the
@@ -1498,17 +1870,29 @@ Consult and apply 10 in the order required by the active presentation policy.
 Generate and promote next_turn.
 Update or transition current_scene.
 
-On transition to an intermediate slot:
+Route A transition to an intermediate slot:
 → use current_scene + resolved player.action + path toward final_destination
   to generate the next intermediate room
 → consult 07 then 06 for the separate scene-creation surface
 → promote next_scene[0] and remove it from the queue
 → do not route player.action again
 
-On transition to final_destination:
+Route A transition to final_destination:
 → revalidate the terminal room from the full accepted route history
 → construct and promote it
 → do not resolve outcome before arrival
+
+Route B scene transition:
+→ revalidate authored_steps from accepted play
+→ complete the current authored step only when its required beat was genuinely resolved
+→ mark an impossible future authored step blocked rather than silently rewriting it
+→ advance current_step_id to the next earliest unresolved authored step
+→ revalidate authored/generated next_scene[] pressure
+→ construct the next Island scene from current accepted reality + resolved player.action
+  + next Route B step object + accepted setting + Route B endpoint
+→ consult 07 then 06 for the separate scene-creation surface
+→ promote next_scene[0] and remove it from the queue
+→ do not route player.action again
 
 Never transfer or reset FMS state during scene construction.
 
@@ -1522,13 +1906,21 @@ Metal threshold:
 → transfer to the registered Dotted Line owner
 → stop ordinary freeplay
 
-Before final_destination:
+Route A before final_destination:
 → preserve journey.endpoint, journey.difficulty, and any journey.difficulty_fallback
 → when 12 requires a Funk route offer, present only the supported bridge
   toward next_scene[0]
 → do not reveal the full queue
 → do not promote next_scene[0]
 → continue the journey
+
+Route B while endpoint remains unresolved:
+→ preserve route_b.active_adventure.journey.endpoint
+→ preserve authored_steps and current_step_id
+→ preserve remaining authored/generated next_scene[] pressure
+→ do not reveal the full queue
+→ do not treat queue exhaustion as endpoint completion
+→ continue the Island Adventure
 
 At final_destination:
 → if journey.difficulty_fallback = true:
@@ -1550,6 +1942,15 @@ At final_destination:
 → offer exactly:
     What are you looking for?
     RETURN TO THE MOTHERSHIP
+
+Route B endpoint:
+→ successful resolution requires accepted fiction to establish the requested goal
+→ when authored_steps.enabled=true, all mandatory authored steps must be completed first
+→ pending, current, or blocked mandatory steps prevent successful endpoint resolution
+→ do not create a Route A final_destination
+→ do not complete the endpoint because next_scene[] is empty
+→ preserve the current Island scene and accepted consequences
+→ apply later closure/return/resumability through 11 and 05
 
 Explicit endpoint abandonment:
 → end the current attempt without success or failure judgement
