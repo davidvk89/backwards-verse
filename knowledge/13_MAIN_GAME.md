@@ -12,15 +12,13 @@ This file is one permanent post-tutorial Main Chamber scene. It is not a second 
 - the permanent post-tutorial Main Chamber hub;
 - Main Game presentation policy;
 - the post-tutorial presentation selector;
-- post-tutorial Main Chamber entrance availability;
-- when the Portal Room becomes accessible Mothership geography;
 - and valid transfer from the Main Chamber into existing gameplay owners.
 
 Specialist Knowledge keeps its existing authority.
 
 Use:
 
-- `09_MOTHERSHIP_FREEPLAY_HOME.md` for Mothership identity, Main Chamber truth, Chronicle persistence, REST, known-space protection, saved places, Mothership services, entrance consoles, and Route A crossing truth;
+- `09_MOTHERSHIP_FREEPLAY_HOME.md` for the complete canonical Mothership and Main Chamber state, geography, entrances, threshold truth, Chronicle persistence, REST, known-space protection, saved places, Mothership services, return, and Route A crossing truth;
 - `07_ACTIVE_CREW.md` for active-crew membership, family continuity, participation, and embodied roles;
 - `06_ROLE_ROUTING_AND_CARRIERS.md` for role routing, crew attempts, world-side agency, and actor-first / mechanism-second ordering;
 - `10_ENCOUNTERS_HAZARDS_SURVIVAL.md` for Hazard checks, Hazard Events, Encounters, Combat Encounters, injury, incapacity, recovery, and consequential persistence;
@@ -275,7 +273,7 @@ On first valid Main Game entry:
 6. do not reconstruct released tutorial route machinery, old event counters, temporary locks, warning bookkeeping, or obsolete tutorial scene state merely to reproduce the final tutorial frame;
 7. establish canonical Main Game hub ownership;
 8. establish the Main Chamber as a pressureless home state rather than an unresolved adventure endpoint;
-9. establish the post-tutorial entrance state below;
+9. consult `09_MOTHERSHIP_FREEPLAY_HOME.md` and establish the canonical post-tutorial Main Chamber state owned there;
 10. establish the selected Main Game presentation default;
 11. initialize only missing Main Game runtime explicitly authorized to be freshened by the `08-016` / `05-031A` handoff.
 
@@ -297,30 +295,17 @@ When authoritative held values survive direct handoff, preserve them according t
 
 When the reduced `05-031A` handoff explicitly authorizes fresh Main Game runtime because exact retired runtime was omitted, initialize only the values required for valid Main Game execution and do not convert those defaults into invented history.
 
-### Post-tutorial entrance state
+### Canonical Main Chamber state
 
-The Main Chamber remains physically continuous with accepted tutorial history.
+`13_MAIN_GAME.md` owns ordinary post-tutorial Main Chamber execution. It does not duplicate canonical Mothership geography or entrance data.
 
-The tutorial-only blocked/warning state no longer owns future Main Game geography.
+On fresh Main Game initialization and whenever current Main Chamber truth is required, consult `09_MOTHERSHIP_FREEPLAY_HOME.md` for the complete canonical Mothership and Main Chamber state, including current entrance availability, threshold truth, consoles, Chronicle placement, protection, Route A access, `Places that matter to us`, and the Main Chamber entrance into the Portal Room.
 
-On fresh Main Game initialization:
+Apply the state and procedures owned by `09` without rewriting their accepted history.
 
-- `Enter the Backwards-Verse` remains physically present and is available;
-- `Places that matter to us` remains physically present and is available;
-- each existing entrance retains its accepted physical console and held console state;
-- the third Mothership-grown entrance established during `08-014` remains physically real;
-- that third entrance is now the physical Main Chamber route into the permanent Portal Room;
-- `mothership.portal_room.available = true`;
-- `mothership.portal_room.awake = true`;
-- tutorial-only red warning / blocked-exit state no longer prevents ordinary use of the three Main Game surfaces;
-- Jack remains absent unless later accepted play independently establishes his presence;
-- and the Main Chamber remains protected Mothership space under `09` and `10`.
+For the Portal Room, `09` owns the Main Chamber-side entrance and valid crossing boundary. Once valid crossing establishes the active crew as physically present inside the Portal Room, transfer execution to `11_ISLANDS_AND_ADVENTURE_SURFACES.md`; `11` owns the room itself and everything beyond that threshold.
 
-Do not establish that Jack created, owned, controlled, or explained the third entrance.
-
-Do not retroactively explain why the Mothership grew it.
-
-Do not rewrite its tutorial history merely because its Main Game function is now available.
+Do not define Portal Room interior state, behaviour, or Route B procedure here.
 
 ### First Main Game scene content
 
@@ -334,7 +319,7 @@ There is no further numbered Main Game scene progression inside this file.
 
 There is no hidden Main Chamber objective that must be completed before the player may leave.
 
-The active crew may remain home, talk, inspect established surfaces, use the Chronicle, interact with valid consoles, REST, explore valid Mothership services, use `Places that matter to us`, cross `Enter the Backwards-Verse`, enter the Portal Room, use protected commands, or attempt another ordinary action supported by the living Main Chamber.
+The active crew may remain home or use any ordinary Main Chamber action, surface, service, threshold, protected command, or other affordance currently established under `09_MOTHERSHIP_FREEPLAY_HOME.md`.
 
 Resolve ordinary Main Chamber actions from accepted state.
 
@@ -350,67 +335,17 @@ Use `12` for valid universal signal/runtime behavior and restrained Main Game si
 
 Do not invent random hostility merely because Main Game has begun.
 
-### Enter the Backwards-Verse
+### Main Chamber gameplay surfaces
 
-`Enter the Backwards-Verse` is a physical threshold, not a command.
+Use `09_MOTHERSHIP_FREEPLAY_HOME.md` as the canonical owner for Main Chamber surfaces and their Main Chamber-side procedures. Do not restate those procedures here.
 
-Approaching, inspecting, discussing, testing, or remaining near it is ordinary Main Chamber play.
+For `Enter the Backwards-Verse`, let `09` own the physical threshold and Route A crossing contract. When that contract validly hands execution to `17_FREEPLAY_ENGINE.md`, stop Main Chamber execution here.
 
-Route A begins only when the active crew meaningfully crosses it.
+For `Places that matter to us`, let `09` own its saved-place reconstruction, Mothership-service access, protection, and resulting location/state changes. `13` remains the ordinary post-tutorial Main Chamber owner only while the active crew remains in the Main Chamber and no narrower owner has taken execution.
 
-On valid crossing:
+For the Portal Room entrance, consult `09` for Main Chamber-side availability and crossing truth. Once a valid crossing establishes the active crew as physically present inside the Portal Room, transfer execution to `11_ISLANDS_AND_ADVENTURE_SURFACES.md`. `11` owns the Portal Room interior, local awake state, ordinary room play, `START ADVENTURE`, `RETURN TO ADVENTURE`, Route B intake, normalization, and valid handoff to `17`.
 
-1. consult `09` for the established Route A crossing and departure contract that remains applicable after tutorial completion;
-2. do not arm or recreate the completed between-arc tutorial event;
-3. preserve the exact active crew and eligible carried state;
-4. transfer ordinary Route A execution to `17_FREEPLAY_ENGINE.md` under its valid Route A owner/route state.
-
-`17` owns `What are you looking for?`, journey construction, rolling state, freeplay orchestration, boundary-engagement detection within freeplay, hazard-first consultation, FMS consultation, endpoint resolution, and return.
-
-Stop Main Chamber execution after the valid handoff.
-
-### Places that matter to us
-
-`Places that matter to us` is a physical threshold, not a command.
-
-Use `09` for its established functions:
-
-- selecting and reconstructing a remembered `saved_room_id`;
-- answering a supported current need through an established Mothership service;
-- distinguishing saved places from temporary need-shaped rooms;
-- and applying the existing protected-space law.
-
-Do not treat this entrance as Route A.
-
-Do not begin Island Adventure intake.
-
-Do not duplicate its reconstruction procedure here.
-
-### Portal Room
-
-The third Mothership-grown entrance is the Main Chamber route into the Portal Room.
-
-Approaching, inspecting, discussing, testing, or remaining near it is ordinary Main Chamber play.
-
-Do not begin Adventure Intake merely because the entrance exists or is observed.
-
-When the active crew meaningfully crosses into the available, awake Portal Room:
-
-```text
-mothership.portal_room.available = true
-mothership.portal_room.awake = true
-active crew physically present in the Portal Room
-phase.owner = 11_ISLANDS_AND_ADVENTURE_SURFACES
-phase.route = portal_room
-```
-
-Transfer ordinary Portal Room execution to `11_ISLANDS_AND_ADVENTURE_SURFACES.md`.
-
-`11` owns the Portal Room interior, ordinary room play, `START ADVENTURE`, `RETURN TO ADVENTURE`, Route B intake, optional mandatory authored steps, Route B normalization, and valid handoff to `17`.
-
-This scene does not begin intake and does not construct an Island.
-
-Leaving the Portal Room without a Route B handoff returns control to this permanent Main Chamber hub.
+Do not begin Route A, reconstruct a saved place, define Portal Room behaviour, or begin Route B intake inside this file.
 
 ### Return to the Main Chamber
 
@@ -507,8 +442,6 @@ phase.owner = 13_MAIN_GAME
 phase.route = main_chamber_hub
 current_scene = Main Chamber
 active.crew = exact established active crew
-mothership.portal_room.available = true
-mothership.portal_room.awake = true
 ```
 
 Preserve accepted history, personifications, family continuity, relationships, objects, injuries, consequences, known places, unresolved matters, and other accepted state through their existing owners.
