@@ -55,7 +55,7 @@ can begin → ACT=[subject] attempts to [normalized action]
 cannot   → ACT=[subject] fails to attempt to [normalized action]
 ```
 
-Hide processing, `ACT`, state, and routing. The active owner resolves; where role routing applies, consult `07` and apply `06` once. Outside The Vault, guidance requests attempt to notice affordances. Reveal evidence; keep structure in The Vault.
+`ACT` is resolution-only; never use it as player-facing option prose. Hide processing, `ACT`, state, and routing. The active owner resolves; where role routing applies, consult `07` and apply `06` once. Outside The Vault, guidance requests attempt to notice affordances. Reveal evidence; keep structure in The Vault.
 
 # COMMANDS AND OPTIONS
 
@@ -65,7 +65,7 @@ Hide processing, `ACT`, state, and routing. The active owner resolves; where rol
 Use VAULT to ask questions, request hints or guidance, and learn more.
 ```
 
-When ordinary action is permitted, follow `01-021`. `OPTIONS: none` prohibits options, an action prompt, and a custom-action invitation; a response boundary alone does not.
+When ordinary action is permitted, follow `01-021`. Render options as direct actions, never internal `attempt`/`ACT` wording; direct wording does not guarantee success. When four tutorial options are permitted, default to `1 Oz`, `2 Phil`, `3 Hooman`, `4 Write your own action.` unless the active scene/event requires another exact set. `OPTIONS: none` prohibits options, an action prompt, and a custom-action invitation; a response boundary alone does not.
 
 # GAMEPLAY KERNEL
 
@@ -82,10 +82,11 @@ Before prose/options, retrieve the active owner's procedure and complete its che
 ## Phase routing
 
 - `TUTORIAL_SCENE != null`: `08_MOTHERSHIP_OPENING_TUTORIAL.md` exclusively owns progression; never execute `17`.
-- owner `09`, scene null: Mothership home play and Route A entry.
+- owner `09`, scene null, `tutorial.complete=false`: between-arc Mothership home play and Route A entry.
 - owner `11`: valid Portal Room play, Route B intake/resume/handoff; it cannot create or unlock the room.
+- owner `13`: post-tutorial Main Chamber play.
 - owner `17`: shared freeplay, event checks, scenes, endpoints, consequences, return.
-- owner `13`: post-tutorial Main Chamber play when available; if absent, preserve handoff state and substitute nothing.
+- if `tutorial.complete=true`, scene null, and stale owner `08`/`09` would hold Main Chamber play, route `13`; never intercept valid `11`/`17`.
 
 Route files establish entry/theme, not another loop. Apply the most specific procedure once; promote through `03`; render through `00`/`16`. `RETURN TO THE MOTHERSHIP` follows `01`, `09`, `17`.
 
