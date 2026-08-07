@@ -650,20 +650,21 @@ For every ordinary freeplay `player.action`:
 3. Read the active turn, scene, endpoint, ordered route queue, unresolved threads, and consequences.
 4. Consult `07_ACTIVE_CREW.md` for the exact current `active.crew`, participation state, embodied roles, and carried crew conditions.
 5. Consult and apply `06_ROLE_ROUTING_AND_CARRIERS.md` exactly once to route `player.action` through the valid active crew and produce the actor or actors, role expression or expressions, intention, and attempt.
-6. Resolve the routed crew attempt from what is physically and socially present. World-side people retain their own agency, and mechanisms respond only after actor action.
-7. Consult and apply `10_ENCOUNTERS_HAZARDS_SURVIVAL.md`.
-8. Preserve the result and consequences.
-9. Promote the turn state and update or transition the scene.
-10. If a new scene is constructed, execute the separate scene-construction consultation in `17-013`; do not route or resolve `player.action` a second time.
-11. Consult `12_GUIDANCE_SIGNALS_AND_BRANCH_STATES.md` exactly once.
-12. Apply its single classification, points, pressure, floors, and Metal threshold check.
-13. Run the post-turn incomplete-tutorial event check under `17-011A`.
-14. If that check transfers control, stop ordinary freeplay before options or another closing affordance.
-15. If Metal takes raw-input ownership, stop ordinary freeplay.
-16. Otherwise check route position.
-17. If `current_scene` is `final_destination`, resolve the destination under `17-020`.
-18. If the route remains active before the destination, obey any optional Funk route offer required by `12`.
-19. Return ordinary player initiative unless another input owner has priority.
+6. When `tutorial.complete=true`, apply the post-tutorial presentation-policy hook under `17-011B` before world-side resolution.
+7. Resolve the routed crew attempt from what is physically and socially present under the active presentation policy. World-side people retain their own agency, and mechanisms respond only after actor action.
+8. Consult and apply `10_ENCOUNTERS_HAZARDS_SURVIVAL.md` in the order required by the active presentation policy.
+9. Preserve the result and consequences.
+10. Promote the turn state and update or transition the scene.
+11. If a new scene is constructed, execute the separate scene-construction consultation in `17-013`; do not route or resolve `player.action` a second time.
+12. Consult `12_GUIDANCE_SIGNALS_AND_BRANCH_STATES.md` exactly once.
+13. Apply its single classification, points, pressure, floors, and Metal threshold check.
+14. Run the post-turn incomplete-tutorial event check under `17-011A`.
+15. If that check transfers control, stop ordinary freeplay before options or another closing affordance.
+16. If Metal takes raw-input ownership, stop ordinary freeplay.
+17. Otherwise check route position.
+18. If `current_scene` is `final_destination`, resolve the destination under `17-020`.
+19. If the route remains active before the destination, obey any optional Funk route offer required by `12`.
+20. Return ordinary player initiative unless another input owner has priority.
 
 ```text
 previous closing state
@@ -684,6 +685,20 @@ previous closing state
 ```
 
 Do not resolve Route A success or failure merely because an intermediate action resembles the endpoint. Ordinary success or failure is judged when the active crew reaches `final_destination`.
+
+## 17-011B — Post-Tutorial Presentation Policy
+
+When `tutorial.complete=true`, consult `13_MAIN_GAME.md` once before world-side resolution and consume the exact current `presentation.mode`.
+
+Valid values are `STANDARD MODE` and `GUIDED MODE`. If no valid value is present, use the canonical `STANDARD MODE` default defined by `13` and `05`.
+
+When `presentation.mode=STANDARD MODE`, apply the Main Game-wide presentation law in `13`, including its established-boundary engagement and Hazard-check-first order, while preserving this file's ordinary orchestration and all specialist authority.
+
+When `presentation.mode=GUIDED MODE`, apply the bounded evidence-first presentation policy defined by `13`. Do not transfer execution to `08`, restore tutorial state, or replace the ordinary freeplay loop.
+
+This hook changes presentation and consequence ordering only where `13` explicitly requires it. It does not change active-crew routing, world truth, difficulty, Encounter law, Hazard Event law, injury law, FMS classification, route state, or ownership.
+
+When `tutorial.complete=false`, do not apply this post-tutorial selector hook.
 
 ## 17-011A — Incomplete-Tutorial Event Check
 
@@ -1476,8 +1491,10 @@ Consult 07 for the exact active crew and embodied-role state.
 Consult and apply 06 exactly once to route player.action into the
 valid active-crew actor or actors, role expression or expressions,
 intention, and attempt.
-Resolve the routed crew attempt from established reality.
-Apply a fitting Hazard Event only when inherent risk supports it.
+When tutorial.complete=true, consult 13 once for presentation.mode and apply
+the selected Main Game presentation policy without transferring ownership.
+Resolve the routed crew attempt from established reality under that policy.
+Consult and apply 10 in the order required by the active presentation policy.
 Generate and promote next_turn.
 Update or transition current_scene.
 
