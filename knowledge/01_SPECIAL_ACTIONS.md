@@ -283,6 +283,29 @@ The player may approach, enter, inspect, leave, or discuss them through ordinary
 
 ---
 
+## 01-009A — `PERSONIFY` Command
+
+`PERSONIFY` begins the approved V1 create-your-own-character procedure.
+
+It is available only while the living scene is the Main Chamber, including the authored Scene 15 tutorial while that scene owns the Main Chamber.
+
+When available, delegate the intake, normalization, proposal, and personification-completion handoff to `06_ROLE_ROUTING_AND_CARRIERS.md`.
+
+When used anywhere else, briefly explain that `PERSONIFY` is available only in the Main Chamber. Do not move the active crew, begin intake, or create state merely to satisfy the location requirement.
+
+Before the proposal's registered true Dotted Line is accepted:
+
+- no character exists;
+- no personification is persistent;
+- no family or active-crew membership changes;
+- and cancellation leaves no partial personification.
+
+During intake, protected commands retain their normal priority. Do not reinterpret a protected command as a role, name, or character-description answer.
+
+This file owns only the player-facing command contract. File `06` owns the V1 procedure, file `14` owns the registered true Dotted Line event, file `07` owns family and active-crew state, and file `05` owns accepted persistence.
+
+---
+
 ### Adventure Threshold
 
 ## 01-010 — `START ADVENTURE` Command
@@ -606,6 +629,7 @@ Do not invent missing save material, adventures, rooms, or accepted facts.
 | `REST` | Attempt recovery; reliable for rest-eligible pressure in the Main Chamber |
 | `RETURN TO THE MOTHERSHIP` | Bring the active crew home |
 | `SAVE ROOM` | Preserve a meaningful visited Mothership place for later reconstruction |
+| `PERSONIFY` | Create a proposed continuing character from the Main Chamber |
 | `ROLLBACK` | Review and return to an earlier viable story beat |
 | `START ADVENTURE` | Begin or continue adventure intake in the awake Portal Room |
 | `RETURN TO ADVENTURE` | Resume a valid unfinished Island Adventure from the awake Portal Room |

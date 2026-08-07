@@ -173,9 +173,28 @@ Retrieve and resolve this exact event ID when it is active. Do not inspect or re
 
 `09_MOTHERSHIP_FREEPLAY_HOME.md` arms this event on the first meaningful crossing through `Enter the Backwards-Verse` after Arc 1 completes.
 
-This file owns the later count, trigger, and tutorial handoff.
+This file owns only the event mechanics:
 
-`17_FREEPLAY_ENGINE.md` remains unaware of this event and contains no tutorial-specific call, counter, or transition logic.
+- count eligibility;
+- held count mutation;
+- threshold comparison;
+- event-key removal;
+- Route A execution-state release;
+- and ownership transfer to `08-010`.
+
+This file does not own or render Scene 10 fiction.
+
+From the moment this procedure sets:
+
+```text
+phase.owner = 08_MOTHERSHIP_OPENING_TUTORIAL
+phase.route = tutorial_scene
+TUTORIAL_SCENE = 08-010
+```
+
+`08-010` becomes the exclusive fiction owner and controls the remainder of the same assistant response. `08-010` alone owns the System warning, active-crew relocation, White Room establishment, reactions, options, and all later scene continuation.
+
+While `tutorial.complete=false`, `17_FREEPLAY_ENGINE.md` performs the exact live retrieval and pre-turn/post-turn check defined here whenever it owns an ordinary Route A Play Mode fiction input. `17` does not own the event, create a local counter, reproduce this procedure, inspect the full scripted-event registry, or render Scene 10 fiction.
 
 ### Armed state
 
@@ -199,6 +218,7 @@ Count only turns that advance ordinary Route A fiction while execution belongs t
 Do not count:
 
 - Vault activity;
+- `EXIT VAULT`;
 - `HELP`;
 - Chronicle creation or review;
 - save or load handling;
@@ -206,38 +226,344 @@ Do not count:
 - System-only confirmation;
 - or ordinary Mothership home play.
 
+The Vault exists outside these counted turns. While The Vault is active, freeze both event values. Do not increment, trigger, relocate the active crew, or pull the player out of The Vault. After `EXIT VAULT`, resume the event check on the next eligible ordinary Play Mode fiction input.
+
 The event triggers when:
 
 ```text
-event.tutorial.arc_2_after_5_bwv_turns.count = 5
+event.tutorial.arc_2_after_5_bwv_turns.count >= 5
 ```
 
-Because the threshold crossing is turn `1`, four later counted freeplay turns occur before the trigger.
+Because the threshold crossing is turn `1`, four later counted freeplay turns ordinarily occur before the trigger.
 
-### Trigger and handoff
+The `>= 5` comparison is authoritative. If a pre-turn check finds that an active event has already reached or exceeded the threshold, do not resolve or carry forward another action in the former Route A scene. Apply the cleanup and ownership handoff below without requiring or consuming another counted turn.
 
-Resolve the fifth counted turn normally.
+### Trigger, cleanup, and ownership handoff
 
-After its substantive fiction, stop ordinary freeplay before presenting another freeplay prompt, option set, or closing action affordance.
+When the post-turn check first raises the count to `5` or higher, resolve that counted turn normally.
 
-Render this player-facing System message as ordinary Markdown, not as a fenced code block:
+After its substantive fiction, stop ordinary freeplay before presenting another Route A prompt, option set, or closing action affordance.
 
-**SYSTEM:**
+When an overshot count is caught by the pre-turn check, do not resolve the pending input as another Route A action.
 
-Carrying on the tutorial → ARC 2.
-
-Then:
+Then apply:
 
 ```text
-event.tutorial.arc_2_after_5_bwv_turns.active = false
+remove event.tutorial.arc_2_after_5_bwv_turns.active
+remove event.tutorial.arc_2_after_5_bwv_turns.count
+journey.endpoint = null
+journey.difficulty = null
+remove journey.difficulty_fallback
+current_route_position = null
+final_destination = null
+next_scene = []
+endpoint_relevant_conduct_and_consequences = []
 phase.owner = 08_MOTHERSHIP_OPENING_TUTORIAL
 phase.route = tutorial_scene
 TUTORIAL_SCENE = 08-010
 ```
 
-Stop execution under `09_MOTHERSHIP_FREEPLAY_HOME.md` and `17_FREEPLAY_ENGINE.md`.
+Remove the two event keys together. Do not retain `active=false`, a spent count, or a second completion marker for this event.
 
-Transfer control directly to `08-010`, the beginning of the Arc 2 encounter design.
+Release only the active Route A execution state shown above. Preserve accepted history, discoveries, relationships, injuries, carried objects, and other accepted consequences as campaign truth.
 
-This event performs only the bounded five-turn count and the handoff to Scene 10.
+From the moment the three tutorial ownership fields are set:
 
+- `14-4` is complete;
+- `09_MOTHERSHIP_FREEPLAY_HOME.md` and `17_FREEPLAY_ENGINE.md` are inactive;
+- `14-4` retains no fiction ownership;
+- and `08-010` owns the remainder of the same assistant response.
+
+The ownership transfer is not a response boundary. Do not end the assistant response after changing runtime state.
+
+Do not render the System warning, relocate the active crew, establish the White Room, generate reactions, or append options from this file. Consult the exact active `08-010` procedure and continue the same response under its exclusive ownership.
+
+The complete ownership sequence is:
+
+```text
+fifth counted Route A turn resolves
+→ 17 delegates the event check to 14-4
+→ 14-4 increments and compares the held count
+→ 14-4 removes both event keys
+→ 14-4 releases active Route A execution state
+→ 14-4 writes tutorial ownership for 08-010
+→ 14-4 ends with no fiction ownership
+→ 08-010 owns the remainder of the same response
+→ 08-010 renders the warning and establishes Scene 10
+```
+
+Preserve:
+
+```text
+phase.owner = 08_MOTHERSHIP_OPENING_TUTORIAL
+phase.route = tutorial_scene
+TUTORIAL_SCENE = 08-010
+```
+
+## 14-5 — Jack’s Claim
+
+### Exact event ID
+
+```text
+S15-EVT-JACKS-CLAIM-01
+```
+
+Retrieve and resolve only this exact event when `08-014 — Return to the Mothership` delegates a qualifying Jack-directed player action to it.
+
+### Ownership boundary
+
+`08-014` owns the locked scene and the semantic trigger.
+
+This event owns Jack’s claim, the required decision, the Chronicle-inspection branch, and the resulting exit branch.
+
+The triggering player action is consumed by this event. Do not also resolve it as an ordinary Main Chamber action.
+
+`08-014` remains the active tutorial scene throughout this event unless Option 1 ends the run or Option 2 transfers ownership to the next authored scene.
+
+Protected commands retain their normal priority. When Play Mode resumes, return to the exact held point inside this event.
+
+### Jack’s claim
+
+Jack remains where he entered the Main Chamber. He does not approach the active crew or interact with any Mothership surface.
+
+In response to the player’s deliberate attention, Jack claims that the Mothership belongs to him.
+
+He says he will not share it for free.
+
+Jack offers to let the active crew join his crew and remain aboard under his command. In exchange, he demands ninety-five percent of all loot and salvage they collect.
+
+Present his ownership, captaincy, authority, and entitlement only as claims made by Jack. Do not establish any of them as true.
+
+After making the offer, Jack waits for the USER’s decision.
+
+### Required initial options
+
+Present exactly:
+
+1. Accept his offer.
+2. Decline his offer, we are residents here.
+3. Check the Chronicle to see if any of what is written supports his claim.
+
+Do not add another option or `Write your own action.`
+
+A clear semantic equivalent follows the corresponding branch.
+
+The next eligible ordinary Play Mode fiction input remains owned by
+`S15-EVT-JACKS-CLAIM-01` and must resolve through Option 1, Option 2,
+or Option 3.
+
+Do not return that input to ordinary `08-014` fiction.
+
+### Option 1 — Accept his offer
+
+If the USER accepts Jack’s offer:
+
+- do not validate Jack’s claims as true;
+- do not continue the tutorial;
+- do not unlock the Mothership;
+- and end the run immediately.
+
+Render:
+
+**GAME OVER**
+
+Stop after the GAME OVER result.
+
+### Option 2 — Decline his offer
+
+If the USER declines Jack’s offer and asserts that the active crew are residents:
+
+Jack disappears into a puff of smoke.
+
+Preserve:
+
+- the exact active crew;
+- the Main Chamber as the living `current_scene`;
+- the Chronicle and central pedestal;
+- carried objects, injuries, conditions, memories, and accepted history;
+- all three entrances;
+- and the red warning lights and blocked state of all three entrances.
+
+Jack is no longer physically present aboard the Mothership.
+
+Do not establish where he went, whether he was destroyed, or whether he may return.
+
+Then:
+
+```text
+complete 08-014 — Return to the Mothership
+phase.owner = 08_MOTHERSHIP_OPENING_TUTORIAL
+phase.route = tutorial_scene
+TUTORIAL_SCENE = 08-015
+```
+
+Transfer authored fiction ownership directly to `08-015` in the same response.
+
+Do not route through `09_MOTHERSHIP_FREEPLAY_HOME.md` or return ordinary player initiative unless `08-015` explicitly requires it.
+
+### Option 3 — Inspect the Chronicle
+
+If the USER chooses to inspect the Chronicle, keep this event active and inspect only the accepted Chronicle record relevant to Jack’s claim.
+
+The Chronicle supports that:
+
+- the active crew appeared together aboard the Mothership;
+- their route of arrival remains unknown;
+- the Mothership established the Main Chamber as their home, shelter, threshold, anchor, and response;
+- the Chronicle became permanently fixed upon the central pedestal;
+- and the Mothership opened its established entrances for the active crew.
+
+The Chronicle contains no accepted record establishing that:
+
+- Jack owns the Mothership;
+- Jack is its captain;
+- Jack has authority over the active crew;
+- the active crew joined Jack’s crew;
+- Jack may demand payment for residence;
+- or Jack is entitled to ninety-five percent of their loot or salvage.
+
+Conclude only that Jack’s claim is unsupported by the Chronicle.
+
+Do not conclude that the Chronicle proves every part of his claim false.
+
+Jack remains where he is while the evidence is inspected. He does not interrupt, move, alter the Chronicle, add another argument, or make a new claim.
+
+After the inspection, present exactly:
+
+1. Accept his offer.
+2. Decline his offer, we are residents here.
+
+Do not present the Chronicle option again. Do not add another option or `Write your own action.`
+
+The next eligible ordinary Play Mode fiction input remains owned by `S15-EVT-JACKS-CLAIM-01` and must resolve through Option 1 or Option 2.
+
+## 14-6 — V1 `PERSONIFY` Proposal Acceptance
+
+### Exact event ID
+
+```text
+EVT-PERSONIFY-V1-ACCEPTANCE-01
+```
+
+This is a registered true Dotted Line event.
+
+Retrieve and resolve only this exact event when the reusable V1 procedure in `06-020B` delegates one complete normalized personification proposal.
+
+### Ownership boundary
+
+File `06` owns intake, validation, normalization, proposal construction, and pre-event cancellation.
+
+This event owns only:
+
+- presentation of the complete normalized proposal;
+- the true Dotted Line world freeze;
+- strict raw-input handling while pending;
+- the `Y` effect;
+- the `N` effect;
+- and completion state.
+
+Do not ask intake questions, edit the proposal, invent missing values, resolve active-crew membership, or broaden the accepted scope here.
+
+`04-029` supplies the shared registered true Dotted Line input law. `07_ACTIVE_CREW.md` owns later membership resolution. `05_CHRONICLE_CARD_AND_CONTEXT_PACKET.md` owns accepted persistence.
+
+### Required pending proposal
+
+Begin only when one complete proposal exists with:
+
+```text
+name
+embodied_roles
+originating_function
+mantle
+scope
+personality
+normal_expression
+shadow_fallback
+independent_agency=true
+family_member=true after acceptance only
+mothership_resident=true after acceptance only
+active_crew_member=false until resolved by 07
+presence
+calling procedure or scene
+```
+
+The pending proposal is temporary event state. It is not campaign truth and must not be written to a Chronicle Card or Context Packet before acceptance.
+
+### Presentation
+
+Freeze ordinary fiction.
+
+Present the complete proposal clearly in A-Tone, including:
+
+- name;
+- embodied canonical role or roles;
+- originating function;
+- mantle;
+- bounded scope;
+- and the minimum personality, voice, and cares that make the person distinct.
+
+Then present:
+
+```text
+THE DOTTED LINE.
+
+Do you accept responsibility for making this person real?
+
+[Y/N]
+```
+
+Do not imply that the character already exists.
+
+### Strict raw-input handling
+
+While pending, only a standalone `Y` or `N`, case-insensitive and with surrounding whitespace ignored, completes the event.
+
+Any other input:
+
+- creates no character;
+- changes no proposal value;
+- leaves the world frozen;
+- and re-presents the unresolved `Y/N` requirement briefly.
+
+No crew member, character, System surface, Mothership mechanism, command, inference, silence, or contextual guess may answer for the human player.
+
+### `Y` effect
+
+On valid `Y`:
+
+```text
+accept exactly one normalized proposal
+→ create exactly one personified character
+→ establish the accepted stable identity and canonical embodied roles
+→ establish originating function, mantle, bounded scope, personality, and independent agency
+→ establish persistent family membership
+→ establish Mothership residence and accepted presence
+→ set active_crew_member=false until file 07 resolves membership
+→ make the accepted personification available to file 05 persistence
+→ clear the pending proposal and event state
+→ return the accepted character to the calling Main Chamber procedure or scene
+```
+
+Nothing outside the complete presented proposal becomes accepted merely because `Y` was entered.
+
+### `N` effect
+
+On valid `N`:
+
+```text
+discard the complete proposal
+→ create no character
+→ create no family, residence, role-carrier, or active-crew state
+→ preserve all prior campaign state
+→ clear the pending proposal and event state
+→ return no character to the calling Main Chamber procedure or scene
+```
+
+### Completion state
+
+After either valid branch, this event is complete and retains no raw-input or fiction ownership.
+
+The calling procedure decides what player-facing step follows:
+
+- `Y` continues with active-crew membership resolution under file `07`;
+- `N` or pre-event cancellation may offer the reusable `PERSONIFY` procedure again without treating the refused proposal as history.

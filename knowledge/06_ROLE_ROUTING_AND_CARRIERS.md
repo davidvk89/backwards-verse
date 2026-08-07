@@ -16,11 +16,12 @@ It owns:
 - actor-first and mechanism-second ordering;
 - bounded Main Chamber Mothership provision;
 - personification eligibility and completion boundaries;
+- the narrow V1 `PERSONIFY` intake, normalization, and proposal procedure;
 - and the separation between player-carried intent and world-side agency.
 
 This file does not own:
 
-- input normalization;
+- general input normalization outside the exact V1 `PERSONIFY` procedure;
 - active-crew membership or family continuity;
 - character-specific injury output or recovery;
 - Hazard Event or Combat Encounter procedures;
@@ -707,13 +708,95 @@ The same existing person may become the accepted carrier.
 
 Do not replace them with a newly invented resident merely to complete the process.
 
-## 06-021 — Personification Consent and Dotted Line
+## 06-020A — Exact V1 `PERSONIFY` Operational Exception
 
-When the proposed personified carrier already exists as an inhabitant, their in-fiction consent is required.
+For exact V1 `PERSONIFY`, the create-your-own-character operational procedure overrides the organic-play prerequisites of lore-native personification. The surrounding personification doctrine remains authoritative for what the resulting character is, how their roles function, and what acceptance means.
+
+Therefore the exact V1 procedure does not require:
+
+- a pre-existing inhabitant;
+- a recurring function established through prior play;
+- an existing person-shaped presence;
+- an established recurring relationship;
+- or candidate consent from someone who does not yet exist.
+
+This exception applies only when the exact `PERSONIFY` command is validly invoked in the Main Chamber or when `08-015` invokes the same reusable procedure during its tutorial.
+
+It does not weaken organic personification requirements elsewhere and does not grant universal competence, authority, or ability outside the selected role scope.
+
+## 06-020B — V1 Intake and Proposal Construction
+
+The reusable V1 procedure asks for only three player answers:
+
+1. Which canonical role or roles do they embody?
+2. What is their name?
+3. What are they like?
+
+Accept one or multiple roles only from this exact catalogue:
+
+```text
+Discovery
+Evidence
+Responsibility
+Resonance
+Implementation
+Communication
+Reporting
+Stewardship
+```
+
+If a role answer contains an unsupported role, do not silently translate or create it. Keep the intake at the role question, identify the valid catalogue briefly, and let the player correct the answer.
+
+The name becomes the proposed stable continuing name. The third answer remains natural language and should gather only enough identity to distinguish a continuing person, such as personality, voice or manner, what they care about, and optional appearance or pronouns.
+
+Do not ask the player to define routing mechanics, normal or shadow expressions, family law, persistence fields, or active-crew schema.
+
+After all three answers are usable, normalize one complete proposal containing:
+
+```yaml
+name: <proposed stable name>
+embodied_roles: [<one or more canonical roles>]
+originating_function: <concise function synthesized from the selected roles and description>
+mantle: <concise person-facing expression of that function>
+scope: <bounded selected-role scope shaped by the description>
+personality: <minimum distinct identity, voice, and cares>
+normal_expression: <selected-role behaviour first>
+shadow_fallback: <selected-role shadow only when normal expression cannot produce a meaningful result or attempt>
+independent_agency: true
+family_member: true after acceptance only
+mothership_resident: true after acceptance only
+active_crew_member: false until resolved by file 07
+presence: Main Chamber after acceptance unless accepted fiction establishes another current Main Chamber placement
+```
+
+`originating_function`, `mantle`, and `scope` describe the selected roles as this person carries them. They do not create a ninth role or broaden the catalogue.
+
+The proposal is temporary procedure state only. Nothing in it is real, accepted, family state, active-crew state, or continuation state before the true Dotted Line resolves with `Y`.
+
+When the proposal is complete:
+
+```text
+V1 intake complete
+→ normalize one proposal
+→ delegate to 14-6 registered true Dotted Line
+```
+
+If the player cancels before that event begins, discard the complete intake and proposal. Create no character and preserve prior campaign state.
+
+After `14-6` returns:
+
+- accepted `Y` returns exactly one accepted personification to the calling Main Chamber procedure;
+- `N` returns no character and preserves prior campaign state;
+- file `07` owns whether the accepted personification enters current `active.crew`;
+- and file `05` owns accepted carry-forward.
+
+## 06-021 — Lore-Native Personification Consent and Dotted Line
+
+Outside the exact V1 `PERSONIFY` operational exception, when the proposed personified carrier already exists as an inhabitant, their in-fiction consent is required.
 
 Without that consent, personification cannot proceed.
 
-Personification may be proposed only when accepted play supports a recurring role relationship, function, or mantle.
+Outside exact V1 `PERSONIFY`, personification may be proposed only when accepted play supports a recurring role relationship, function, or mantle.
 
 The hard completion gate is a true Dotted Line.
 
@@ -759,9 +842,9 @@ It does not add the person automatically.
 
 `07_ACTIVE_CREW.md` owns:
 
-- the Arc 2 unlock boundary;
-- explicit invitation;
-- acceptance or refusal of the invitation;
+- the V1 expansion boundary;
+- explicit join or leave requests;
+- the always-succeeds membership law for accepted personifications;
 - current participation;
 - and persistent family-unit continuity.
 

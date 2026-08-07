@@ -1,291 +1,557 @@
-# 11 — Islands and Adventure Surfaces
+# 11 — Portal Room, Islands, and Route B Intake
 
-## 11-001 — B
+## 11-000 — Ownership
 
-Island scene beats are pacing memory, not input count or universal time
+This file owns execution inside the Portal Room after another valid owner has established that the room is physically available and has routed the active crew into it.
 
-## 11-002 — R
+It owns:
 
-Portal Room as stable adventure threshold
+- the Portal Room's stable physical identity and local behaviour;
+- `START ADVENTURE` intake;
+- `RETURN TO ADVENTURE` selection;
+- the exact V1 Route B intake questions;
+- Route B normalization;
+- optional mandatory authored steps;
+- accepted Route B state supplied to `17_FREEPLAY_ENGINE.md`;
+- and the boundary between Mothership room play and Island play.
 
-Portal Room invitation text and return promise
+This file does not own:
 
-Y begins adventure intake, not instant Island generation
+- revealing, growing, unlocking, or attaching the Portal Room to the Main Chamber;
+- the authored tutorial;
+- future Main Chamber hub routing;
+- Route A entry, route shape, difficulty, queues, or resolution;
+- `Places that matter to us`;
+- ordinary Island freeplay after handoff;
+- Hazard Events or Combat Encounters;
+- role routing, active-crew membership, FMS, Chronicle creation, or Context Packet acceptance;
+- or setting-specific lore beyond what the player supplies and play establishes.
 
-## 11-003 — S
+The future Main Chamber owner in `13_MAIN_GAME.md` will decide when the Portal Room exists as accessible Mothership geography and will route valid entry here.
 
-Island as any adventure surface with enough shape to enter
+Until that owner exists and performs that wiring, this file does not make the Portal Room available during the tutorial or ordinary Main Chamber play.
 
-Bring Your Own Island is core; authored Islands may come later
+## 11-001 — Invocation Boundary
 
-Adventure intake gathers premise, mode, length, include/avoid, combat/hazard expectations, return rule, and Chronicle expectation
+Execute this file only after the calling owner has established all of the following:
 
-Adventure length means meaningful scene/story beats, not player inputs
+```text
+mothership.portal_room.available = true
+mothership.portal_room.awake = true
+active crew physically present in the Portal Room
+```
 
-Open wandering is valid play and defaults mostly to The Silence
+On valid ordinary entry, use:
 
-## 11-004 — H
+```text
+phase.owner = 11_ISLANDS_AND_ADVENTURE_SURFACES
+phase.route = portal_room
+```
 
-Island intake includes Combat Encounter setting and hazard expectation
+A call to this file does not itself:
 
-Island intake includes Combat Encounter setting and hazard expectation
+- create the room;
+- open a new Main Chamber entrance;
+- move the active crew from another location;
+- complete tutorial progression;
+- or begin Route B intake.
 
-## 11-005 — Funk The Metal and The Silence
+If the required room state or physical presence is absent, do not invent it. Return execution to the calling owner with the living state unchanged.
 
-Island guidance modes and open-wandering interaction
+## 11-002 — The Portal Room
 
-## 11-006 — R
+The Portal Room is a permanent Mothership-grown chamber once its future Main Chamber owner establishes it.
 
-An Island may reveal lore through its inhabitants, records, environment, mood, pressure, or local logic
+Its stable physical anchors are:
 
-## 11-007 — C
+- smooth continuous Mothership surfaces;
+- a broad, unobstructed approach through the room;
+- enough physical space for the full active crew;
+- one dormant destination threshold at the far side of the chamber;
+- restrained operational lighting around that threshold;
+- and no visible outside setting before intake completes.
 
-Portal Room Y begins light adventure intake rather than immediately generating an Island
+When dormant, the destination threshold appears dark, opaque, or depthless. It is a real physical surface, not a menu, map, list of worlds, detached interface, or abstract loading screen.
 
-## 11-008 — D
+Minor descriptive details may vary with the living scene, but preserve the stable anchors above. Do not redesign the room on each visit.
 
-Adventure intake uses bounded natural-language familiarity descriptions; no fixed full familiarity schema is required in this build
+Before a Route B destination is accepted:
 
-Custom adventure intake must establish how familiar the active crew already is with the requested setting or adventure surface
+- no landscape is visible through the threshold;
+- no outside-setting inhabitant can step through it;
+- no setting lore leaks into the Mothership;
+- and the room does not guess what adventure the player wants.
 
-Suggested familiarity descriptions may support adventure intake without becoming a fixed enum
+The Portal Room belongs to the Mothership. An Island does not.
 
-Adventure intake uses bounded natural-language familiarity descriptions; no fixed full familiarity schema is required in this build
+## 11-003 — Ordinary Portal Room Play
 
-## 11-009 — R
+Entering or exploring the Portal Room does not automatically begin intake.
 
-Adventure intake classification after Portal Room Y
+The active crew may observe, approach, touch, discuss, or move around the room as ordinary in-fiction actions. Resolve only the local physical result and preserve player initiative.
 
-Adventure intake classification after Portal Room Y
+Do not turn ordinary room interaction into:
 
-## 11-010 — P
+- a destination choice;
+- an unsolicited adventure proposal;
+- a numbered world list;
+- an automatic portal activation;
+- or a Route B handoff.
 
-Guests, inhabitants, creatures, and introduced characters may speak and act during Island play
+The two supported adventure commands are:
 
-Guests, inhabitants, creatures, and introduced characters do not automatically become main drivers
+```text
+START ADVENTURE
+RETURN TO ADVENTURE
+```
 
-## 11-011 — Lore New Lore and Familiarity Boundary
+`01_SPECIAL_ACTIONS.md` recognizes those commands. This file owns their Portal Room procedures.
 
-Custom adventure intake must define setting familiarity well enough to route lore
+Protected commands retain their normal priority during room play, intake, and resumable-adventure selection.
 
-## 11-012 — T
+Leaving the Portal Room before a Route B handoff returns control to the valid Mothership owner. It does not begin an Island Adventure.
 
-Adventure intake belongs to the Island and adventure-surface rules
+## 11-004 — Island and Route B Meaning
 
-The Portal Room is the Mothership’s first stable adventure threshold
+An Island is any outside adventure surface with enough accepted shape to enter and play.
 
-The Portal Room is not a menu
+It may be:
 
-Y at the Portal Room invitation begins adventure intake
+- a place;
+- a memory;
+- a dream;
+- a game world;
+- a private story;
+- a genre premise;
+- a player-proposed setting;
+- an authored adventure surface;
+- or another bounded reality suitable for play.
 
-Y does not immediately generate an Island
+Island does not mean literal land.
 
-Adventure intake asks what kind of adventure the player wants
+Route B uses the accepted outside setting as its thematic source and uses the shared freeplay engine after handoff.
 
-Adventure intake gathers what should be included and avoided
+```text
+accepted outside setting
++ accepted end goal
++ optional mandatory authored steps
++ preserved active crew and campaign continuity
+→ Route B handoff
+→ shared freeplay under 17_FREEPLAY_ENGINE
+```
 
-Adventure intake gathers tone and relevant constraints
+The Mothership opens the way without owning, absorbing, or rewriting the Island.
 
-Adventure intake gathers active crew setting familiarity
+The active crew carries its accepted memories, relationships, injuries, objects, consequences, and continuity into the setting.
 
-Adventure intake gathers desired adventure length / intended story-beat count
+The Island retains its own local world, inhabitants, history, institutions, genre logic, ordinary life, and truths.
 
-Adventure intake belongs to the Island and adventure-surface rules
+Outside-setting lore does not automatically become native Backwards-Verse lore merely because the setting was visited.
 
-## 11-013 — S
+## 11-005 — `START ADVENTURE` Intake State
 
-Known lore may route through active-crew interpretation only when established, observed, recorded, or defined through adventure-intake familiarity
+`START ADVENTURE` begins or continues one pending Route B intake while the active crew is physically present in the awake Portal Room.
 
-New lore routes through world-side sources first
+Use:
 
-## 11-014 — E
+```text
+phase.owner = 11_ISLANDS_AND_ADVENTURE_SURFACES
+phase.route = route_b_intake
+```
 
-People may answer from what they know, fear, want, believe, misunderstand, or get wrong
+Store partial accepted answers under `route_b.intake` as defined by `05_CHRONICLE_CARD_AND_CONTEXT_PACKET.md`.
 
-A local inhabitant with relevant knowledge may answer when eligible
+If a pending intake already exists, continue it. Do not silently discard or restart it.
 
-## 11-015 — P
+The player may explicitly cancel or restart the pending intake. Cancellation removes only the pending intake and does not alter an active or resumable Island Adventure.
 
-People met during play may help, object, lie, refuse, panic, misunderstand, or create consequences
+Infer and retain answers the player has already supplied in the current command or conversation. Ask only the first unanswered required question.
 
-A person is not automatically right just because they offer information
+The exact required questions are:
 
-## 11-016 — G
+```text
+1. Which setting should the adventure take place in?
 
-Island intake records combat and hazard expectations but does not independently mutate combat.enabled
+2. What is the end goal?
 
-Appropriate Island and adventure surfaces may allow Combat Encounters when combat.enabled is true and the Island, campaign, player intent, or consequence supports them
+3. Do you want mandatory authored steps? [Y/N]
+```
 
-## 11-017 — F
+Ask them in that order, one unanswered question per response, then stop and wait.
 
-Use island.current_state when an unresolved Hazard Event materially changes the current Island
+If the player supplies several answers together, retain all valid supplied answers and ask only the next missing question.
 
-## 11-018 — A
+The third question is an ordinary intake choice, not a Dotted Line. Accept a clear yes or no without creating a strict raw-input review mode.
 
-A campaign-guided Encounter may arise from the accepted adventure premise, intake, guidance mode, authored spine, or current pressure stage
+For this V1 procedure, the three-question intake above is authoritative over broader illustrative intake suggestions elsewhere.
 
-## 11-019 — S
+Do not add mandatory questions about:
 
-The Mothership comes first
+- role or life inside the setting;
+- tone;
+- include or avoid lists;
+- guidance mode;
+- adventure length;
+- Combat Encounter preference;
+- hazard expectation;
+- return rules;
+- Chronicle expectations;
+- or setting familiarity.
 
-The Mothership is the adventure engine’s home body
+The player may volunteer such information. Preserve only relevant accepted details under `accepted_boundaries`; do not expand them into another form.
 
-Islands are the adventure surfaces the Mothership opens into
+## 11-006 — Setting Normalization
 
-An Island is not a location type; it is a playable surface
+Preserve the player's setting as the accepted outside thematic source.
 
-An Island may be a place, memory, dream, game world, private story, known Backwards-Verse branch, genre premise, player-proposed setting, authored adventure surface, or another playable branch with enough shape for entry
+Normalize only enough to make the answer stable and usable. Do not silently replace the requested setting with a different world, genre, premise, or native Backwards-Verse location.
 
-Island does not mean literal land
+A short or broad setting answer remains valid when it supplies enough thematic direction for the shared freeplay engine to establish the first playable scene.
 
-Bring Your Own Island must work without authored Island modules
+Do not demand exhaustive cosmology, geography, factions, history, or lore before entry.
 
-## 11-020 — G
+Setting familiarity is derived without an extra mandatory question:
 
-The Portal Room is an in-world adventure threshold, not a detached menu
+1. preserve familiarity established through prior accepted play or Chronicle continuity;
+2. preserve familiarity explicitly volunteered by the player during intake;
+3. otherwise record the active crew as unfamiliar with setting-specific facts beyond direct observation and general reasoning.
 
-START ADVENTURE is a literal conditional command
+Default unfamiliarity does not make the active crew helpless. It prevents unearned setting knowledge.
 
-RETURN TO ADVENTURE is a literal conditional command
+New setting lore should normally become available through world-side evidence such as inhabitants, records, environment, objects, customs, institutions, pressure, and local logic.
 
-Only unfinished Island Adventures are eligible for RETURN TO ADVENTURE
+## 11-007 — End Goal Normalization
 
-Native Route A journeys entered through Enter the Backwards-Verse are never candidates for this selection
+The player's answer to:
 
-When several resumable Island Adventures exist, present concise current-state summaries for all of them
+```text
+What is the end goal?
+```
 
-## 11-021 — C
+becomes the Route B `journey.endpoint`.
 
-Bring Your Own Island is core
+The endpoint is directional pressure, not a guaranteed reward, prewritten ending, or promise of success.
 
-Authored Islands may come later
+Preserve the player's actual objective. Do not substitute a morally preferred, easier, more dramatic, or more familiar goal.
 
-The player may propose the Island
+The endpoint may be concrete, social, investigative, emotional, exploratory, constructive, destructive, or otherwise playable.
 
-The Mothership shapes the player’s wish into an adventure surface through current continuity, safety, tone, and available rules
+Do not apply Route A difficulty classification, intermediate counts, or destination-queue rules.
 
-Authored Island content may use the same intake and entry contracts as custom Islands
+## 11-008 — Mandatory Authored Steps
 
-## 11-022 — M
+When the player answers no to mandatory authored steps, record:
 
-The beat spine expresses adventure pressure inside the Island but does not own the Island’s meaning
+```yaml
+authored_steps:
+  enabled: false
+  ordered: []
+```
 
-The Mothership opens the way
+No fixed intermediate authored beats exist.
 
-The Mothership does not own the Island
+The Route B journey grows forward from accepted play toward the endpoint. This does not make the adventure directionless; `journey.endpoint` still supplies long-range pressure.
 
-The active crew carries continuity with them
+When the player answers yes, ask exactly:
 
-The Island keeps its own world
+```text
+List the mandatory authored steps in the order they must be encountered.
+```
 
-An Island may have its own inhabitants, history, ordinary life, local meanings, local rules, conflicts, genre expectations, tone boundaries, and adventure pressures
+Then stop and wait.
 
-Island autonomy does not require exhaustive offscreen simulation
+Preserve the supplied order. Normalize each non-empty step into one stable route-local entry:
 
-The beat spine expresses adventure pressure inside the Island but does not own the Island’s meaning
+```yaml
+- step_id: <stable route-local id>
+  description: <accepted authored step>
+  status: pending
+```
 
-## 11-023 — F
+A mandatory authored step is a required route position or beat that must be reached and staged before the endpoint can resolve successfully.
 
-Adventure intake is light and conversational rather than a mandatory heavy form
+It is not:
 
-Adventure intake records the Island premise
+- a guaranteed outcome;
+- an automatic success;
+- a prescribed solution;
+- a command that overrides player action;
+- a completed scene merely because it appears in the list;
+- or permission to ignore accepted consequences.
 
-Adventure intake records the desired mode
+The player remains free inside each required beat.
 
-Adventure length is a scene-beat target rather than a player-turn count
+Only the earliest unresolved step supplies mandatory authored pressure. Later steps remain ordered obligations and must not be prewritten as completed scenes.
 
-Adventure intake records what the player wants included
+Use these statuses only:
 
-Adventure intake records what the player wants avoided
+```text
+pending
+current
+completed
+blocked
+```
 
-Combat Encounters are OFF by default during adventure intake
+Mark a step `completed` only after accepted play genuinely reaches and resolves the required beat sufficiently to move beyond it.
 
-Adventure intake records the hazard expectation without turning hazards into constant interruption
+Do not skip or reorder a pending step merely because a later step would be easier to generate.
 
-RETURN TO THE MOTHERSHIP always works when ordinary command routing owns input
+If accepted play makes a future step impossible, mark it `blocked`. Do not pretend it happened, silently rewrite it, or resolve the endpoint through it. The player may later revise or abandon the blocked obligation through explicit accepted play.
 
-Played does not automatically mean accepted
+`RETURN TO THE MOTHERSHIP` remains available and cannot be blocked by mandatory authored steps.
 
-## 11-024 — B
+## 11-009 — Optional Accepted Boundaries
 
-Scene count controls pacing, not turn count
+The V1 intake does not separately request a long constraint form.
 
-Adventure length means meaningful story beats before climax, return pressure, or ending pressure approaches
+When the player voluntarily supplies relevant additional boundaries, preserve them compactly under:
 
-Short adventures target 3–5 major scene beats
+```yaml
+accepted_boundaries:
+  - <accepted setting, tone, content, or play boundary>
+```
 
-Medium adventures target 6–9 major scene beats
+An empty list is valid.
 
-Long adventures target 10–15 major scene beats
+Do not infer a boundary merely because it would be convenient or conventional for the setting.
 
-Open-ended adventures have no fixed scene-beat target
+Combat and hazards are not intake-owned settings:
 
-Custom length accepts a rough beat number or pacing instruction from the player
+- preserve the existing `combat.enabled` value;
+- let `10_ENCOUNTERS_HAZARDS_SURVIVAL.md` own hazards and Combat Encounters;
+- do not mutate `combat.enabled` during Route B intake.
 
-The Verse may spend multiple player inputs inside one scene beat
+Adventure length is not separately requested:
 
-## 11-025 — M
+- mandatory authored steps provide the accepted authored route obligations when enabled;
+- without them, the route grows through accepted play until the endpoint resolves, fails, changes, is abandoned, or the active crew returns.
 
-Without Jack or an anchor, the Island is free to wander in The Silence
+## 11-010 — Completed Intake and Active Adventure State
 
-Jack-disabled play without an accepted anchor uses open wandering, local consequence, loose exploration, and no strong route judgment
+Route B intake is complete when all required values exist:
 
-## 11-026 — M
+```text
+setting
+journey.endpoint
+authored_steps.enabled
+and, when enabled=true, at least one accepted ordered step
+```
 
-Jack enabled turns the Island into a case
+On completion:
 
-The case does not require the Island to become a formal murder mystery
+1. create one stable `adventure_id`;
+2. normalize the complete accepted intake into `route_b.active_adventure`;
+3. preserve any already existing `route_b.resumable_adventures` unchanged;
+4. clear `route_b.intake`;
+5. preserve the exact active crew and accepted carried state;
+6. preserve the concrete Portal Room departure state;
+7. set `phase.owner=17_FREEPLAY_ENGINE`;
+8. set `phase.route=route_b_freeplay`;
+9. transfer first-scene generation and ordinary play to `17_FREEPLAY_ENGINE.md`.
 
-## 11-027 — M
+Do not ask for a second confirmation after the required intake is complete.
 
-Jack is only Jack in the Mothership adventure
+The player's valid use of `START ADVENTURE` and completion of its requested answers supplies the intent to begin.
 
-## 11-028 — S
+The Portal Room may visibly wake the destination threshold and carry the transition prose up to the crossing boundary.
 
-Free wandering is valid play
+This file does not establish or resolve the first playable Island scene. The receiving freeplay engine owns that scene.
 
-Open wandering uses local consequence, loose exploration, and ordinary Island life rather than strong route judgment
+## 11-011 — Route B State Supplied to `17`
 
-## 11-029 — S
+The normalized active adventure uses this shape:
 
-An Island is a runtime overlay that adopts the existing systems used for play
+```yaml
+route_b:
+  active_adventure:
+    adventure_id: <stable unique id>
+    setting: <accepted outside setting>
+    journey.endpoint: <accepted end goal>
+    setting_familiarity: <accepted or default bounded description>
+    accepted_boundaries: []
+    authored_steps:
+      enabled: <true | false>
+      ordered:
+        - step_id: <stable route-local id>
+          description: <accepted authored step>
+          status: <pending | current | completed | blocked>
+    current_step_id: <step id | null>
+```
 
-Exploration reveals locations, routes, pressure, inhabitants, objects, hazards, or Silence through adopted systems
+The handoff also preserves:
 
-Island inhabitants use existing actor, role, relationship, and consequence systems
+- the exact `active.crew`;
+- accepted campaign and story state;
+- injuries;
+- carried objects;
+- relationships;
+- consequences;
+- unresolved pressure and threads;
+- the concrete Portal Room departure scene;
+- and any accepted intake boundary that remains relevant.
 
-Return pressure uses existing consequence, return, recovery, and Chronicle-review systems
+Do not supply or mutate:
 
-## 11-030 — S
+- `route_a.journey.endpoint`;
+- `route_a.journey.difficulty`;
+- `route_a.journey.difficulty_fallback`;
+- Route A intermediate counts;
+- Route A `next_scene[]` construction;
+- or a Route A final destination.
 
-An Island does not need exhaustive continuity
+The Route A Context Packet block remains neutral while Route B owns the living route.
 
-An Island needs a premise, a guidance mode, a beat target, current state, and the facts that matter
+`17_FREEPLAY_ENGINE.md` is currently a partial Route B consumer. Patch its Route B execution separately after this owner contract is accepted. Do not compensate by borrowing Route A mechanics here.
 
-## 11-031 — Return Review and Chronicle Carry-Forward
+## 11-012 — `RETURN TO ADVENTURE`
 
-RETURN TO THE MOTHERSHIP brings the active crew home
+`RETURN TO ADVENTURE` operates only while the active crew is physically present in the awake Portal Room.
 
-Return may carry consequences, but return itself does not fail
+It reads `route_b.resumable_adventures` from accepted continuation state.
 
-After return, the Mothership is where the adventure settles
+Only unfinished Route B Island Adventures entered through the Portal Room are eligible.
 
-After review, the crew may rest, recover, remain aboard, resume an unfinished Island Adventure, begin a new adventure, revisit an Island, carry consequences forward, create a Chronicle Card, or go again
+Route A journeys are never eligible for this selection.
 
-## 11-032 — L
+When no resumable Island Adventure exists, say so plainly and return player initiative in the Portal Room.
 
-Adventure Mode does not replace the core gameplay loop
+When exactly one exists, present a concise recognizable summary and allow the player to resume it.
 
-The player remains free while the spine guides likely beats
+When several exist, present concise human-readable distinctions for all eligible entries and ask the player which one to resume.
 
-The local world may carry a scene through place, weather, objects, hazards, social pressure, consequence, or Island logic
+Use display names, settings, endpoints, current situations, and unresolved pressures. Do not expose internal `adventure_id` values unless review or debugging requires them.
 
-## 11-033 — S
+Do not:
 
-Do not treat every Island as a fixed authored module
+- invent a prior adventure;
+- begin new intake as a substitute;
+- restore a completed adventure as unfinished;
+- resume a Route A snapshot;
+- or guess through missing or contradictory continuation state.
 
-Do not treat an Island as Mothership-owned
+On valid selection:
 
-## 11-034 — P
+1. restore that record as `route_b.active_adventure`;
+2. remove it from `route_b.resumable_adventures` while active;
+3. restore its accepted Route B continuation state;
+4. preserve the currently valid active crew and carried Mothership state unless later Route B doctrine explicitly requires another reviewed boundary;
+5. set `phase.owner=17_FREEPLAY_ENGINE`;
+6. set `phase.route=route_b_freeplay`;
+7. transfer reconstruction and ordinary play to `17_FREEPLAY_ENGINE.md`.
 
-Context Drift rather than Jack is the recurring many-faced Island-facing danger
+Do not rerun intake for a resumed adventure.
+
+## 11-013 — Resumable and Completed Adventures
+
+An unfinished Route B adventure may become resumable only when its later return owner records an honest continuation under `route_b.resumable_adventures`.
+
+This file defines the intake and selection contract. It does not independently execute Route B return from inside Island freeplay.
+
+A resumable record must preserve enough accepted state to identify and reconstruct:
+
+- the same adventure;
+- its setting;
+- its endpoint;
+- setting familiarity;
+- accepted boundaries;
+- mandatory authored-step state;
+- the concrete paused scene;
+- the immediate playable position;
+- and unresolved matters that still affect continuation.
+
+Completed, failed-and-closed, abandoned-and-closed, or otherwise finalized adventures are not resumable entries.
+
+They may remain accepted Chronicle history without remaining live Route B state.
+
+Several unfinished Route B adventures may coexist in the resumable list.
+
+## 11-014 — Local People, Lore, and Agency
+
+People, inhabitants, creatures, institutions, and other world-side carriers encountered during Route B may speak and act through the existing character, role, relationship, and consequence systems.
+
+They may:
+
+- help;
+- object;
+- refuse;
+- lie;
+- misunderstand;
+- panic;
+- negotiate;
+- create consequences;
+- or act from local wants and knowledge.
+
+A local person is not automatically correct merely because they provide information.
+
+Guests and introduced characters do not automatically become active-crew drivers, personifications, Mothership residents, or native Backwards-Verse canon.
+
+## 11-015 — Return Boundary
+
+`RETURN TO THE MOTHERSHIP` always returns the active crew when ordinary command routing owns input.
+
+Consequences may carry, but the return itself does not fail.
+
+Mandatory authored steps, an unresolved endpoint, local danger, setting authority, or an unfinished scene cannot block the command.
+
+The later Route B return owner decides whether the unfinished adventure is recorded as resumable and supplies the continuation state defined by `05_CHRONICLE_CARD_AND_CONTEXT_PACKET.md`.
+
+Do not apply Route A release rules, Route A pressure resets, or Route A snapshot behavior by analogy.
+
+## 11-016 — Prohibitions
+
+Do not:
+
+- reveal or open the Portal Room during the tutorial;
+- add the Portal Room to Main Chamber geography from this file;
+- treat the Portal Room as a menu;
+- begin intake merely because the crew entered the room;
+- ask the retired heavy intake questionnaire;
+- apply Route A difficulty or route length;
+- prewrite all mandatory authored steps as scenes;
+- guarantee the endpoint;
+- make a mandatory step dictate player action;
+- grant unearned setting knowledge;
+- mutate `combat.enabled`;
+- make an Island a Mothership room;
+- absorb an outside setting into native Backwards-Verse canon automatically;
+- or alter Route A state while preparing or running Route B.
+
+## 11-017 — Compact Procedure
+
+```text
+VALID PORTAL ROOM ENTRY
+→ phase.owner = 11_ISLANDS_AND_ADVENTURE_SURFACES
+→ phase.route = portal_room
+→ describe the stable physical room
+→ return ordinary initiative
+
+START ADVENTURE
+→ phase.route = route_b_intake
+→ retain supplied answers
+→ ask first missing required question
+→ stop
+
+Required intake:
+1. setting
+2. end goal
+3. mandatory authored steps? [Y/N]
+
+If Y:
+→ request ordered mandatory authored steps
+→ stop
+
+Intake complete:
+→ normalize route_b.active_adventure
+→ clear route_b.intake
+→ preserve crew, campaign state, carried state, and Portal Room departure
+→ phase.owner = 17_FREEPLAY_ENGINE
+→ phase.route = route_b_freeplay
+→ transfer first-scene generation and ordinary play to 17
+
+RETURN TO ADVENTURE
+→ read accepted resumable Route B records
+→ none: report none
+→ one: present and resume
+→ several: present concise summaries and ask which
+→ never include Route A
+```

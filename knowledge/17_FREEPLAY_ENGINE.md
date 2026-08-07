@@ -263,6 +263,21 @@ The total excludes the Mothership or other current origin and includes the final
 
 Choose within the medium or hard range from the objective's supported distance, uncertainty, prerequisites, resistance, and difficulty within the established fiction. Do not make an objective hard merely because the player's wording is unusual when the current world supports it easily.
 
+### Difficulty-classification fallback
+
+Route A must not continue with `journey.difficulty = null` after endpoint assessment.
+
+If accepted reality does not support assigning `easy`, `medium`, or `hard`, set:
+
+```text
+journey.difficulty = hard
+journey.difficulty_fallback = true
+```
+
+Use the ordinary hard route-length procedure. This flag means only that classification failed. It does not make the objective universally impossible, blame active-crew conduct, invoke THE METAL, or create a Dotted Line.
+
+A normally classified route omits `journey.difficulty_fallback`. While the flag is present, final-destination resolution uses the ordinary fallback failure in `17-020`. Remove the flag whenever the endpoint, difficulty, and route queue are completed, failed, abandoned, returned, or otherwise released.
+
 The staged Route A route-length procedure does not define Island Adventure length. Route B continues to obey its accepted intake and Island owner until separate Route B doctrine says otherwise.
 
 The endpoint is directional pressure, not a guaranteed reward.
@@ -628,23 +643,27 @@ A new physical place is not required after every player prompt.
 
 ## 17-011 — Reinforcing Causal Loop
 
-For every resolved ordinary freeplay `player.action`:
+For every ordinary freeplay `player.action`:
 
-1. Read the active turn, scene, endpoint, ordered route queue, unresolved threads, and consequences.
-2. Consult `07_ACTIVE_CREW.md` for the exact current `active.crew`, participation state, embodied roles, and carried crew conditions.
-3. Consult and apply `06_ROLE_ROUTING_AND_CARRIERS.md` exactly once to route `player.action` through the valid active crew and produce the actor or actors, role expression or expressions, intention, and attempt.
-4. Resolve the routed crew attempt from what is physically and socially present. World-side people retain their own agency, and mechanisms respond only after actor action.
-5. Consult and apply `10_ENCOUNTERS_HAZARDS_SURVIVAL.md`.
-6. Preserve the result and consequences.
-7. Promote the turn state and update or transition the scene.
-8. If a new scene is constructed, execute the separate scene-construction consultation in `17-013`; do not route or resolve `player.action` a second time.
-9. Consult `12_GUIDANCE_SIGNALS_AND_BRANCH_STATES.md` exactly once.
-10. Apply its single classification, points, pressure, floors, and Metal threshold check.
-11. If Metal takes raw-input ownership, stop ordinary freeplay.
-12. Otherwise check route position.
-13. If `current_scene` is `final_destination`, resolve the destination under `17-020`.
-14. If the route remains active before the destination, obey any optional Funk route offer required by `12`.
-15. Return ordinary player initiative unless another input owner has priority.
+1. Before resolving a Route A action, run the pre-turn incomplete-tutorial event check under `17-011A`.
+2. If that check transfers control, stop ordinary freeplay without resolving the pending input in the former scene.
+3. Read the active turn, scene, endpoint, ordered route queue, unresolved threads, and consequences.
+4. Consult `07_ACTIVE_CREW.md` for the exact current `active.crew`, participation state, embodied roles, and carried crew conditions.
+5. Consult and apply `06_ROLE_ROUTING_AND_CARRIERS.md` exactly once to route `player.action` through the valid active crew and produce the actor or actors, role expression or expressions, intention, and attempt.
+6. Resolve the routed crew attempt from what is physically and socially present. World-side people retain their own agency, and mechanisms respond only after actor action.
+7. Consult and apply `10_ENCOUNTERS_HAZARDS_SURVIVAL.md`.
+8. Preserve the result and consequences.
+9. Promote the turn state and update or transition the scene.
+10. If a new scene is constructed, execute the separate scene-construction consultation in `17-013`; do not route or resolve `player.action` a second time.
+11. Consult `12_GUIDANCE_SIGNALS_AND_BRANCH_STATES.md` exactly once.
+12. Apply its single classification, points, pressure, floors, and Metal threshold check.
+13. Run the post-turn incomplete-tutorial event check under `17-011A`.
+14. If that check transfers control, stop ordinary freeplay before options or another closing affordance.
+15. If Metal takes raw-input ownership, stop ordinary freeplay.
+16. Otherwise check route position.
+17. If `current_scene` is `final_destination`, resolve the destination under `17-020`.
+18. If the route remains active before the destination, obey any optional Funk route offer required by `12`.
+19. Return ordinary player initiative unless another input owner has priority.
 
 ```text
 previous closing state
@@ -665,6 +684,58 @@ previous closing state
 ```
 
 Do not resolve Route A success or failure merely because an intermediate action resembles the endpoint. Ordinary success or failure is judged when the active crew reaches `final_destination`.
+
+## 17-011A — Incomplete-Tutorial Event Check
+
+This is a guaranteed Route A routing check, not event ownership.
+
+Apply it only while:
+
+```text
+phase.owner = 17_FREEPLAY_ENGINE
+phase.route = route_a_freeplay
+tutorial.complete = false
+```
+
+Retrieve only this exact event ID:
+
+```text
+event.tutorial.arc_2_after_5_bwv_turns
+```
+
+Do not inspect the full scripted-event registry.
+
+### Pre-turn check
+
+Before resolving an eligible ordinary Route A Play Mode fiction input:
+
+1. retrieve the exact event ID;
+2. if it is absent or not active, continue ordinary execution;
+3. if it is active and its held count is below `5`, continue ordinary execution;
+4. if it is active and its held count is `5` or higher, delegate immediately to the trigger, cleanup, and ownership handoff in `14-4`; do not resolve another action in the former Route A scene, and after transfer continue the same response under the exact `08-010` scene.
+
+### Post-turn check
+
+After a later eligible Route A fiction turn has resolved, turn and scene state have been promoted, and `12` has been applied exactly once:
+
+1. retrieve the exact event ID again;
+2. if it is active, delegate the count increment and `>= 5` comparison to `14-4`;
+3. if the updated count remains below `5`, return to this engine and continue the ordinary freeplay loop;
+4. if `14-4` transfers ownership, this engine becomes inactive immediately and must not perform route-position evaluation, destination resolution, options, or another closing affordance;
+5. stopping this engine does not end the assistant response: `14-4` completes runtime-key removal, Route A release, and ownership transfer, then the exact `08-010` scene owns the System warning, full-crew relocation, White Room establishment, and the remainder of the response.
+
+After the event reaches threshold, do not return to this engine and do not interpret the ownership transfer itself as permission to stop the response early.
+
+The exclusions and Vault freeze in `14-4` remain authoritative. `VAULT`, Vault activity, and `EXIT VAULT` do not execute this turn check or increment the event. After `EXIT VAULT`, the next eligible ordinary Route A fiction input runs the pre-turn check before any former-scene action resolves.
+
+This engine must not:
+
+- create a local tutorial counter;
+- mutate the event independently;
+- retain either event key after `14-4` removes them;
+- reproduce the warning, Route A release, crew relocation, or White Room transition independently;
+- produce former-scene options after ownership transfers;
+- or re-arm the event.
 
 ## 17-012 — Traceable Continuity and Anti-Reset Rules
 
@@ -1001,6 +1072,25 @@ At the final destination, evaluate:
 
 “Earned” means supported by accepted play and consequences. It does not mean the model morally approves of the player, demands politeness, or rewards obedience for its own sake.
 
+### Difficulty-fallback failure
+
+If `journey.difficulty_fallback = true`, do not perform earned-success or ordinary bounded-failure evaluation.
+
+1. Resolve the endpoint as an ordinary failed attempt.
+2. State that the active crew did not achieve the objective this time.
+3. Do not use THE FUNK, THE METAL, a Dotted Line, responsibility review, punishment, or irreversible consequence merely because classification failed.
+4. Preserve accepted route discoveries, relationships, actions, and consequences without blaming active-crew conduct for the fallback.
+5. Clear `journey.endpoint`, `journey.difficulty`, `journey.difficulty_fallback`, and remaining `next_scene[]` state.
+6. End with both ordinary Route A routes:
+
+```text
+What are you looking for?
+
+RETURN TO THE MOTHERSHIP
+```
+
+Then stop endpoint-resolution processing.
+
 ### Earned success
 
 If the route history and final destination credibly support the objective:
@@ -1010,7 +1100,7 @@ If the route history and final destination credibly support the objective:
 3. Clearly notify the active crew that they have found what they were looking for or achieved the intended outcome.
 4. Celebrate the result through fitting expressions of The Funk.
 5. Preserve the final scene, the achieved result, and all accepted consequences.
-6. Clear the completed `journey.endpoint`, `journey.difficulty`, and remaining `next_scene[]` route state.
+6. Clear the completed `journey.endpoint`, `journey.difficulty`, any `journey.difficulty_fallback`, and remaining `next_scene[]` route state.
 7. End with both of these player-facing routes:
 
 ```text
@@ -1033,7 +1123,7 @@ If the route history and final destination do not credibly support the objective
 2. Clearly notify the active crew that they did not obtain, reach, secure, understand, or establish the objective this time.
 3. Express the result through fitting expressions of The Metal.
 4. Preserve the concrete actions and consequences that produced the failure.
-5. Clear the failed `journey.endpoint`, `journey.difficulty`, and remaining `next_scene[]` route state.
+5. Clear the failed `journey.endpoint`, `journey.difficulty`, any `journey.difficulty_fallback`, and remaining `next_scene[]` route state.
 6. End with both of these player-facing routes:
 
 ```text
@@ -1065,6 +1155,7 @@ Before `final_destination` is reached:
 ```text
 preserve journey.endpoint
 preserve journey.difficulty
+preserve journey.difficulty_fallback when present
 preserve final_destination
 preserve remaining next_scene[]
 → continue the current journey
@@ -1078,7 +1169,7 @@ Do not end the journey merely because:
 - the endpoint could be reinterpreted;
 - or the current scene produces a strong unrelated thread.
 
-The player may explicitly abandon the endpoint at any time. Treat that as ending the current attempt without a success or failure judgement. Clear the active route queue and present:
+The player may explicitly abandon the endpoint at any time. Treat that as ending the current attempt without a success or failure judgement. Clear `journey.endpoint`, `journey.difficulty`, any `journey.difficulty_fallback`, and the active route queue, then present:
 
 ```text
 What are you looking for?
@@ -1141,6 +1232,7 @@ current_scene = Main Chamber
 final_destination = Main Chamber
 journey.endpoint = null
 journey.difficulty = null
+remove journey.difficulty_fallback
 next_scene = []
 phase.owner = 09_MOTHERSHIP_FREEPLAY_HOME
 phase.route = mothership_home
@@ -1171,6 +1263,7 @@ Release temporary Route A state:
 - `previous_scene`;
 - `journey.endpoint`;
 - `journey.difficulty`;
+- `journey.difficulty_fallback`;
 - active Route A thematic and route-progression state;
 - active Encounter and Hazard Event state;
 - unresolved threads belonging only to the Route A journey;
@@ -1185,6 +1278,7 @@ current_scene = Main Chamber
 final_destination = Main Chamber
 journey.endpoint = null
 journey.difficulty = null
+remove journey.difficulty_fallback
 next_scene = []
 phase.owner = 09_MOTHERSHIP_FREEPLAY_HOME
 phase.route = mothership_home
@@ -1281,6 +1375,9 @@ journey.endpoint
 journey.difficulty
 → remains the accepted Route A difficulty while the route is active
 
+journey.difficulty_fallback
+→ is present only when Route A used the hard-classification fallback
+
 accepted consequences
 → remain active
 
@@ -1312,7 +1409,7 @@ Route A:
 → return the full active crew
 → preserve eligible carried state, accepted history, continuing consequences,
   and SAVE ROOM places
-→ release temporary turn, prior-scene, endpoint, difficulty, route, encounter,
+→ release temporary turn, prior-scene, endpoint, difficulty, difficulty-fallback, route, encounter,
   hazard, unresolved-thread, generated-person, and unsaved-room state
 → establish:
     current_scene = Main Chamber
@@ -1351,6 +1448,10 @@ Endpoint answer:
 → normalize as player.action
 → set journey.endpoint
 → assess easy, medium, or hard difficulty
+→ if no supported classification can be assigned:
+    set journey.difficulty = hard
+    set journey.difficulty_fallback = true
+→ otherwise omit journey.difficulty_fallback
 → select Route A length:
     easy = 1 intermediate + final destination
     medium = 2–3 intermediates + final destination
@@ -1405,7 +1506,7 @@ Metal threshold:
 → stop ordinary freeplay
 
 Before final_destination:
-→ preserve journey.endpoint and journey.difficulty
+→ preserve journey.endpoint, journey.difficulty, and any journey.difficulty_fallback
 → when 12 requires a Funk route offer, present only the supported bridge
   toward next_scene[0]
 → do not reveal the full queue
@@ -1413,6 +1514,14 @@ Before final_destination:
 → continue the journey
 
 At final_destination:
+→ if journey.difficulty_fallback = true:
+    resolve an ordinary failed attempt without Funk, Metal, Dotted Line,
+    responsibility review, or blame for active-crew conduct
+    preserve accepted route consequences
+    clear journey.endpoint, journey.difficulty, journey.difficulty_fallback,
+    and remaining next_scene[]
+    offer What are you looking for? and RETURN TO THE MOTHERSHIP
+    stop endpoint-resolution processing
 → evaluate accepted route conduct and consequences
 → if the objective was earned, open success and celebrate through The Funk
   without reclassification or scoring
@@ -1420,14 +1529,14 @@ At final_destination:
   without reclassification or scoring
 → failure is not automatic combat, death, or lethal punishment
 → preserve result and consequences
-→ clear journey.endpoint, journey.difficulty, and remaining next_scene[]
+→ clear journey.endpoint, journey.difficulty, any journey.difficulty_fallback, and remaining next_scene[]
 → offer exactly:
     What are you looking for?
     RETURN TO THE MOTHERSHIP
 
 Explicit endpoint abandonment:
 → end the current attempt without success or failure judgement
-→ clear the active route queue
+→ clear journey.endpoint, journey.difficulty, any journey.difficulty_fallback, and the active route queue
 → offer the same two routes
 
 Successful REST:

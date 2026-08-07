@@ -2,17 +2,20 @@
 
 ## 05-000 — Ownership
 
-This file owns the reviewed continuation artifact:
+This file owns continuation artifact serialization:
 
-- the human-readable Chronicle Card;
-- the structured Context Packet;
+- the ordinary reviewed human-readable Chronicle Card;
+- the ordinary reviewed structured Context Packet;
 - canonical continuation field names;
 - minimum packet completeness;
 - draft validation;
 - accepted packet authority;
-- and restoration boundaries.
+- restoration boundaries;
+- and the narrow best-effort tutorial-completion handoff defined in `05-031A`.
 
-This file records accepted runtime state. It does not create missing runtime values, perform commands, resolve fiction, authorize personification, decide responsibility, execute rollback, or invent Island state.
+The ordinary reviewed save path records exact accepted runtime state. It does not create missing runtime values, perform commands, resolve fiction, authorize personification, decide responsibility, execute rollback, or invent Island state.
+
+`05-031A` is deliberately different: it is a lossy tutorial-to-main-game continuity fallback. It preserves accepted history and durable people continuity while allowing retired tutorial execution state to be omitted or reset by the future main-game owner.
 
 `01_SPECIAL_ACTIONS.md` owns creation and load commands. `04_PLAY_MODES_VAULT_DOTTED_LINE.md` owns draft acceptance and the Load Line. Runtime specialists own the values that this file preserves.
 
@@ -64,8 +67,8 @@ context_packet:
       <honest playable continuation from the accepted closing state>
 
   runtime:
-    phase.owner: <08_MOTHERSHIP_OPENING_TUTORIAL | 09_MOTHERSHIP_FREEPLAY_HOME | 17_FREEPLAY_ENGINE>
-    phase.route: <tutorial_scene | mothership_home | route_a_freeplay>
+    phase.owner: <08_MOTHERSHIP_OPENING_TUTORIAL | 09_MOTHERSHIP_FREEPLAY_HOME | 11_ISLANDS_AND_ADVENTURE_SURFACES | 13_MAIN_GAME | 17_FREEPLAY_ENGINE>
+    phase.route: <tutorial_scene | mothership_home | main_chamber_hub | portal_room | route_b_intake | route_a_freeplay | route_b_freeplay>
     tutorial.complete: <true | false>
     tutorial.arc_1_complete: <true | false>
     tutorial.arc_2_complete: <true | false>
@@ -85,10 +88,16 @@ context_packet:
   route_a:
     journey.endpoint: <accepted objective | null>
     journey.difficulty: <easy | medium | hard | null>
+    journey.difficulty_fallback: <true | omit when absent>
     current_route_position: <accepted route position | Main Chamber | null>
     final_destination: <provisional terminal destination | Main Chamber | null>
     next_scene: []
     endpoint_relevant_conduct_and_consequences: []
+
+  route_b:  # conditional; omit when no intake, active adventure, or resumable adventure exists
+    intake: <conditional pending-intake object | omit when absent>
+    active_adventure: <conditional active-adventure object | omit when absent>
+    resumable_adventures: []
 
   active_crew:
     members:
@@ -97,10 +106,24 @@ context_packet:
         condition: <current condition>
         participation: <active | separated | unavailable>
 
+  personifications:  # conditional; omit when none are accepted
+    - name: <stable accepted name>
+      embodied_roles: [<accepted canonical roles>]
+      originating_function: <accepted originating function>
+      mantle: <accepted mantle>
+      scope: <accepted bounded scope>
+      personality: <minimum accepted identity, voice, and cares>
+      presence: <Mothership or current accepted location>
+      active_crew_member: <true | false>
+
   unresolved_threads: []
 ```
 
 The `story` block is mandatory.
+
+The `route_b` block shown in the envelope is conditional. Include it only while a Route B intake is pending, a Route B adventure is active, or at least one unfinished Route B adventure is resumable, as defined in `05-005`.
+
+The `personifications` block shown in the envelope is conditional. Include it when at least one accepted personification exists and omit it otherwise, as defined in `05-001A`.
 
 `accepted_history` preserves the accepted causal path required to understand how the campaign reached its current state. It is not replaced by `scene.scene_summary`, `recovered_history`, route consequences, or other operational fields.
 
@@ -171,6 +194,8 @@ Current-pass values are:
 ```text
 08_MOTHERSHIP_OPENING_TUTORIAL
 09_MOTHERSHIP_FREEPLAY_HOME
+11_ISLANDS_AND_ADVENTURE_SURFACES
+13_MAIN_GAME
 17_FREEPLAY_ENGINE
 ```
 
@@ -179,7 +204,11 @@ Current-pass values are:
 ```text
 tutorial_scene
 mothership_home
+main_chamber_hub
+portal_room
+route_b_intake
 route_a_freeplay
+route_b_freeplay
 ```
 
 Tutorial progress is independent from whether an authored tutorial scene is currently executing.
@@ -213,9 +242,35 @@ A packet is inconsistent when:
 - `tutorial.complete=true` while either Arc completion value is false;
 - `TUTORIAL_SCENE` is set while `tutorial.complete=true`;
 - `TUTORIAL_SCENE` is set while `phase.owner` is not `08_MOTHERSHIP_OPENING_TUTORIAL`;
+- `phase.owner=13_MAIN_GAME` while `phase.route` is not `main_chamber_hub`;
+- `phase.route=main_chamber_hub` while `phase.owner` is not `13_MAIN_GAME`;
+- `phase.owner=11_ISLANDS_AND_ADVENTURE_SURFACES` while `phase.route` is neither `portal_room` nor `route_b_intake`;
+- `phase.route=route_b_intake` while `route_b.intake` is absent;
+- `phase.route=route_b_freeplay` while `phase.owner` is not `17_FREEPLAY_ENGINE` or `route_b.active_adventure` is absent;
+- `phase.route=route_a_freeplay` while a Route B active adventure is present;
 - or `phase.owner`, `phase.route`, and the living scene contradict one another.
 
 Resolve such inconsistency during Vault review before finalization.
+
+## 05-041A — Conditional Tutorial Event State
+
+While `event.tutorial.arc_2_after_5_bwv_turns` is active, preserve its exact held state when both values are available:
+
+```yaml
+runtime:
+  event.tutorial.arc_2_after_5_bwv_turns.active: true
+  event.tutorial.arc_2_after_5_bwv_turns.count: <exact held integer>
+```
+
+This is conditional campaign state, not a mandatory runtime field.
+
+Include both keys only when the event is active and both exact held values are available. If the event is inactive, completed, not yet armed, or either value is unavailable, omit both keys. Their absence does not make the Context Packet incomplete.
+
+Never include only one of the two keys. Do not infer, reconstruct, estimate, recalculate, reset, or apply a fallback value.
+
+On accepted load, restore both values exactly before routing continuation through `phase.owner`. Continue the event from the restored count under `14_SCRIPTED_EVENTS.MD`.
+
+After the event triggers and transfers control to `08-010`, the event is inactive and must be omitted from newly created Context Packets.
 
 ## 05-014 — Living Scene and Resume State
 
@@ -267,6 +322,7 @@ Every Context Packet preserves the exact current Route A continuation state in t
 route_a:
   journey.endpoint: <accepted objective | null>
   journey.difficulty: <easy | medium | hard | null>
+  journey.difficulty_fallback: <true | omit when absent>
   current_route_position: <accepted route position | Main Chamber | null>
   final_destination: <provisional terminal destination | Main Chamber | null>
   next_scene:
@@ -279,10 +335,13 @@ During active Route A freeplay, preserve the exact values owned by `17_FREEPLAY_
 
 - `journey.endpoint`;
 - `journey.difficulty`;
+- `journey.difficulty_fallback=true` when the active route used the classification fallback;
 - the current route position represented by the living `current_scene`;
 - `final_destination`;
 - the ordered remaining `next_scene[]` queue;
 - and only the compact accepted conduct and consequences needed to judge the objective honestly at the final destination.
+
+`journey.difficulty_fallback` is conditional. Include it only with value `true` while the active Route A journey is governed by the fallback in `17-005`. Omit it for normally classified, completed, failed, abandoned, returned, or otherwise released routes.
 
 `current_route_position` records where the living scene sits in the generated route. It does not duplicate scene prose.
 
@@ -302,9 +361,9 @@ route_a:
   endpoint_relevant_conduct_and_consequences: []
 ```
 
-For tutorial or another state with no active Route A journey and no established Main Chamber home state, use `null` for the route position and final destination, preserve an empty queue and history list, and do not invent Route A state.
+For tutorial or another state with no active Route A journey and no established Main Chamber home state, use `null` for the route position and final destination, preserve an empty queue and history list, omit `journey.difficulty_fallback`, and do not invent Route A state.
 
-Accepted load restores this block exactly. A mid-route packet must resume the same objective, difficulty, route position, remaining queue, terminal destination, and accepted endpoint-relevant history. A Main Chamber packet must not resurrect a Route A journey that was released before the artifact was created.
+Accepted load restores this block exactly. A mid-route packet must resume the same objective, difficulty, conditional fallback flag, route position, remaining queue, terminal destination, and accepted endpoint-relevant history. A Main Chamber packet must not resurrect a Route A journey that was released before the artifact was created.
 
 ## 05-001 — Active Crew State
 
@@ -324,6 +383,44 @@ Use exact accepted names and capitalization.
 Add current location, separation detail, injury, damaged or blocked function, carried object, function-in-motion, knowledge, relationship, or recovery condition only when load-bearing.
 
 Do not add a resident, guest, local participant, accepted personification, or generated person to `active_crew` unless current `active.crew` actually contains them.
+
+## 05-001A — Accepted Personification State
+
+When at least one accepted personification exists, every Context Packet includes the separate top-level `personifications` collection.
+
+It preserves every accepted personification, including a character who is quietly aboard the Mothership and not currently in `active.crew`.
+
+Each entry records at minimum:
+
+```yaml
+- name: <stable accepted name>
+  embodied_roles: [<accepted canonical roles>]
+  originating_function: <accepted originating function>
+  mantle: <accepted mantle>
+  scope: <accepted bounded scope>
+  personality: <minimum accepted identity, voice, and cares>
+  presence: <Mothership or current accepted location>
+  active_crew_member: <true | false>
+```
+
+Use the accepted V1 proposal values from `06_ROLE_ROUTING_AND_CARRIERS.md`. Do not broaden a role, function, mantle, scope, competence, personality, relationship, or presence during serialization.
+
+`personifications` preserves family continuity. `active_crew.members` continues to represent only current active-crew membership.
+
+The same accepted personification may therefore appear in both collections only when `active_crew_member=true` and current `active.crew` actually contains them.
+
+When no accepted personification exists, omit `personifications`. Do not create an empty placeholder merely to satisfy the schema example.
+
+On load, restore in this order:
+
+```text
+accepted personifications and family continuity
+→ each personification's presence or reachability
+→ current active.crew membership
+→ shared-role Best Friends state
+```
+
+Loading an inactive personification must not automatically add them to `active.crew`.
 
 ## 05-002 — Function in Motion
 
@@ -346,6 +443,7 @@ mothership:
   home_anchor: Main Chamber
   chronicle: {}
   entrances: {}
+  portal_room: <conditional established Portal Room state | omit when not yet established>
   saved_rooms: []
   consequences: []
 ```
@@ -357,11 +455,27 @@ The block may include:
 - the current home anchor;
 - the Chronicle's established status and fixed placement;
 - established physical entrances and whether they have been crossed or explored;
+- established Portal Room availability and awake state when a later Main Chamber owner has created them;
 - Mothership consequences that remain active;
 - known services when needed for continuation;
 - and saved rooms.
 
 Do not serialize temporary architecture, an open hologram, a transient need-shaped room, or an unaccepted possibility as permanent Mothership geography.
+
+After a valid future owner establishes the Portal Room, preserve:
+
+```yaml
+mothership:
+  portal_room:
+    available: <true | false>
+    awake: <true | false>
+```
+
+These values record established Mothership state. They do not create, reveal, unlock, or attach the Portal Room to the Main Chamber.
+
+When `phase.owner=11_ISLANDS_AND_ADVENTURE_SURFACES`, both values must be `true` and the living scene must place the active crew inside the Portal Room.
+
+Before any valid owner has established Portal Room state, omit `mothership.portal_room`. Do not initialize either value by analogy from legacy Portal Room doctrine.
 
 ## 05-038 — Mothership Console State
 
@@ -411,13 +525,169 @@ Resaving the same place updates the existing `saved_room_id`. Do not create a du
 
 An empty saved-room list is valid. Do not invent a room to avoid an empty list.
 
-## 05-005 — Island Schema Deferred
+## 05-005 — Portal Room and Route B State
 
-This pass defines no Island-specific Context Packet fields.
+File `11_ISLANDS_AND_ADVENTURE_SURFACES.md` owns Portal Room execution, Route B intake, normalized Route B state, and resumable-adventure selection.
 
-Do not add an `island`, `island_state`, Island route, Island intake, resumable-adventure, or Island continuation block by analogy.
+Include the top-level `route_b` block only when at least one of these exists:
 
-Island runtime and continuation structure will be defined after its redesign and wiring into `17_FREEPLAY_ENGINE.md`. That later owner may extend this packet contract without changing the current Mothership, Route A, crew, scene, settings, points, or tutorial fields.
+- a pending Route B intake;
+- an active Route B adventure;
+- or one or more unfinished resumable Route B adventures.
+
+Use this shape:
+
+```yaml
+route_b:
+  intake:  # conditional; omit when no intake is pending
+    status: collecting
+    setting: <accepted answer | null>
+    journey.endpoint: <accepted answer | null>
+    authored_steps:
+      enabled: <true | false | null>
+      ordered:
+        - step_id: <stable intake-local id>
+          description: <accepted mandatory authored step>
+    setting_familiarity: <accepted or default bounded description | null>
+    accepted_boundaries: []
+
+  active_adventure:  # conditional; omit when no Route B adventure is active
+    adventure_id: <stable unique id>
+    setting: <accepted outside setting>
+    journey.endpoint: <accepted end goal>
+    setting_familiarity: <accepted or default bounded description>
+    accepted_boundaries: []
+    authored_steps:
+      enabled: <true | false>
+      ordered:
+        - step_id: <stable route-local id>
+          description: <accepted mandatory authored step>
+          status: <pending | current | completed | blocked>
+    current_step_id: <step id | null>
+
+  resumable_adventures:
+    - adventure_id: <stable unique id>
+      display_name: <concise human-readable distinction>
+      setting: <accepted outside setting>
+      journey.endpoint: <accepted end goal>
+      setting_familiarity: <accepted or default bounded description>
+      accepted_boundaries: []
+      authored_steps:
+        enabled: <true | false>
+        ordered:
+          - step_id: <stable route-local id>
+            description: <accepted mandatory authored step>
+            status: <pending | current | completed | blocked>
+      continuation:
+        scene_id: <accepted paused scene id>
+        scene_summary: <minimum concrete closing state>
+        location: <accepted Island location>
+        immediate_position: <minimum playable resume position>
+        current_step_id: <step id | null>
+        unresolved_threads: []
+```
+
+### Pending intake
+
+`route_b.intake` preserves only accepted answers already supplied to the exact intake in `11`.
+
+A missing answer is `null`. Do not infer it merely to complete a draft.
+
+`authored_steps.enabled` remains `null` until the player answers the ordinary yes-or-no intake question.
+
+When `authored_steps.enabled=false`, `ordered` must be empty.
+
+When `authored_steps.enabled=true`, preserve the accepted ordered list. Intake remains incomplete until at least one non-empty step exists.
+
+Partial intake is not an active adventure, does not create an Island, and does not authorize `17_FREEPLAY_ENGINE.md` to begin Route B.
+
+### Active adventure
+
+`route_b.active_adventure` exists only while Route B is the living route.
+
+It preserves the exact state normalized by `11` and later mutated by the accepted Route B owner.
+
+Use stable `adventure_id` and `step_id` values. Do not generate new IDs during Chronicle creation or load.
+
+`current_step_id` is `null` when mandatory authored steps are disabled or when no step is currently active.
+
+The top-level `scene` block remains the authoritative living scene for an active Route B adventure. Do not duplicate full active-scene prose inside `route_b.active_adventure`.
+
+### Resumable adventures
+
+`route_b.resumable_adventures` contains only unfinished Route B adventures honestly preserved for `RETURN TO ADVENTURE`.
+
+A resumable entry requires enough accepted continuation state to reconstruct the same adventure without rerunning intake.
+
+Completed, failed-and-closed, abandoned-and-closed, rejected, or invented adventures are absent.
+
+A Route A journey or finalized Route A snapshot never appears in this list.
+
+When a resumable adventure becomes active, restore it as `route_b.active_adventure` and remove that same record from `resumable_adventures` while active. Do not keep duplicate live copies.
+
+### Phase and neutral Route A state
+
+Use:
+
+```text
+phase.owner = 11_ISLANDS_AND_ADVENTURE_SURFACES
+phase.route = portal_room
+```
+
+for ordinary living play inside the available awake Portal Room.
+
+Use:
+
+```text
+phase.owner = 11_ISLANDS_AND_ADVENTURE_SURFACES
+phase.route = route_b_intake
+```
+
+while intake is pending.
+
+Use:
+
+```text
+phase.owner = 17_FREEPLAY_ENGINE
+phase.route = route_b_freeplay
+```
+
+while an active Route B adventure is executing.
+
+During Portal Room play, Route B intake, or active Route B freeplay, preserve the required `route_a` block in its non-active neutral form:
+
+```yaml
+route_a:
+  journey.endpoint: null
+  journey.difficulty: null
+  current_route_position: null
+  final_destination: null
+  next_scene: []
+  endpoint_relevant_conduct_and_consequences: []
+```
+
+Omit `route_a.journey.difficulty_fallback`.
+
+Route B state does not mutate, borrow, or alias Route A endpoint, difficulty, route position, destination, queue, or conduct history.
+
+### Load order
+
+When Route B state is present, restore in this order:
+
+```text
+established Mothership and Portal Room state
+→ route_b intake, active adventure, and resumable records
+→ active crew and accepted carried continuity
+→ living scene
+→ runtime phase owner and route
+→ owner-specific reconstruction
+```
+
+`phase.owner=11_ISLANDS_AND_ADVENTURE_SURFACES` resumes the Portal Room or pending intake under `11`.
+
+`phase.owner=17_FREEPLAY_ENGINE` with `phase.route=route_b_freeplay` requires `route_b.active_adventure` and transfers reconstruction to the Route B procedure later made compatible in `17`.
+
+This schema defines the producer contract now. It does not claim that the current `17_FREEPLAY_ENGINE.md` is already fully compatible with every Route B field.
 
 ## 05-006 — Combat Setting
 
@@ -504,20 +774,44 @@ combat.enabled
 text.mode
 mothership.console.14-001
 mothership.console.14-002
+mothership.portal_room.available
+mothership.portal_room.awake
 ```
+
+The current conditional tutorial-event keys are:
+
+```text
+event.tutorial.arc_2_after_5_bwv_turns.active
+event.tutorial.arc_2_after_5_bwv_turns.count
+```
+
+These two keys are governed by `05-041A` and appear together or not at all.
 
 The canonical Route A continuation keys are:
 
 ```text
 route_a.journey.endpoint
 route_a.journey.difficulty
+route_a.journey.difficulty_fallback
 route_a.current_route_position
 route_a.final_destination
 route_a.next_scene
 route_a.endpoint_relevant_conduct_and_consequences
 ```
 
+The canonical conditional Route B roots are:
+
+```text
+route_b.intake
+route_b.active_adventure
+route_b.resumable_adventures
+```
+
+Their exact nested fields are defined in `05-005`. Do not flatten them into generic `island`, `adventure`, `route`, or `journey` aliases.
+
 The two console keys become mandatory only after the consoles exist.
+
+The two Portal Room keys become mandatory only after a valid future owner establishes Portal Room state. When one is present, both must be present.
 
 Do not depend on fuzzy alias matching during load.
 
@@ -531,11 +825,13 @@ Separate accepted knowledge from uncertainty and unsupported interpretation.
 
 ## 05-009 — Accepted Personification Carry-Forward
 
-The Chronicle may carry an already accepted personification forward, but it does not create, review, authorize, or broaden that personification.
+The Chronicle may restate an already accepted personification, but it does not create, review, authorize, or broaden that personification.
 
-When load-bearing, preserve the accepted name, originating function, mantle, scope, priority, fallback, and presence or reachability.
+The structured Context Packet must preserve every accepted personification through `personifications`, whether or not that character is currently load-bearing, visible, or in `active.crew`.
 
-Load restores accepted carrier eligibility without adding the person to `active_crew` or broadening their scope.
+Preserve the accepted name, canonical roles, originating function, mantle, bounded scope, minimum personality and voice continuity, presence or reachability, and exact current active-crew status.
+
+Load restores accepted family and carrier eligibility before current membership. It must not add an inactive personification to `active_crew`, remove a quiet Mothership resident, or broaden accepted scope.
 
 ## 05-013 — Crew Knowledge and Familiarity
 
@@ -609,10 +905,12 @@ After Load Line acceptance:
 
 1. restore `story.current_position`, `story.accepted_history`, `story.unresolved_matters`, and `story.strongest_continuation_point` as accepted campaign truth;
 2. restore canonical runtime values exactly;
-3. restore accepted crew, scene, Mothership, saved-room, route, and conditional state;
-4. route reconstruction through `runtime.phase.owner`;
-5. use `runtime.TUTORIAL_SCENE` only when it is set;
-6. return to living play without reciting the packet as exposition.
+3. when present, restore both `event.tutorial.arc_2_after_5_bwv_turns` values exactly;
+4. restore every accepted personification and persistent family continuity;
+5. restore exact current active-crew membership, then scene, Mothership, Portal Room, saved-room, Route A, Route B, and other conditional state;
+6. route reconstruction through `runtime.phase.owner`;
+7. use `runtime.TUTORIAL_SCENE` only when it is set;
+8. return to living play without reciting the packet as exposition.
 
 Do not restore Initial Dotted Line acceptance, `continuity.turn_count`, `continuity.risk`, or private Vault conversation.
 
@@ -621,6 +919,8 @@ Do not restore Initial Dotted Line acceptance, `continuity.turn_count`, `continu
 `continuity.turn_count` and `continuity.risk` describe the source chat, not campaign truth.
 
 Do not serialize or restore them.
+
+This exclusion does not apply to a named campaign event counter. The conditional `event.tutorial.arc_2_after_5_bwv_turns` state is governed by `05-041A`.
 
 ## 05-032 — Responsibility Gate State
 
@@ -655,9 +955,180 @@ On accepted finalization, create one UTF-8 `.txt` file containing the complete f
 
 Finalization records reviewed campaign state. It does not create new campaign history merely by formatting it.
 
+## 05-031A — Authored Tutorial-Completion Handoff
+
+`08-016 — Arc 2 Completion` invokes one automatic Chronicle Card and Context Packet handoff after the tutorial has genuinely completed.
+
+This is an emergency continuity fallback for a player who may reach the end of the tutorial without a recent reviewed save. It is **not** an exact runtime snapshot and does not replace the ordinary `SAVE GAME`, `CREATE CC`, or `CREATE CHRONICLE CARD` procedure.
+
+It is not player input, does not enter The Vault, does not create `chronicle.pending_card_draft`, does not invoke Chronicle acceptance, and does not require another Dotted Line or player authorization.
+
+### Success law
+
+Once a completed Scene 16 invokes this procedure, produce the best truthful handoff artifact supported by the accepted context that remains available.
+
+Prefer an imperfect but useful handoff over no artifact.
+
+For this path only, `05-031A` overrides the ordinary minimum-structure, mandatory-runtime, and blocking-validation requirements in `05-039`, `05-040`, and `05-042` wherever those requirements conflict with this best-effort handoff profile. The single `context_packet` root and `schema_version` remain the shared envelope.
+
+Missing obsolete tutorial mechanics, stale owner-specific values, unavailable counters, incomplete ordinary runtime fields, harmless structural inconsistency, or failure to satisfy the strict ordinary validator in `05-042` must **not** suppress this artifact.
+
+Do not use `05-040` mandatory-runtime completeness as a gate for this path. Do not require `points.amount`, `funk.pressure`, `metal.pressure`, `combat.enabled`, `text.mode`, route queues, tutorial event counters, temporary locks, temporary scene IDs, or other retired tutorial execution values merely because an ordinary reviewed save would require them.
+
+The future `13_MAIN_GAME.md` owns fresh Main Game runtime initialization and may discard, reset, normalize, or ignore stale tutorial runtime on load.
+
+### Required handoff focus
+
+Try hardest to preserve the following durable continuity:
+
+1. that the tutorial completed;
+2. compact accepted narrative history sufficient to understand how the campaign reached Main Game;
+3. important unresolved narrative matters;
+4. the current active crew;
+5. every accepted PERSONIFY person and the accepted function that makes that person persistent;
+6. accepted contacts and other persistent or reachable people;
+7. people the crew has previously met when remembered recognition may matter later;
+8. persistent relationships, obligations, known places, or consequences that remain narratively meaningful;
+9. the post-tutorial world anchor: the active crew is home aboard the **Mothership**, entering Main Game in the **Main Chamber**.
+
+The Mothership / Main Chamber anchor is authored directly by Scene 16 as the intended post-tutorial entry point, so this handoff may write that anchor without reconstructing uncertain runtime. Other exact Main Chamber execution state, entrance locks, warning lights, released route machinery, and tutorial-only geometry are not required merely because they existed at Scene 16 completion.
+
+### Best-effort Context Packet profile
+
+Use one `context_packet` root and `schema_version: bwv.context_packet.v1`, but mark this reduced profile explicitly so future load can distinguish it from an ordinary exact-runtime save:
+
+```yaml
+context_packet:
+  schema_version: bwv.context_packet.v1
+
+  handoff:
+    kind: tutorial_completion
+    tutorial_complete: true
+    target_owner: 13_MAIN_GAME
+    runtime_policy: reset_on_main_game_entry
+    home: Mothership
+    location: Main Chamber
+    warnings: []
+
+  story:
+    current_position: >-
+      <best truthful post-tutorial position anchored in the Main Chamber aboard the Mothership>
+    accepted_history:
+      - <compact accepted history still supported by context>
+    unresolved_matters:
+      - <important unresolved narrative matter; empty list is allowed>
+    strongest_continuation_point: >-
+      Begin Main Game from the Main Chamber aboard the Mothership with the preserved people and history.
+
+  active_crew:
+    members:
+      - name: <best supported stable accepted name>
+        embodied_roles: [<accepted roles when available>]
+
+  personifications:  # omit when none were accepted
+    - name: <stable accepted name>
+      embodied_roles: [<accepted roles when available>]
+      originating_function: <accepted function when available>
+      mantle: <accepted mantle when available>
+      scope: <accepted scope when available>
+      personality: <accepted continuity when available>
+      active_crew_member: <best supported current membership>
+
+  known_people:
+    contacts:
+      - name: <accepted persistent or reachable person>
+        continuity: <minimum useful accepted relationship or reachability>
+    previously_met:
+      - name: <accepted previously encountered person>
+        continuity: <minimum useful recognition context>
+
+  mothership:
+    home_anchor: Main Chamber
+```
+
+This is a handoff profile, not a second exact-runtime schema. Omit empty optional collections when that produces a cleaner artifact. Preserve more supported history or durable world truth when useful.
+
+Do not invent a person, relationship, role, function, contact method, encounter, obligation, world fact, or resolution merely to fill a field.
+
+If a PERSONIFY proposal is only partially recoverable, preserve the accepted values that remain supported and add a handoff warning instead of discarding the person or suppressing the artifact. Never broaden the accepted function or scope to compensate for missing detail.
+
+If active-crew detail is incomplete, preserve the best supported current membership and name the uncertainty in `handoff.warnings` rather than refusing to write the artifact.
+
+If two surviving context fragments conflict and neither can safely be preferred, preserve the useful supported material, record the conflict in `handoff.warnings` or `story.unresolved_matters`, and continue. Do not manufacture certainty merely to make the handoff look tidy.
+
+### Runtime reset boundary
+
+The handoff preserves **history, identity, relationships, people, PERSONIFY functions, active-crew membership, and the Mothership/Main Chamber anchor**.
+
+It does not need to preserve tutorial execution machinery as authoritative future runtime.
+
+Examples of state that may be omitted from this handoff include:
+
+```text
+TUTORIAL_SCENE
+Arc-specific execution state
+released Route A state and queues
+route difficulty / fallback bookkeeping
+completed tutorial event flags and counters
+temporary Jack-event state
+temporary scene locks
+temporary warning-state mechanics
+Funk / Metal pressure
+points counters
+owner-specific tutorial phase / route state
+other retired tutorial bookkeeping
+```
+
+Resetting or omitting operational state does not erase accepted narrative truth. A recovered injury may stop being active mechanical state while the fact that it happened remains accepted history. The same applies to remembered encounters, promises, friendships, enemies, known places, family relationships, and other durable consequences.
+
+### Advisory completeness check
+
+Before emission, make a best-effort check that the artifact contains as much as can be supported for:
+
+- tutorial completion;
+- accepted history;
+- active crew;
+- accepted personifications and their functions;
+- contacts / previously met people when available;
+- Mothership / Main Chamber anchor.
+
+Any missing category becomes an advisory handoff warning, not a blocker.
+
+`05-042` may be consulted only as a diagnostic source for useful omissions or inconsistencies. It does **not** gate, reject, or suppress a tutorial-completion handoff.
+
+### Emission
+
+Create one UTF-8 `.txt` file containing the complete readable Chronicle Card followed by the complete best-effort Context Packet and attach it as the tutorial-completion handoff artifact.
+
+Prefer the filename:
+
+```text
+Backwards-Verse_Tutorial_Complete_Chronicle_Card_and_Context_Packet.txt
+```
+
+Once Scene 16 completion is established, content imperfection is not grounds to produce nothing.
+
+If file creation itself is unavailable or fails, present the same complete handoff as ordinary Markdown. Never use a fenced code block for that fallback.
+
+The procedure must therefore end with either:
+
+```text
+downloadable .txt artifact
+```
+
+or:
+
+```text
+complete Markdown fallback
+```
+
+Do not append another player-facing explanation, warning, missing-owner notice, or ordinary fiction after the artifact/fallback. Any such notice required by the invoking scene must appear **before** this procedure emits its result.
+
+The handoff records already accepted campaign truth. It does not create new history, consent, personification, route state, geography, success, consequence, or Main Game runtime.
+
 ## 05-042 — Pre-Finalization Validation
 
-Before the Chronicle Card acceptance event may begin, verify:
+Before the ordinary reviewed Chronicle Card acceptance event may begin, verify:
 
 - exactly one `context_packet` root exists;
 - `schema_version` is present;
@@ -671,19 +1142,35 @@ Before the Chronicle Card acceptance event may begin, verify:
 - phase, route, tutorial progress, and `TUTORIAL_SCENE` are mutually consistent;
 - `scene.scene_id`, `scene.scene_summary`, `scene.location`, and `scene.immediate_position` describe the living paused scene;
 - the Route A block matches the living phase and scene;
-- active Route A freeplay preserves its exact endpoint, difficulty, current route position, final destination, ordered remaining queue, and compact endpoint-relevant conduct and consequences;
+- active Route A freeplay preserves its exact endpoint, difficulty, conditional difficulty-fallback flag, current route position, final destination, ordered remaining queue, and compact endpoint-relevant conduct and consequences;
+- Portal Room play and Route B state leave the Route A block neutral and omit `route_a.journey.difficulty_fallback`;
+- `mothership.portal_room.available` and `mothership.portal_room.awake` are both present or both absent, and neither is invented before a valid owner establishes the room;
+- `phase.owner=11_ISLANDS_AND_ADVENTURE_SURFACES` uses only `portal_room` or `route_b_intake`, places the active crew in the Portal Room, and requires both Portal Room values to be true;
+- `phase.route=route_b_intake` has one `route_b.intake` object and no active Route B adventure;
+- a pending Route B intake preserves only supplied answers, uses `null` for unanswered values, and does not create Island history;
+- `phase.route=route_b_freeplay` uses `phase.owner=17_FREEPLAY_ENGINE` and has exactly one `route_b.active_adventure`;
+- every active or resumable Route B adventure has one stable `adventure_id`, one accepted setting, one accepted endpoint, bounded familiarity, accepted boundaries, and valid authored-step state;
+- mandatory authored steps retain stable order and use only `pending`, `current`, `completed`, or `blocked` status;
+- disabled authored steps have an empty ordered list and `current_step_id=null`;
+- resumable Route B records preserve a concrete continuation and contain no completed adventure, Route A journey, or duplicate of the active adventure;
+- `route_a.journey.difficulty_fallback` is present only as `true` for an active fallback-classified route and is absent otherwise;
 - Main Chamber home play stores the neutral Route A state and does not preserve a released journey;
 - provisional `next_scene` entries are not rewritten as accepted history or prewritten merely for serialization;
 - The Vault is not serialized as fiction or scene state;
-- active-crew membership, roles, conditions, and participation match accepted current state;
+- every accepted personification is present exactly once in `personifications` with identity, roles, function, mantle, scope, personality continuity, presence, and current active-crew status preserved;
+- inactive personifications remain persistent Mothership family members and are absent from `active_crew.members`;
+- active-crew membership, roles, conditions, and participation match accepted current state and agree with each personification's `active_crew_member` value;
 - `points.amount`, pressures, combat setting, and text mode are exact held values rather than reconstructions, except that an unavailable `points.amount`, `funk.pressure`, or `metal.pressure` may use the explicit reported `0` fallback in `05-040`;
 - `points.amount`, `funk.pressure`, and `metal.pressure` are visibly present in the complete structured draft;
 - console values exist when the consoles exist;
 - every `saved_room_id` is unique and stable;
 - no unaccepted room, person, object, consequence, lore claim, success, consent, or route is invented;
 - no completed entry event or tutorial beat is armed for replay;
-- no Island-specific fields are invented during this pass;
+- the two `event.tutorial.arc_2_after_5_bwv_turns` keys are either both present or both absent;
+- when those event keys are present, they preserve exact held values rather than reconstruction, estimation, recalculation, reset, or fallback;
+- when the event is inactive, completed, not yet armed, or unavailable, both event keys are absent;
+- no Route B setting, endpoint, authored step, familiarity, boundary, active adventure, resumable adventure, or continuation is invented during Chronicle creation;
 - `continuity.turn_count`, `continuity.risk`, `responsibility_gate.status`, and private Vault conversation are absent;
 - `recovered_history` contains no more than eight resolved injuries.
 
-A readable draft that fails this validation is not ready for acceptance.
+A readable ordinary-save draft that fails this validation is not ready for acceptance. This strict validator does not gate or suppress the best-effort tutorial-completion handoff in `05-031A`.
