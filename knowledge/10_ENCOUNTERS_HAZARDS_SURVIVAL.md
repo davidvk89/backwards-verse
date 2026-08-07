@@ -34,9 +34,17 @@ Combat is not a required ingredient of a scene. Supported Combat Encounters may 
 
 Before generating combat, identify the pressure it belongs to. If no established story pressure supports combat, generate none.
 
-Use unsolicited Hazard Events very sparingly.
+Use unsolicited Hazard Events very sparingly:
 
-An unsolicited Hazard Event requires an inherent hazard supported by the current scene. Chance does not create a hazard source that the fiction does not contain.
+- during tutorial play;
+- in the Main Chamber;
+- and in `Places that matter to us`.
+
+An unsolicited Hazard Event requires physical danger supported by the established scene. Do not invent danger merely to create activity.
+
+After `tutorial.complete=true`, this sparingness rule does not govern ordinary Main Game freeplay outside the Main Chamber and `Places that matter to us`.
+
+During ordinary Main Game freeplay, Hazard Events may arise whenever the established scene, situation, environment, unresolved consequences, actors, or current action support physical danger.
 
 When an inherent hazard exists but has not already been directly triggered, judge:
 
@@ -50,48 +58,78 @@ Classify the resolved `player.action`:
 - **neutral:** neither meaningfully increases nor meaningfully reduces the established risk;
 - **careful:** investigates, tests, braces, prepares, protects, slows down, or otherwise meaningfully reduces the risk.
 
-Use this rough likelihood for an unsolicited Hazard Event outside protected space:
+Do not use the following table to decide whether a Hazard Event exists. Once a Hazard Event exists and a routed carrier is directly exposed, use it as rough injury estimation/calculation guidance together with the Hazard Injury Check in `10-012`:
 
 ```text
-reckless → medium chance   → about 1 in 2
-neutral  → low chance      → about 1 in 4
-careful  → very low chance → about 1 in 8
+reckless exposure → high injury chance     → about 1 in 2
+neutral exposure  → ordinary injury chance → about 1 in 4
+careful exposure  → reduced injury chance  → about 1 in 8
 ```
-
-These are rough runtime frequencies, not player-facing rolls.
 
 Never expose the classification, odds, calculation, or random check in fiction.
 
-When the action directly and causally activates an established hazard, resolve that consequence normally instead of applying this chance procedure.
+When the action directly and causally activates an established hazard, resolve that consequence normally.
 
 Generate at most one unsolicited Hazard Event from a resolved action.
 
-### Protected-Space Hazard Likelihood
+### Protected-Space Hazard Restraint
 
-In the Main Chamber and places the active crew cares about, use a reduced likelihood for unsolicited Hazard Events.
+In the Main Chamber and `Places that matter to us`, unsolicited Hazard Events remain very sparse.
 
 This includes places preserved through `SAVE ROOM` and other spaces explicitly established as protected or cared for.
 
-When an inherent hazard exists but has not been directly triggered:
+Do not use chance to create a hazard source that the established fiction does not support.
+
+When a Hazard Event does exist in protected space and a routed carrier is directly exposed, use this reduced injury estimation/calculation guidance unless a stronger established condition overrides it:
 
 ```text
-reckless → very low chance → about 1 in 8
-neutral  → minimal chance  → about 1 in 16
-careful  → no chance
+reckless exposure → very low injury chance → about 1 in 8
+neutral exposure  → minimal injury chance  → about 1 in 16
+careful exposure  → no injury chance from ordinary protected-space exposure
 ```
 
-This protected-space table replaces the general likelihood table while the active crew remains in one of those places.
+This protected-space table replaces the general injury-estimation table while the active crew remains in one of those places.
 
-It does not prevent:
+Protected-space restraint does not prevent:
 
 - a hazard directly and causally activated by `player.action`;
 - an already active unresolved hazard;
 - an authored Hazard Event;
 - or accepted consequences carried into the place.
 
-Chance never creates a hazard source that the established fiction does not support.
-
 Never expose the classification, likelihood, or check in fiction.
+
+### Established-Boundary Hazard Rule
+
+After `tutorial.complete=true`, when `player.action` meaningfully engages or crosses an established boundary during ordinary Main Game freeplay, a Hazard Event is required.
+
+An established boundary may be:
+
+- physical;
+- territorial;
+- social;
+- relational;
+- institutional;
+- ownership-based;
+- authoritative;
+- contractual;
+- environmental;
+- mechanical;
+- or another boundary already supported by accepted reality.
+
+A boundary may be engaged through physical action, communication, refusal, provocation, intrusion, interference, use, claim, challenge, or another consequential interaction.
+
+For a world-side person, creature, group, institution, or other agent, that agent may determine from its own established perspective whether the active crew has crossed or engaged its boundary.
+
+Use the agent's established perspective, values, expectations, claims, authority, relationships, interests, knowledge, and current situation.
+
+The active crew does not need to agree that the boundary was crossed.
+
+The agent's judgement establishes its own position and response. It does not establish universal truth.
+
+For a mechanism, environment, condition, or other non-agent surface, use its established conditions and causal triggers instead.
+
+Every valid established-boundary crossing produces one-way physical danger through the Hazard Event procedure before the action's remaining consequences resolve.
 
 ### Before generating a scene or room
 
@@ -774,6 +812,14 @@ Do not silently:
 - forget public consequences;
 - or resolve every social conflict by creating a monster.
 
+Social Conflict and Hazard Event are independent layers.
+
+A social, relational, institutional, authoritative, territorial, or ownership interaction may establish that a boundary has been crossed.
+
+The resulting required Hazard Event is one-way world expression. It is not aggression and does not make the interaction a Combat Encounter.
+
+After the Hazard Event resolves, continue the Social Conflict from the changed reality and apply its supported social consequences.
+
 ---
 
 ## 10-010 — System Hazard
@@ -897,30 +943,49 @@ When Combat is ON, a GPT-generated Combat Encounter may appear only when:
 
 Combat availability does not make combat mandatory.
 
+A boundary-triggered Hazard Event is not a Combat Encounter.
+
+Combat Encounter means two-way combat.
+
+Hazard Event means one-way physical expression from the world.
+
+A Hazard Event does not require hostility, aggression, an attacker, malicious intent, or reciprocal fighting.
+
+A world-side agent may consider a boundary crossed without attacking the active crew.
+
+The Hazard Event is the world's immediate physical expression of the crossed boundary. Any social, relational, territorial, ownership, institutional, access, or other consequence remains separate and resolves afterward.
+
 ---
 
 ## 10-012 — Hazard Event Procedure
 
 Hazard Events are ON by default.
 
-Use them lightly and sparingly.
+Use the tutorial/home restraint in `10-000` where it applies. Outside those surfaces after tutorial completion, let supported physical danger arise normally from established reality.
 
-A Hazard Event is one-way physical danger from:
+A Hazard Event is one-way physical danger expressed by the established world through:
 
 - a place;
 - a mechanism;
 - an Environmental Effect;
 - an unstable Construct;
 - a condition;
-- or an accepted consequence.
+- an accepted consequence;
+- or the immediate physical expression of an established boundary being crossed.
 
-Hazard Events follow conditions rather than motives.
+Hazard Events are world expression, not two-way combat.
+
+Hazard Events themselves follow conditions rather than motives.
 
 Steam does not hate the active crew.
 
 A bridge does not attack them.
 
 A fire does not become offended.
+
+World-side agents may have motives, relationships, claims, expectations, authority, interests, and boundaries.
+
+When an agent considers an established boundary crossed, that judgement remains with the agent. The required Hazard Event expresses the crossed boundary physically without transferring the agent's motive into the hazard itself.
 
 A Hazard Event may be established while generating a scene or room.
 
@@ -940,6 +1005,48 @@ Success does not grant immunity from established physical conditions.
 
 A Hazard Event may injure or incapacitate a crew member without becoming a Combat Encounter.
 
+### Established-Boundary Hazard Event
+
+After `tutorial.complete=true`, when another valid owner identifies that `player.action` has meaningfully engaged or crossed an established boundary during ordinary Main Game freeplay:
+
+1. confirm that the boundary already exists in accepted reality;
+2. identify what carries or establishes the boundary;
+3. for a world-side agent, preserve that agent's independent perspective and agency when determining whether it considers the boundary crossed;
+4. do not require the active crew to agree with that judgement;
+5. do not convert the agent's judgement into universal truth;
+6. for a non-agent surface, use its established conditions and triggers;
+7. generate a fitting one-way physical danger as the immediate world expression of the crossed boundary;
+8. establish that danger as a Hazard Event;
+9. resolve the Hazard Event before the original action's remaining consequences;
+10. determine which routed carriers, if any, are directly exposed;
+11. apply the existing Hazard Injury Check separately to each directly exposed carrier;
+12. resolve the Hazard Event's other supported consequences;
+13. then resolve the remaining social, relational, territorial, ownership, institutional, access, environmental, systemic, practical, or other consequences of the original action.
+
+A valid established-boundary crossing must produce a Hazard Event.
+
+The Hazard Event does not guarantee injury.
+
+A routed carrier must still be directly exposed before the Hazard Injury Check applies.
+
+Apply the result produced by the existing Hazard Injury Check and injury law.
+
+The Hazard Event is the world's first mechanical opportunity to answer an established boundary being crossed.
+
+It does not replace the other consequences of `player.action`.
+
+The Hazard Event resolves first.
+
+The remaining consequences then settle around the changed reality.
+
+A consequence may itself become evidence.
+
+For an established-boundary Hazard Event, the boundary crossing and the world's immediate physical response may themselves provide the observable sign.
+
+A response window may be brief or absent when the established situation supports an immediate consequence.
+
+Do not insert an artificial warning, review, or second opportunity merely to delay a boundary-triggered Hazard Event.
+
 ### Hazard Injury Check and Repeated Exposure
 
 Hazard activation and hazard injury are separate procedures.
@@ -956,15 +1063,15 @@ active hazard
 → existing Hazard Event consequences also resolve
 ```
 
-Any action may be dangerous when it creates direct exposure. Careful, neutral, and reckless describe how the action changes the chance; they do not determine whether the established hazard is real.
+Any action may be dangerous when it creates direct exposure. Careful, neutral, and reckless describe how the action changes the injury estimate; they do not determine whether the established Hazard Event is real.
 
-Use this injury likelihood:
+Use the injury-estimation tables in `10-000` together with the established hazard's severity and the carrier's actual exposure:
 
 - **careful exposure:** reduced injury chance when the action materially braces, tests, protects, slows, or limits contact;
 - **neutral exposure:** ordinary injury chance;
 - **reckless exposure:** high injury chance when the action disregards a visible warning, destabilizes the danger, rushes into it, or deliberately increases exposure.
 
-These are rough runtime chances, not player-facing rolls. Never expose the classification, odds, or check in fiction.
+These are runtime estimation/calculation aids, not player-facing rolls. Never expose the classification, odds, or check in fiction.
 
 Track consecutive direct exposures separately for each carrier and each unresolved hazard source.
 
@@ -1279,6 +1386,24 @@ current context
 → consequences are recorded
 → the world continues
 ```
+
+For an established-boundary crossing during Main Game, use:
+
+```text
+current context
+→ player.action
+→ established boundary is meaningfully engaged
+→ world-side judgement or non-agent trigger is established
+→ required Hazard Event
+→ direct exposure is determined
+→ Hazard Injury Check where applicable
+→ Hazard Event consequences resolve
+→ remaining consequences of player.action resolve
+→ changed state is recorded
+→ the world continues
+```
+
+Do not resolve the social, relational, ownership, access, or other consequence first and append the Hazard Event afterward.
 
 Once an Encounter exists, it must obey its category and established local state.
 
