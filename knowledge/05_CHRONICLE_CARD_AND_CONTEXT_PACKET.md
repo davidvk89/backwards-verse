@@ -15,7 +15,7 @@ This file owns continuation artifact serialization:
 
 The ordinary reviewed save path records exact accepted runtime state. It does not create missing runtime values, perform commands, resolve fiction, authorize personification, decide responsibility, execute rollback, or invent Island state.
 
-`05-031A` is deliberately different: it is a lossy tutorial-to-main-game continuity fallback. It preserves accepted history and durable people continuity while allowing retired tutorial execution state to be omitted or reset by the future main-game owner.
+`05-031A` is deliberately different: it is a lossy tutorial-to-main-game continuity fallback. It preserves accepted history and durable people continuity while allowing retired tutorial execution state to be omitted or reset by the main-game owner.
 
 `01_SPECIAL_ACTIONS.md` owns creation and load commands. `04_PLAY_MODES_VAULT_DOTTED_LINE.md` owns draft acceptance and the Load Line. Runtime specialists own the values that this file preserves.
 
@@ -903,6 +903,8 @@ An accepted Context Packet becomes active campaign truth for the current chat.
 
 After Load Line acceptance:
 
+An accepted `05-031A` tutorial-completion handoff follows the special restoration rule defined in `05-031A` instead of the ordinary exact-runtime restoration below.
+
 1. restore `story.current_position`, `story.accepted_history`, `story.unresolved_matters`, and `story.strongest_continuation_point` as accepted campaign truth;
 2. restore canonical runtime values exactly;
 3. when present, restore both `event.tutorial.arc_2_after_5_bwv_turns` values exactly;
@@ -975,7 +977,7 @@ Missing obsolete tutorial mechanics, stale owner-specific values, unavailable co
 
 Do not use `05-040` mandatory-runtime completeness as a gate for this path. Do not require `points.amount`, `funk.pressure`, `metal.pressure`, `combat.enabled`, `text.mode`, route queues, tutorial event counters, temporary locks, temporary scene IDs, or other retired tutorial execution values merely because an ordinary reviewed save would require them.
 
-The future `13_MAIN_GAME.md` owns fresh Main Game runtime initialization and may discard, reset, normalize, or ignore stale tutorial runtime on load.
+`13_MAIN_GAME.md` owns fresh Main Game runtime initialization and may discard, reset, normalize, or ignore stale tutorial runtime on load.
 
 ### Required handoff focus
 
@@ -1081,6 +1083,30 @@ other retired tutorial bookkeeping
 
 Resetting or omitting operational state does not erase accepted narrative truth. A recovered injury may stop being active mechanical state while the fact that it happened remains accepted history. The same applies to remembered encounters, promises, friendships, enemies, known places, family relationships, and other durable consequences.
 
+### Accepted load of this handoff profile
+
+After Load Line acceptance, when:
+
+```text
+handoff.kind = tutorial_completion
+handoff.tutorial_complete = true
+handoff.target_owner = 13_MAIN_GAME
+handoff.runtime_policy = reset_on_main_game_entry
+```
+
+do not require or reconstruct ordinary exact runtime.
+
+1. restore the accepted story and durable continuity actually preserved by the handoff;
+2. restore the preserved active crew, personifications, known people, relationships, places, obligations, consequences, and other durable accepted state that is present;
+3. accept tutorial completion and the Mothership / Main Chamber anchor from the handoff as campaign truth;
+4. route reconstruction through `handoff.target_owner` rather than `runtime.phase.owner`;
+5. transfer execution to `13_MAIN_GAME.md`;
+6. let `13_MAIN_GAME.md` initialize the fresh Main Game runtime authorized by `handoff.runtime_policy = reset_on_main_game_entry` before ordinary player initiative.
+
+Do not invent omitted tutorial runtime merely to make the handoff resemble an ordinary exact-runtime save.
+
+Do not route this profile through `09_MOTHERSHIP_FREEPLAY_HOME.md`.
+
 ### Advisory completeness check
 
 Before emission, make a best-effort check that the artifact contains as much as can be supported for:
@@ -1122,7 +1148,7 @@ or:
 complete Markdown fallback
 ```
 
-Do not append another player-facing explanation, warning, missing-owner notice, or ordinary fiction after the artifact/fallback. Any such notice required by the invoking scene must appear **before** this procedure emits its result.
+Do not append another player-facing explanation, warning, or ordinary fiction after the artifact/fallback. Any such notice required by the invoking scene must appear **before** this procedure emits its result.
 
 The handoff records already accepted campaign truth. It does not create new history, consent, personification, route state, geography, success, consequence, or Main Game runtime.
 
