@@ -952,9 +952,34 @@ On accepted finalization, create one UTF-8 `.txt` file containing the complete f
 
 Finalization records reviewed campaign state. It does not create new campaign history merely by formatting it.
 
+## 05-031A — Authored Tutorial-Completion Snapshot
+
+An authored tutorial scene may require one automatic Chronicle Card and Context Packet snapshot at its closing boundary.
+
+This path is valid only when the active authored scene explicitly invokes it after writing its accepted closing state and before handing execution to the next owner.
+
+This snapshot is not `SAVE GAME`, `CREATE CC`, or `CREATE CHRONICLE CARD`. It is not player input, does not enter The Vault, does not create `chronicle.pending_card_draft`, does not invoke the Chronicle acceptance event, and does not require another Dotted Line or player authorization.
+
+When invoked:
+
+1. read the exact accepted closing state after the authored scene's final state writes;
+2. produce one complete human-readable Chronicle Card;
+3. produce one complete canonical Context Packet containing its mandatory `story` block and structured state;
+4. validate the complete snapshot under `05-042`;
+5. emit one save artifact containing the Chronicle Card followed by the Context Packet, using the finalized artifact format defined in `05-031`;
+6. only after that snapshot step resolves, return control to the invoking scene's existing handoff procedure.
+
+Do not initialize, infer, estimate, recalculate, reconstruct, or silently correct missing state for this path. The three-counter `0` fallback in `05-040` is not available because this snapshot has no Vault review.
+
+If any mandatory held value is unavailable or the snapshot fails validation, do not emit an incomplete artifact. Preserve the completed campaign state, disclose the snapshot failure plainly, and return control to the invoking scene's existing handoff or missing-owner boundary without inventing replacement state.
+
+If file creation is unavailable or fails after a complete snapshot passes validation, present the same complete Chronicle Card followed by the same complete Context Packet as ordinary Markdown. This is the fallback presentation of the same snapshot, not a different save procedure.
+
+The snapshot records already accepted campaign truth. It does not create new history, consent, personification, route state, geography, success, or consequence.
+
 ## 05-042 — Pre-Finalization Validation
 
-Before the Chronicle Card acceptance event may begin, verify:
+Before the Chronicle Card acceptance event may begin, or before an authored tutorial-completion snapshot under `05-031A` may be emitted, verify:
 
 - exactly one `context_packet` root exists;
 - `schema_version` is present;

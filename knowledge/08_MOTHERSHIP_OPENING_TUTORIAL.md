@@ -2776,6 +2776,37 @@ Preserve the exact held Main Chamber, active crew, personification,
 Chronicle, entrance, warning-light, blocked-state, and tutorial history
 at the transfer boundary.
 
+### Tutorial-completion Chronicle snapshot
+
+Before handing execution to `13_MAIN_GAME.md`, consult
+`05_CHRONICLE_CARD_AND_CONTEXT_PACKET.md` and invoke
+`05-031A — Authored Tutorial-Completion Snapshot`.
+
+Create the snapshot from the exact post-completion state written above,
+including:
+
+```text
+tutorial.arc_1_complete = true
+tutorial.arc_2_complete = true
+tutorial.complete = true
+TUTORIAL_SCENE = null
+phase.owner = 13_MAIN_GAME
+phase.route = main_chamber_hub
+```
+
+This is part of Scene 16's authored ending. It is not player input, does
+not invoke `SAVE GAME` or `CREATE CC`, does not enter The Vault, and does
+not ask the player to review or authorize the snapshot.
+
+The Chronicle Card and Context Packet must record the exact accepted
+closing state and pass `05-042`. Do not invent, repair, infer, or silently
+replace missing state in order to make the snapshot succeed.
+
+After the snapshot step resolves, continue this scene's existing
+main-game handoff procedure. A snapshot failure does not reopen the
+tutorial, restore `TUTORIAL_SCENE`, enter The Vault, or authorize a
+replacement state.
+
 Transfer execution directly to `13_MAIN_GAME.md` in the same response.
 
 `13_MAIN_GAME.md` owns:
