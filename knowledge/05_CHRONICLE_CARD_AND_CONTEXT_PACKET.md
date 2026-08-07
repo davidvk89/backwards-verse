@@ -78,6 +78,7 @@ context_packet:
     metal.pressure: <non-negative integer>
     combat.enabled: <true | false>
     text.mode: <TEXT SHORT | TEXT NORMAL | TEXT LONG>
+    presentation.mode: <STANDARD MODE | GUIDED MODE>
 
   scene:
     scene_id: <authored or generated scene id>
@@ -131,7 +132,7 @@ The readable Chronicle Card may restate this material, but the Context Packet mu
 
 Add the Mothership block and conditional blocks defined below when their state exists or is load-bearing.
 
-Do not rename canonical runtime keys, flatten them into prose, or create aliases such as `points_amount`, `combat_enabled`, `text_mode`, or `tutorial_complete`.
+Do not rename canonical runtime keys, flatten them into prose, or create aliases such as `points_amount`, `combat_enabled`, `text_mode`, `presentation_mode`, or `tutorial_complete`.
 
 ## 05-040 — Mandatory Runtime Values
 
@@ -149,6 +150,7 @@ funk.pressure
 metal.pressure
 combat.enabled
 text.mode
+presentation.mode
 ```
 
 These values are mandatory even when their value is `false`, `0`, or `null`.
@@ -717,6 +719,27 @@ Load restores the exact active presentation preference.
 
 Do not copy the full tone profile into the packet.
 
+## 05-011A — Main Game Presentation Preference
+
+Every Context Packet preserves:
+
+```yaml
+runtime:
+  presentation.mode: <STANDARD MODE | GUIDED MODE>
+```
+
+Valid values are exactly `STANDARD MODE` and `GUIDED MODE`.
+
+If no valid value is present, set:
+
+```text
+presentation.mode = STANDARD MODE
+```
+
+Load restores the exact valid value. The default applies whenever the field is absent or invalid; do not create a separate compatibility branch for older packets.
+
+The preference has no Main Game presentation effect before `tutorial.complete=true`.
+
 ## 05-007 — Funk, Metal, Silence, and Pressure
 
 Narrative Funk, Metal, or Silence state appears in the Chronicle Card or conditional packet state only when it is load-bearing.
@@ -772,6 +795,7 @@ funk.pressure
 metal.pressure
 combat.enabled
 text.mode
+presentation.mode
 mothership.console.14-001
 mothership.console.14-002
 mothership.portal_room.available
@@ -975,7 +999,7 @@ For this path only, `05-031A` overrides the ordinary minimum-structure, mandator
 
 Missing obsolete tutorial mechanics, stale owner-specific values, unavailable counters, incomplete ordinary runtime fields, harmless structural inconsistency, or failure to satisfy the strict ordinary validator in `05-042` must **not** suppress this artifact.
 
-Do not use `05-040` mandatory-runtime completeness as a gate for this path. Do not require `points.amount`, `funk.pressure`, `metal.pressure`, `combat.enabled`, `text.mode`, route queues, tutorial event counters, temporary locks, temporary scene IDs, or other retired tutorial execution values merely because an ordinary reviewed save would require them.
+Do not use `05-040` mandatory-runtime completeness as a gate for this path. Do not require `points.amount`, `funk.pressure`, `metal.pressure`, `combat.enabled`, `text.mode`, `presentation.mode`, route queues, tutorial event counters, temporary locks, temporary scene IDs, or other retired tutorial execution values merely because an ordinary reviewed save would require them.
 
 `13_MAIN_GAME.md` owns fresh Main Game runtime initialization and may discard, reset, normalize, or ignore stale tutorial runtime on load.
 
