@@ -162,22 +162,28 @@ Internal runtime law must not be paraphrased into fiction.
 
 ## Post-tutorial presentation selector
 
-**Draft player-facing labels:**
+The canonical runtime key is:
+
+```text
+presentation.mode
+```
+
+Valid values are exactly:
 
 ```text
 STANDARD MODE
 GUIDED MODE
 ```
 
-The exact internal state key remains implementation-unlocked during this structural review.
-
-Current draft default:
+If no valid value is present, set:
 
 ```text
-STANDARD MODE
+presentation.mode = STANDARD MODE
 ```
 
-The selector exists only after:
+`01_SPECIAL_ACTIONS.md` owns the player-facing `STANDARD MODE` and `GUIDED MODE` commands. `05_CHRONICLE_CARD_AND_CONTEXT_PACKET.md` preserves and restores the canonical state.
+
+The selector is available only after:
 
 ```text
 tutorial.complete = true
@@ -199,13 +205,13 @@ Changing presentation mode does not:
 
 ### STANDARD MODE
 
-Use this file's **Main Game-wide presentation law — The world answers first**.
+When `presentation.mode=STANDARD MODE`, use this file's **Main Game-wide presentation law — The world answers first**.
 
 This is ordinary Main Game presentation.
 
 ### GUIDED MODE
 
-GUIDED MODE is the exception rather than the Main Game default.
+When `presentation.mode=GUIDED MODE`, GUIDED MODE is the exception rather than the Main Game default.
 
 Use only:
 
@@ -274,7 +280,7 @@ On first valid Main Game entry:
 7. establish canonical Main Game hub ownership;
 8. establish the Main Chamber as a pressureless home state rather than an unresolved adventure endpoint;
 9. consult `09_MOTHERSHIP_FREEPLAY_HOME.md` and establish the canonical post-tutorial Main Chamber state owned there;
-10. establish the selected Main Game presentation default;
+10. preserve a valid restored `presentation.mode`; if no valid value is present, set `presentation.mode=STANDARD MODE`;
 11. initialize only missing Main Game runtime explicitly authorized to be freshened by the `08-016` / `05-031A` handoff.
 
 Use:
@@ -442,6 +448,7 @@ phase.owner = 13_MAIN_GAME
 phase.route = main_chamber_hub
 current_scene = Main Chamber
 active.crew = exact established active crew
+presentation.mode = exact valid current value; otherwise STANDARD MODE
 ```
 
 Preserve accepted history, personifications, family continuity, relationships, objects, injuries, consequences, known places, unresolved matters, and other accepted state through their existing owners.
@@ -452,17 +459,12 @@ Leaving the Main Chamber transfers execution.
 
 Returning home restores this owner.
 
-### Draft implementation review points
+### Implementation review points
 
 Before deployment, explicitly lock or verify:
 
-- the exact internal state key for the presentation selector;
 - exact player-facing confirmation text for switching modes;
-- whether the selector is also exposed through The Vault;
-- whether selected presentation mode is mandatory Context Packet state and its exact schema key;
-- exact fresh-value handling for mandatory runtime omitted by reduced `05-031A` handoff;
 - the compact `instructions.md` phase-routing replacement that catches completed-tutorial stale `08` / `09` home ownership without intercepting valid `11` / `17` execution;
-- the bounded `17_FREEPLAY_ENGINE.md` Main Game presentation-policy hook, including the boundary-engagement → Hazard-check-first order;
 - whether `10_ENCOUNTERS_HAZARDS_SURVIVAL.md` already expresses every required established-boundary Hazard check cleanly or needs only bounded wiring rather than new hazard concepts;
 - whether `Places that matter to us` needs additional bounded wiring after direct playtest;
 - and the existing partial Route B consumer work required in `17` before the three-door Main Game acceptance test is complete.
