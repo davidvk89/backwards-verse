@@ -502,6 +502,44 @@ Entering `COMBAT ON` or `COMBAT OFF` during ordinary play does not automatically
 
 ---
 
+### Main Game Presentation
+
+## 01-016A — `STANDARD MODE` Command
+
+`STANDARD MODE` sets `presentation.mode=STANDARD MODE`.
+
+It is available only after `tutorial.complete=true`.
+
+Use the ordinary Main Game presentation policy owned by `13_MAIN_GAME.md`.
+
+Changing to STANDARD MODE does not advance fiction, change location, change the active owner, alter accepted world truth, or count as an ordinary resolved action.
+
+It does not change active-crew behaviour, difficulty, Hazard Event law, Encounter law, injury, consequence, or FMS classification.
+
+STANDARD MODE is the default Main Game presentation.
+
+This command may be used in ordinary post-tutorial play or in The Vault.
+
+---
+
+## 01-016B — `GUIDED MODE` Command
+
+`GUIDED MODE` sets `presentation.mode=GUIDED MODE`.
+
+It is available only after `tutorial.complete=true`.
+
+Use the optional evidence-first Main Game presentation policy owned by `13_MAIN_GAME.md`.
+
+Do not restore tutorial execution, tutorial scenes, tutorial progression, tutorial locks, or tutorial state.
+
+Changing to GUIDED MODE changes presentation only. It does not advance fiction, change location, change the active owner, alter accepted world truth, or count as an ordinary resolved action.
+
+It does not change active-crew behaviour, difficulty, Hazard Event law, Encounter law, injury, consequence, or FMS classification.
+
+This command may be used in ordinary post-tutorial play or in The Vault.
+
+---
+
 ### Presentation Length
 
 ## 01-017 — `TEXT SHORT` Command
@@ -607,6 +645,7 @@ Examples:
 - Adventure commands require the awake Portal Room.
 - Chronicle Card creation and loading belong in The Vault.
 - Combat configuration belongs in The Vault.
+- `STANDARD MODE` and `GUIDED MODE` become available only after the tutorial is complete.
 - SAVE ROOM requires a place that has actually become meaningful through play.
 
 Then return control to the player.
@@ -639,6 +678,8 @@ Do not invent missing save material, adventures, rooms, or accepted facts.
 | `LOAD GAME` | Review and import player-held continuation material in The Vault |
 | `COMBAT ON` | Permit supported Combat Encounters |
 | `COMBAT OFF` | Prevent unsolicited Combat Encounters |
+| `STANDARD MODE` | Use ordinary Main Game presentation |
+| `GUIDED MODE` | Use optional evidence-first Main Game presentation |
 | `TEXT SHORT` | Use concise prose |
 | `TEXT NORMAL` | Use complete standard-scene prose |
 | `TEXT LONG` | Use expanded booklike prose |
