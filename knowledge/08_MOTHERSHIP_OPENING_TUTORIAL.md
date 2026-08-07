@@ -1801,7 +1801,7 @@ Transfer ordinary Main Chamber and Mothership home execution to `09_MOTHERSHIP_F
 
 `09_MOTHERSHIP_FREEPLAY_HOME.md` owns:
 
-- ordinary Mothership play between authored tutorial arcs and after tutorial completion;
+- ordinary Mothership play between authored tutorial arcs while `tutorial.complete=false`;
 - the two physical entrances;
 - entrance-console routing;
 - Route A’s valid threshold crossing;
@@ -2715,8 +2715,7 @@ Do not repair, unlock, identify, repurpose, or remove an entrance during
 this scene.
 
 Do not reveal, open, enter, or physically establish the Portal Room.
-Future Main Chamber geography and Portal Room availability belong to
-`13_MAIN_GAME.md`.
+This scene does not establish Main Chamber-side Portal Room availability. After tutorial completion, `13_MAIN_GAME.md` owns ordinary Main Chamber execution and consults `09_MOTHERSHIP_FREEPLAY_HOME.md`, which owns that threshold as Main Chamber geography and its availability. `11_ISLANDS_AND_ADVENTURE_SURFACES.md` owns the Portal Room only after valid physical entry.
 
 ### Arc 2 completion message
 
@@ -2822,9 +2821,10 @@ Do not invent history, people, relationships, PERSONIFY scope, answers to unreso
 - permanent Main Chamber hub execution;
 - its own canonical phase and route state;
 - fresh Main Game counters, pressures, mode defaults, and other runtime it requires;
-- which exits are available and functioning after the tutorial;
-- when and how the Portal Room becomes accessible Mothership geography;
-- and routing valid Portal Room entry to `11_ISLANDS_AND_ADVENTURE_SURFACES.md`.
+- consulting `09_MOTHERSHIP_FREEPLAY_HOME.md` for canonical Main Chamber exits, threshold truth, and current Portal Room entrance availability;
+- and routing a valid Portal Room crossing to `11_ISLANDS_AND_ADVENTURE_SURFACES.md`.
+
+`09` owns the Main Chamber-side Portal Room entrance and its availability. `11` owns the Portal Room interior, awake state, and Route B procedures after valid physical entry.
 
 The tutorial-completion handoff does not need to preconstruct that runtime for `13_MAIN_GAME.md`.
 

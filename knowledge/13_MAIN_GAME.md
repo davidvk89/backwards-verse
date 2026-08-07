@@ -53,11 +53,11 @@ The player directs `active.crew` intent. Crew members remain separate characters
 
 Injury, incapacity, refusal, separation, or blocked function may make a carrier dramatically useless without erasing the character's identity, role instinct, or permanent foundation membership.
 
-## Main Game-wide presentation law — The world answers first
+## STANDARD MODE presentation law — The world answers first
 
-After tutorial completion, ordinary Main Game presentation lets established reality answer action directly.
+After tutorial completion, `STANDARD MODE` lets established reality answer action directly.
 
-This is a presentation and routing law over the existing Main Game loop. It does not create a second resolution engine.
+This is a presentation and hazard-trigger classification law over the existing Main Game loop. It does not create a second resolution engine.
 
 Do not insert a compulsory educational review between an action and the world's response.
 
@@ -66,15 +66,15 @@ Use this order when no narrower owner requires another presentation order:
 1. preserve the current established reality;
 2. route `player.action` through the active crew and valid carriers under `07` and `06`;
 3. determine whether the action meaningfully crosses or engages an established world boundary, including whether a world-side person, group, institution, creature, or other agent considers its established boundary crossed from its own supported perspective;
-4. when no established boundary is crossed, engaged, or considered crossed by a valid world-side carrier, continue the ordinary `17` resolution pipeline without manufacturing a Hazard check;
-5. when an established boundary is crossed, engaged, or considered crossed by a valid world-side carrier, consult `10_ENCOUNTERS_HAZARDS_SURVIVAL.md` first and perform the Hazard check before resolving the other effects of that action;
-6. express the immediate world-side reaction through the resulting Hazard Event and resolve its supported danger, roll, injury, incapacity, or other hazard consequence under `10`;
+4. when no established boundary is crossed, engaged, or considered crossed by a valid world-side carrier, do not invoke the special established-boundary trigger; continue the ordinary `17` resolution pipeline, including ordinary `10` hazard law when independently supported by physical danger;
+5. when an established boundary is crossed, engaged, or considered crossed by a valid world-side carrier, invoke `10_ENCOUNTERS_HAZARDS_SURVIVAL.md`'s **STANDARD MODE Established-Boundary Hazard Event** before resolving the action's remaining effects;
+6. resolve that required Hazard Event, including its supported danger, exposure, injury, incapacity, or other hazard consequence under `10`;
 7. after the Hazard Event resolves, apply the remaining supported social, relational, territorial, ownership, institutional, environmental, systemic, access, practical, or other consequences;
 8. let the active crew experience, observe, react to, investigate, argue about, complain about, or review what happened;
 9. permit interpretation only as far as the resulting evidence supports it;
 10. continue play from the changed reality through the existing state-promotion and signal owners.
 
-The Hazard check is the world's first mechanical opportunity to answer an established boundary being crossed.
+The required STANDARD MODE boundary Hazard Event is distinct from the later injury check. The event is mandatory once this classifier validly fires; injury still depends on direct exposure and `10`'s injury procedure.
 
 For a world-side person, group, institution, creature, or other agent, whether the active crew has crossed that boundary may be determined from that agent's established perspective, values, claims, expectations, authority, relationships, or current situation.
 
@@ -86,7 +86,7 @@ For mechanisms, environments, and other non-agent surfaces, use their establishe
 
 The Hazard Event resolves that immediate response first. It does not replace the other consequences of the action; those consequences settle around the changed reality afterward.
 
-A Hazard result does not require injury. Apply the result produced by `10`.
+A Hazard Event does not require injury. Apply the result produced by `10`.
 
 A consequence may itself become evidence.
 
@@ -106,16 +106,15 @@ Do not invent a boundary merely because the player is wrong, silly, contradictor
 
 The boundary must already be supported by established reality before the action engages it.
 
-### Hazard-first consequence order
+### STANDARD established-boundary consequence order
 
-When an established boundary is engaged:
+When an established boundary is engaged under STANDARD MODE:
 
 ```text
 player.action
 → active.crew / carrier routing
 → established boundary engaged
-→ Hazard check first
-→ Hazard Event / hazard result through 10
+→ required STANDARD boundary Hazard Event through 10
 → injury or other hazard consequence if produced
 → remaining supported world consequences
 → active.crew reaction / review
@@ -124,13 +123,13 @@ player.action
 → next player.action
 ```
 
-Do not resolve the social, relational, ownership, access, institutional, environmental, systemic, or practical consequence first and then add a Hazard Event afterward.
+Do not resolve the social, relational, ownership, access, institutional, environmental, systemic, or practical consequence first and then add the boundary Hazard Event afterward.
 
-Do not use a warning or evidence-review scene as a substitute for the Hazard check merely because the boundary could be explained to the crew before the world reacts.
+Do not use a warning or evidence-review scene as a substitute for the required STANDARD boundary Hazard Event merely because the boundary could be explained to the crew before the world reacts.
 
 Do not manufacture extra danger after the Hazard Event merely to reinforce a lesson.
 
-The first Hazard check is the boundary reaction. Further danger follows only when supported by the changed situation and existing `10` law.
+The first boundary Hazard Event is the STANDARD MODE boundary reaction. Further danger follows only when supported by the changed situation and existing `10` law.
 
 ### Evidence remains binding
 
@@ -198,14 +197,14 @@ Changing presentation mode does not:
 - change active-crew membership or role behaviour;
 - change accepted world truth;
 - change difficulty;
-- change Encounter, Hazard Event, Combat Encounter, consequence, or injury law;
+- change Combat Encounter availability or Hazard Event exposure, injury, persistence, or consequence law once a Hazard Event exists;
 - change FMS classification;
 - advance fiction;
 - or count as an ordinary resolved freeplay turn.
 
 ### STANDARD MODE
 
-When `presentation.mode=STANDARD MODE`, use this file's **Main Game-wide presentation law — The world answers first**.
+When `presentation.mode=STANDARD MODE`, use this file's **STANDARD MODE presentation law — The world answers first**.
 
 This is ordinary Main Game presentation.
 
@@ -224,7 +223,9 @@ and its directly nested player-facing fiction and interpretation boundaries in p
 
 Do not route execution back to `08`, restore tutorial scenes, recreate tutorial locks/events, replace `17`, replace `10`, replace `06` / `07`, or otherwise change the underlying game.
 
-GUIDED MODE changes presentation order. It does not remove the underlying world, Hazard Event, Encounter, injury, consequence, crew, or continuity machinery that remains valid under their existing owners.
+GUIDED MODE uses a different hazard-trigger classification from STANDARD MODE. Meaningful engagement with an established boundary does not by itself invoke the STANDARD mandatory established-boundary Hazard Event. Apply the evidence-before-conclusion law first, then consult ordinary `10` Hazard Event procedure when that guided resolution independently supports physical danger.
+
+GUIDED MODE does not remove the underlying world, ordinary Hazard Event, Encounter, injury, consequence, crew, or continuity machinery that remains valid under their existing owners. Once a Hazard Event exists, `10` still owns exposure, injury, persistence, and hazard consequence resolution.
 
 A narrower authored event, true Dotted Line, exact System procedure, or other specific owner may still impose its own presentation.
 
@@ -383,11 +384,11 @@ While `tutorial.complete=true`, the selected Main Game presentation policy remai
 
 This file does not resolve those freeplay turns.
 
-STANDARD MODE means the receiving freeplay owner uses this file's world-first / hazard-first presentation law without replacing its normal orchestration pipeline.
+STANDARD MODE means the receiving freeplay owner uses this file's world-first / established-boundary-hazard-first law without replacing its normal orchestration pipeline.
 
-During STANDARD MODE freeplay, once the routed action meaningfully crosses or engages an established boundary, the receiving freeplay owner must consult `10` for the Hazard check before applying the action's other supported consequences.
+During STANDARD MODE freeplay, once the routed action meaningfully crosses or engages an established boundary, the receiving freeplay owner must invoke `10`'s STANDARD MODE Established-Boundary Hazard Event before applying the action's other supported consequences.
 
-GUIDED MODE means the receiving freeplay owner uses the bounded tutorial evidence-before-conclusion presentation law without routing execution back to `08`.
+GUIDED MODE means the receiving freeplay owner uses the bounded tutorial evidence-before-conclusion presentation law without routing execution back to `08`. Boundary engagement alone does not invoke the STANDARD mandatory boundary classifier; ordinary `10` hazard law still applies when the guided resolution independently supports physical danger.
 
 `17_FREEPLAY_ENGINE.md` requires one bounded post-tutorial presentation-policy hook to consume this policy while it owns Main Game freeplay.
 
@@ -458,15 +459,3 @@ The Main Game hub has no terminal completion state.
 Leaving the Main Chamber transfers execution.
 
 Returning home restores this owner.
-
-### Implementation review points
-
-Before deployment, explicitly lock or verify:
-
-- exact player-facing confirmation text for switching modes;
-- the compact `instructions.md` phase-routing replacement that catches completed-tutorial stale `08` / `09` home ownership without intercepting valid `11` / `17` execution;
-- whether `10_ENCOUNTERS_HAZARDS_SURVIVAL.md` already expresses every required established-boundary Hazard check cleanly or needs only bounded wiring rather than new hazard concepts;
-- whether `Places that matter to us` needs additional bounded wiring after direct playtest;
-- and the existing partial Route B consumer work required in `17` before the three-door Main Game acceptance test is complete.
-
-Do not solve polish-only ownership normalization here unless it blocks Main Game execution.

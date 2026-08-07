@@ -2,7 +2,7 @@
 
 ## 05-000 — Ownership
 
-This file owns continuation artifact serialization:
+This file owns continuation serialization:
 
 - the ordinary reviewed human-readable Chronicle Card;
 - the ordinary reviewed structured Context Packet;
@@ -11,6 +11,7 @@ This file owns continuation artifact serialization:
 - draft validation;
 - accepted packet authority;
 - restoration boundaries;
+- the bounded live Route B resumable-continuation capture defined in `05-005A`;
 - and the narrow best-effort tutorial-completion handoff defined in `05-031A`.
 
 The ordinary reviewed save path records exact accepted runtime state. It does not create missing runtime values, perform commands, resolve fiction, authorize personification, decide responsibility, execute rollback, or invent Island state.
@@ -457,27 +458,38 @@ The block may include:
 - the current home anchor;
 - the Chronicle's established status and fixed placement;
 - established physical entrances and whether they have been crossed or explored;
-- established Portal Room availability and awake state when a later Main Chamber owner has created them;
+- established Portal Room Main Chamber-side availability from `09`;
+- established Portal Room awake state after valid entry under `11`;
 - Mothership consequences that remain active;
 - known services when needed for continuation;
 - and saved rooms.
 
 Do not serialize temporary architecture, an open hologram, a transient need-shaped room, or an unaccepted possibility as permanent Mothership geography.
 
-After a valid future owner establishes the Portal Room, preserve:
+Once `09_MOTHERSHIP_FREEPLAY_HOME.md` establishes the Main Chamber-side Portal Room threshold as available, preserve:
 
 ```yaml
 mothership:
   portal_room:
-    available: <true | false>
-    awake: <true | false>
+    available: true
 ```
 
-These values record established Mothership state. They do not create, reveal, unlock, or attach the Portal Room to the Main Chamber.
+Do not invent `awake=false` merely because the entrance exists. Omit `awake` until `11_ISLANDS_AND_ADVENTURE_SURFACES.md` has established the Portal Room awake through valid physical entry.
+
+Once `11` establishes that state, preserve:
+
+```yaml
+mothership:
+  portal_room:
+    available: true
+    awake: true
+```
+
+These values record established Mothership state. They do not create, reveal, unlock, attach, enter, or wake the Portal Room.
 
 When `phase.owner=11_ISLANDS_AND_ADVENTURE_SURFACES`, both values must be `true` and the living scene must place the active crew inside the Portal Room.
 
-Before any valid owner has established Portal Room state, omit `mothership.portal_room`. Do not initialize either value by analogy from legacy Portal Room doctrine.
+Before `09` has established Main Chamber-side Portal Room availability, omit `mothership.portal_room`. Do not initialize either value by analogy from legacy Portal Room doctrine.
 
 ## 05-038 — Mothership Console State
 
@@ -529,7 +541,7 @@ An empty saved-room list is valid. Do not invent a room to avoid an empty list.
 
 ## 05-005 — Portal Room and Route B State
 
-File `11_ISLANDS_AND_ADVENTURE_SURFACES.md` owns Portal Room execution, Route B intake, normalized Route B state, and resumable-adventure selection.
+File `11_ISLANDS_AND_ADVENTURE_SURFACES.md` owns Portal Room execution, Route B intake, normalized Route B state, and resumable-adventure selection. `01_SPECIAL_ACTIONS.md` owns the return command, and this file owns the bounded resumable-continuation capture invoked by that command.
 
 Include the top-level `route_b` block only when at least one of these exists:
 
@@ -627,6 +639,38 @@ A Route A journey or finalized Route A snapshot never appears in this list.
 
 When a resumable adventure becomes active, restore it as `route_b.active_adventure` and remove that same record from `resumable_adventures` while active. Do not keep duplicate live copies.
 
+## 05-005A — Route B Runtime Continuation Capture
+
+This is a bounded live-state serialization procedure invoked only by `01-008 — RETURN TO THE MOTHERSHIP` while an active Route B adventure is leaving Island play.
+
+It is not ordinary `CREATE CC` / `SAVE GAME` execution. It does not create a Chronicle Card or Context Packet, enter The Vault, open a review transaction, advance fiction, resolve an endpoint, or rerun intake.
+
+Invoke it only when all are true:
+
+```text
+phase.owner = 17_FREEPLAY_ENGINE
+phase.route = route_b_freeplay
+route_b.active_adventure exists
+```
+
+Read only accepted current state.
+
+If the active adventure is unfinished:
+
+1. copy its exact `adventure_id`, setting, endpoint, setting familiarity, accepted boundaries, authored-step state, and `current_step_id`;
+2. preserve any existing accepted `display_name`; otherwise derive a concise navigation label only from the accepted setting and endpoint without inventing fiction;
+3. capture the authoritative top-level living scene as `continuation.scene_id`, `scene_summary`, `location`, and `immediate_position`;
+4. preserve the exact current step id and unresolved threads required to resume the same playable position;
+5. upsert one record with that `adventure_id` under `route_b.resumable_adventures`; replace an older resumable record for the same adventure rather than duplicating it;
+6. preserve every other resumable adventure unchanged;
+7. remove `route_b.active_adventure` only after the new continuation record is complete.
+
+If the active adventure is completed, failed-and-closed, abandoned-and-closed, or otherwise finalized, do not create a resumable entry. Remove the live `route_b.active_adventure` as part of this bounded capture/release boundary before return continues.
+
+Do not mutate Route A state, `presentation.mode`, combat state, active-crew membership, accepted relationships, carried consequences, or Mothership truth here.
+
+This procedure captures the continuation point. `17_FREEPLAY_ENGINE.md` may then release its transient living-route state, and `09_MOTHERSHIP_FREEPLAY_HOME.md` owns the actual return destination and valid home execution owner.
+
 ### Phase and neutral Route A state
 
 Use:
@@ -687,9 +731,9 @@ established Mothership and Portal Room state
 
 `phase.owner=11_ISLANDS_AND_ADVENTURE_SURFACES` resumes the Portal Room or pending intake under `11`.
 
-`phase.owner=17_FREEPLAY_ENGINE` with `phase.route=route_b_freeplay` requires `route_b.active_adventure` and transfers reconstruction to the Route B procedure later made compatible in `17`.
+`phase.owner=17_FREEPLAY_ENGINE` with `phase.route=route_b_freeplay` requires `route_b.active_adventure` and transfers reconstruction to the Route B procedure in `17`.
 
-This schema defines the producer contract now. It does not claim that the current `17_FREEPLAY_ENGINE.md` is already fully compatible with every Route B field.
+This schema is the canonical Route B continuation contract consumed by `11` and `17`.
 
 ## 05-006 — Combat Setting
 
@@ -835,7 +879,7 @@ Their exact nested fields are defined in `05-005`. Do not flatten them into gene
 
 The two console keys become mandatory only after the consoles exist.
 
-The two Portal Room keys become mandatory only after a valid future owner establishes Portal Room state. When one is present, both must be present.
+`mothership.portal_room.available` becomes mandatory once `09` establishes the Main Chamber-side threshold as available. `mothership.portal_room.awake` remains absent until `11` establishes it through valid entry; when `awake` is present it must be `true` and `available` must also be `true`.
 
 Do not depend on fuzzy alias matching during load.
 
@@ -1194,8 +1238,8 @@ Before the ordinary reviewed Chronicle Card acceptance event may begin, verify:
 - the Route A block matches the living phase and scene;
 - active Route A freeplay preserves its exact endpoint, difficulty, conditional difficulty-fallback flag, current route position, final destination, ordered remaining queue, and compact endpoint-relevant conduct and consequences;
 - Portal Room play and Route B state leave the Route A block neutral and omit `route_a.journey.difficulty_fallback`;
-- `mothership.portal_room.available` and `mothership.portal_room.awake` are both present or both absent, and neither is invented before a valid owner establishes the room;
-- `phase.owner=11_ISLANDS_AND_ADVENTURE_SURFACES` uses only `portal_room` or `route_b_intake`, places the active crew in the Portal Room, and requires both Portal Room values to be true;
+- `mothership.portal_room` is absent before `09` establishes Main Chamber-side availability; once available, `available=true`; `awake` may remain absent until valid entry under `11`, and when present it is `true`;
+- `phase.owner=11_ISLANDS_AND_ADVENTURE_SURFACES` uses only `portal_room` or `route_b_intake`, places the active crew in the Portal Room, and requires `mothership.portal_room.available=true` and `mothership.portal_room.awake=true`;
 - `phase.route=route_b_intake` has one `route_b.intake` object and no active Route B adventure;
 - a pending Route B intake preserves only supplied answers, uses `null` for unanswered values, and does not create Island history;
 - `phase.route=route_b_freeplay` uses `phase.owner=17_FREEPLAY_ENGINE` and has exactly one `route_b.active_adventure`;

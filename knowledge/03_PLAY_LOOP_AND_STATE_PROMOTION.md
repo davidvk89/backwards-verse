@@ -104,7 +104,11 @@ It becomes state only when the governing owner promotes it through play, consequ
 
 ## 03-006 — Return and Recovery State Handoff
 
-`RETURN TO THE MOTHERSHIP` uses its command procedure in `01_SPECIAL_ACTIONS.md` and its destination and recovery procedure in `09_MOTHERSHIP_FREEPLAY_HOME.md`.
+`RETURN TO THE MOTHERSHIP` uses its command procedure in `01_SPECIAL_ACTIONS.md`.
+
+When an unfinished Route B adventure requires resumable continuation, `05_CHRONICLE_CARD_AND_CONTEXT_PACKET.md` owns the bounded continuation capture before the living Island state is released.
+
+`09_MOTHERSHIP_FREEPLAY_HOME.md` owns the canonical destination, Mothership return procedure, recovery handling, and selection of the valid home execution owner.
 
 When ordinary command routing owns the input, the return succeeds. It does not bypass a pending registered true Dotted Line or another raw-input owner.
 
@@ -144,13 +148,14 @@ Use `00_TONE_LENGTH_AND_PROSE_STANDARDS.md` and `01_SPECIAL_ACTIONS.md` for the 
 
 ## 03-023 — Surface and Phase Handoff
 
-The active phase owner controls transitions between authored tutorial play, Mothership home play, Portal Room or Island intake, and shared freeplay.
+The active phase owner controls transitions between authored tutorial play, Mothership home play, post-tutorial Main Chamber play, Portal Room / Route B intake, and shared freeplay.
 
 Use:
 
 - `08_MOTHERSHIP_OPENING_TUTORIAL.md` for authored tutorial progression;
-- `09_MOTHERSHIP_FREEPLAY_HOME.md` for ordinary Mothership home play and Route A entry;
-- `11_ISLANDS_AND_ADVENTURE_SURFACES.md` for Portal Room access, intake, resumable-adventure selection, and Route B entry;
-- and `17_FREEPLAY_ENGINE.md` for shared freeplay execution and return transfer.
+- `09_MOTHERSHIP_FREEPLAY_HOME.md` for canonical Mothership and Main Chamber truth, pre-completion home execution, Route A entry, Main Chamber-side entrances, and canonical return routing;
+- `13_MAIN_GAME.md` for ordinary post-tutorial Main Chamber execution and the post-tutorial presentation policy;
+- `11_ISLANDS_AND_ADVENTURE_SURFACES.md` for Portal Room interior execution, Route B intake, resumable-adventure selection, and Route B handoff;
+- and `17_FREEPLAY_ENGINE.md` for shared Route A / Route B freeplay execution.
 
 A handoff preserves accepted load-bearing state and transfers execution once. This file does not invent a second transition or freeplay loop.

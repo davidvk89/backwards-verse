@@ -246,7 +246,7 @@ Do not soft-reset the active crew, relationships, injuries, objects, or conseque
 
 Route A must not begin merely because the active crew approaches, inspects, discusses, tests, or remains near `Enter the Backwards-Verse`. The active crew must meaningfully cross the physical threshold before Route A hands execution here.
 
-Route B must not begin before its valid Portal Room and adventure-intake procedure has established enough setting shape for entry.
+Route B begins only when `phase.owner=17_FREEPLAY_ENGINE`, `phase.route=route_b_freeplay`, and `route_b.active_adventure` exists. A fresh handoff constructs the first Island scene from the accepted Portal Room departure; a resumed handoff reconstructs the accepted paused Island continuation and does not generate a new first scene.
 
 ## 17-005 — Journey Endpoint
 
@@ -803,10 +803,10 @@ For every ordinary freeplay `player.action`:
 3. Read the active turn, scene, endpoint, ordered route queue, unresolved threads, and consequences.
 4. Consult `07_ACTIVE_CREW.md` for the exact current `active.crew`, participation state, embodied roles, and carried crew conditions.
 5. Consult and apply `06_ROLE_ROUTING_AND_CARRIERS.md` exactly once to route `player.action` through the valid active crew and produce the actor or actors, role expression or expressions, intention, and attempt.
-6. When `tutorial.complete=true`, apply the post-tutorial presentation-policy hook under `17-011B` before world-side resolution.
-7. Resolve the routed crew attempt from what is physically and socially present under the active presentation policy. World-side people retain their own agency, and mechanisms respond only after actor action.
-8. Consult and apply `10_ENCOUNTERS_HAZARDS_SURVIVAL.md` in the order required by the active presentation policy.
-9. Preserve the result and consequences.
+6. When `tutorial.complete=true`, apply the post-tutorial presentation-policy hook under `17-011B` before world-side consequence resolution.
+7. From what is physically and socially present, classify the world-side response under the active presentation policy before finalizing the action's consequences. World-side people retain their own agency, and mechanisms respond only after actor action.
+8. Consult and apply `10_ENCOUNTERS_HAZARDS_SURVIVAL.md` at the exact point required by that classification: STANDARD MODE established-boundary engagement invokes its mandatory boundary Hazard Event before the action's remaining consequences; GUIDED MODE does not borrow that special trigger and uses ordinary `10` hazard law only when its evidence-first resolution independently supports physical danger.
+9. Complete the remaining supported world-side resolution, then preserve the result and consequences.
 10. Promote the turn state and update or transition the scene.
 11. If a new scene is constructed, execute the separate scene-construction consultation in `17-013`; do not route or resolve `player.action` a second time.
 12. Consult `12_GUIDANCE_SIGNALS_AND_BRANCH_STATES.md` exactly once.
@@ -848,11 +848,11 @@ When `tutorial.complete=true`, consult `13_MAIN_GAME.md` once before world-side 
 
 Valid values are `STANDARD MODE` and `GUIDED MODE`. If no valid value is present, use the canonical `STANDARD MODE` default defined by `13` and `05`.
 
-When `presentation.mode=STANDARD MODE`, apply the Main Game-wide presentation law in `13`, including its established-boundary engagement and Hazard-check-first order, while preserving this file's ordinary orchestration and all specialist authority.
+When `presentation.mode=STANDARD MODE`, apply the STANDARD MODE presentation law in `13`. If the routed action meaningfully engages an established boundary, invoke `10`'s STANDARD MODE Established-Boundary Hazard Event before the action's remaining supported consequences.
 
-When `presentation.mode=GUIDED MODE`, apply the bounded evidence-first presentation policy defined by `13`. Do not transfer execution to `08`, restore tutorial state, or replace the ordinary freeplay loop.
+When `presentation.mode=GUIDED MODE`, apply the bounded evidence-first presentation and hazard-trigger classification defined by `13`. Boundary engagement alone does not invoke the STANDARD mandatory boundary event. Consult ordinary `10` hazard law when the guided resolution independently supports physical danger. Do not transfer execution to `08`, restore tutorial state, or replace the ordinary freeplay loop.
 
-This hook changes presentation and consequence ordering only where `13` explicitly requires it. It does not change active-crew routing, world truth, difficulty, Encounter law, Hazard Event law, injury law, FMS classification, route state, or ownership.
+This hook changes presentation, consequence ordering, and the mode-specific hazard-trigger classification only where `13` explicitly requires it. It does not change active-crew routing, accepted world truth, difficulty, Combat Encounter availability, Hazard Event exposure/injury/persistence law once an event exists, FMS classification, route state, or ownership.
 
 When `tutorial.complete=false`, do not apply this post-tutorial selector hook.
 
@@ -1576,7 +1576,7 @@ This file supplies the continuity method. The separate `Places that matter to us
 
 ### Main Chamber home-state normalization
 
-Whenever this engine validly transfers ordinary play into the Main Chamber, establish Main Chamber home play by default:
+Whenever this engine validly releases a route for return to the Main Chamber, establish only the route-local neutral home shape:
 
 ```text
 current_scene = Main Chamber
@@ -1585,11 +1585,11 @@ journey.endpoint = null
 journey.difficulty = null
 remove journey.difficulty_fallback
 next_scene = []
-phase.owner = 09_MOTHERSHIP_FREEPLAY_HOME
-phase.route = mothership_home
 ```
 
-This is a satisfied, pressureless home state. Do not preserve or regenerate an active Route A objective, difficulty, queue, movement requirement, or destination judgement inside Main Chamber play. Preserve accepted history, carried consequences, relationships, objects, injuries, and saved places through their ordinary owners.
+This is a satisfied, pressureless home shape. Do not assign the post-return home execution owner here. After route-local cleanup, invoke the canonical return procedure in `09-033`; `09_MOTHERSHIP_FREEPLAY_HOME.md` selects `09` while the tutorial is incomplete or `13_MAIN_GAME` after tutorial completion.
+
+Do not preserve or regenerate an active Route A objective, difficulty, queue, movement requirement, or destination judgement inside Main Chamber play. Preserve accepted history, carried consequences, relationships, objects, injuries, and saved places through their ordinary owners.
 
 `RETURN TO THE MOTHERSHIP` remains available throughout freeplay.
 
@@ -1622,7 +1622,7 @@ Release temporary Route A state:
 - unsaved room state;
 - and other temporary state belonging only to the released Route A journey.
 
-Then establish the normalized Mothership home state:
+Then establish the normalized route-local Mothership home shape:
 
 ```text
 current_scene = Main Chamber
@@ -1631,9 +1631,9 @@ journey.endpoint = null
 journey.difficulty = null
 remove journey.difficulty_fallback
 next_scene = []
-phase.owner = 09_MOTHERSHIP_FREEPLAY_HOME
-phase.route = mothership_home
 ```
+
+Invoke `09-033 — Return from shared freeplay` to establish the actual Mothership return state and valid home execution owner.
 
 This is a satisfied destination state, not a new objective route.
 
@@ -1664,9 +1664,18 @@ A finalized Chronicle Card or Context Packet created before release remains elig
 
 ### Route B return
 
-For Route B, preserve unfinished Island or journey state only where the Island owner authorizes resumption. Do not apply the Route A release reset to resumable Island state.
+Route B resumable-continuation capture is not owned by this engine. `01-008 — RETURN TO THE MOTHERSHIP` invokes `05-005A` before the living Island state is released.
 
-After Route B returns, set `phase.owner=09_MOTHERSHIP_FREEPLAY_HOME` and `phase.route=mothership_home`, then transfer ordinary home execution to the Mothership owner.
+After `05` has removed `route_b.active_adventure` by either capturing the unfinished adventure or releasing a finalized one without a resumable record:
+
+- do not create, rewrite, or duplicate `route_b.resumable_adventures` here;
+- preserve the resumable records produced by `05`;
+- clear only transient `17` turn, generated-scene, provisional queue, Encounter, Hazard Event, and other living-route state no longer needed after departure;
+- do not apply the Route A pressure reset by analogy;
+- preserve accepted carried injuries, objects, relationships, discoveries, history, consequences, and other state through their ordinary owners;
+- then invoke `09-033 — Return from shared freeplay` for the actual Mothership return and valid home execution owner.
+
+Do not release the active Route B living scene before `05-005A` has had the opportunity to capture its continuation point.
 
 This file does not execute `Places that matter to us`.
 
@@ -1758,7 +1767,7 @@ ordinary player initiative
 
 The closing contract above applies when ordinary freeplay remains active.
 
-A successful `RETURN TO THE MOTHERSHIP` uses the satisfied Main Chamber home-state procedure in `17-022` instead of preserving the released Route A rolling state.
+A successful `RETURN TO THE MOTHERSHIP` uses the route-local release procedure in `17-022`, then the canonical Mothership return procedure in `09-033`, instead of preserving released rolling route state.
 
 ## 17-024 — Compact Runtime Loop
 
@@ -1771,27 +1780,29 @@ Route A:
   and SAVE ROOM places
 → release temporary turn, prior-scene, endpoint, difficulty, difficulty-fallback, route, encounter,
   hazard, unresolved-thread, generated-person, and unsaved-room state
-→ establish:
+→ establish route-local neutral home shape:
     current_scene = Main Chamber
     final_destination = Main Chamber
     journey.endpoint = null
     journey.difficulty = null
     next_scene = []
-    phase.owner = 09_MOTHERSHIP_FREEPLAY_HOME
-    phase.route = mothership_home
 → no route pressure, movement requirement, or destination judgement remains
 → direct 12 to reset funk.pressure and metal.pressure exactly once
 → preserve points.amount
 → retain restrained Mothership FMS prose under 09 and 12
 → do not register RETURN TO ADVENTURE continuation
-→ transfer execution to 09
+→ invoke 09-033 for actual return and home-owner selection
 → stop
 
 Route B:
-→ return the full active crew
-→ preserve resumable Island state only where its owner authorizes it
-→ do not apply the Route A pressure reset to resumable Island state
-→ transfer execution to 09
+→ 01 owns the protected return command
+→ before releasing the Island scene, invoke 05-005A
+→ unfinished adventure: 05 upserts its exact resumable continuation and removes active_adventure after capture
+→ finalized adventure: 05 removes active_adventure without creating a resumable continuation
+→ release only transient 17 living-route state
+→ preserve 05's resumable records and carried accepted state
+→ do not apply the Route A pressure reset by analogy
+→ invoke 09-033 for actual return and home-owner selection
 → stop
 
 VALID ROUTE A HANDOFF

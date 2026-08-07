@@ -242,6 +242,20 @@ Do not require the active crew to backtrack through earlier rooms, recover the o
 
 Earlier rooms remain accepted history and may leave carried consequences, memories, relationships, saved-room identity, or unresolved threads. They are not automatically available as a stable physical route home.
 
+### Return from an active Route B adventure
+
+When `RETURN TO THE MOTHERSHIP` is invoked while `phase.owner=17_FREEPLAY_ENGINE`, `phase.route=route_b_freeplay`, and `route_b.active_adventure` exists, this command owns the exit request.
+
+Before the living Island state is released, invoke `05-005A — Route B Runtime Continuation Capture`.
+
+If the active adventure is unfinished, `05` records its exact accepted continuation under `route_b.resumable_adventures` and removes `route_b.active_adventure` only after that continuation has been captured successfully.
+
+If the adventure is already completed, failed-and-closed, abandoned-and-closed, or otherwise finalized, do not create a resumable entry.
+
+After the Route B continuation boundary has been handled, let `17_FREEPLAY_ENGINE.md` release only its transient living-route state, then use the canonical Mothership return procedure in `09_MOTHERSHIP_FREEPLAY_HOME.md`.
+
+This bounded continuation capture does not create a Chronicle Card or Context Packet, enter The Vault, open a review transaction, rerun intake, reinterpret the endpoint, or turn return into a save command.
+
 A pending true Dotted Line retains its responsibility boundary until resolved; the return command does not bypass it.
 
 ---
@@ -614,15 +628,20 @@ Changing text length does not count as an in-fiction action and does not advance
 
 Numbered scene options are invitations, not protected commands or menu boundaries.
 
-When four options are shown:
+When four ordinary options are shown, 1–3 present grounded actions available from the current scene.
 
-1–3 select the matching currently displayed grounded attempt.
+During tutorial play, unless a narrower authored scene or event requires another exact option set, use the default order:
 
-An attempt may name one current active-crew member, several current active-crew members, or `The active crew`.
+1. Oz
+2. Phil
+3. Hooman
+4. Write your own action.
 
-Ground each attempt in the current scene, active-crew state from `07_ACTIVE_CREW.md`, and role eligibility and routing from `06_ROLE_ROUTING_AND_CARRIERS.md`.
+After tutorial completion, do not reserve option numbers for specific active-crew members. Ground options in the current scene, exact `active.crew` state from `07_ACTIVE_CREW.md`, and role eligibility and routing from `06_ROLE_ROUTING_AND_CARRIERS.md`.
 
-Do not reserve option numbers for Oz, the Hooman, or Phil.
+An option may name one current active-crew member, several current active-crew members, or `The active crew`.
+
+Render options as direct actions. Do not expose internal `ACT`, `attempt`, routing, or resolution language. Direct wording does not guarantee success.
 
 4 means the player will write another action.
 

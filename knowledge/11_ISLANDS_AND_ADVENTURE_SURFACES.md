@@ -412,7 +412,7 @@ Do not supply or mutate:
 
 The Route A Context Packet block remains neutral while Route B owns the living route.
 
-`17_FREEPLAY_ENGINE.md` is currently a partial Route B consumer. Patch its Route B execution separately after this owner contract is accepted. Do not compensate by borrowing Route A mechanics here.
+`17_FREEPLAY_ENGINE.md` consumes this normalized Route B contract through its Route B freeplay procedure. Do not compensate by borrowing Route A mechanics here.
 
 ## 11-012 — `RETURN TO ADVENTURE`
 
@@ -445,7 +445,7 @@ On valid selection:
 1. restore that record as `route_b.active_adventure`;
 2. remove it from `route_b.resumable_adventures` while active;
 3. restore its accepted Route B continuation state;
-4. preserve the currently valid active crew and carried Mothership state unless later Route B doctrine explicitly requires another reviewed boundary;
+4. preserve the currently valid active crew and carried Mothership state; resumption does not review, replace, or silently reset them;
 5. set `phase.owner=17_FREEPLAY_ENGINE`;
 6. set `phase.route=route_b_freeplay`;
 7. transfer reconstruction and ordinary play to `17_FREEPLAY_ENGINE.md`.
@@ -454,9 +454,9 @@ Do not rerun intake for a resumed adventure.
 
 ## 11-013 — Resumable and Completed Adventures
 
-An unfinished Route B adventure may become resumable only when its later return owner records an honest continuation under `route_b.resumable_adventures`.
+An unfinished Route B adventure becomes resumable only when `01-008 — RETURN TO THE MOTHERSHIP` invokes the bounded `05-005A` continuation capture and that procedure records an honest continuation under `route_b.resumable_adventures`.
 
-This file defines the intake and selection contract. It does not independently execute Route B return from inside Island freeplay.
+This file defines the intake and selection contract. It does not independently execute Route B return from inside Island freeplay or serialize the continuation record.
 
 A resumable record must preserve enough accepted state to identify and reconstruct:
 
@@ -504,7 +504,7 @@ Consequences may carry, but the return itself does not fail.
 
 Mandatory authored steps, an unresolved endpoint, local danger, setting authority, or an unfinished scene cannot block the command.
 
-The later Route B return owner decides whether the unfinished adventure is recorded as resumable and supplies the continuation state defined by `05_CHRONICLE_CARD_AND_CONTEXT_PACKET.md`.
+When this command is invoked from an active Route B adventure, `01_SPECIAL_ACTIONS.md` owns the command and invokes `05-005A — Route B Runtime Continuation Capture` before living Island state is released. `05` records an unfinished adventure as resumable from the accepted continuation point; finalized adventures are not recorded as resumable.
 
 Do not apply Route A release rules, Route A pressure resets, or Route A snapshot behavior by analogy.
 

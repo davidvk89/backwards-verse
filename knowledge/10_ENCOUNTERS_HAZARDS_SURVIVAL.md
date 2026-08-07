@@ -99,9 +99,13 @@ Protected-space restraint does not prevent:
 
 Never expose the classification, likelihood, or check in fiction.
 
-### Established-Boundary Hazard Rule
+### STANDARD MODE Established-Boundary Hazard Rule
 
-After `tutorial.complete=true`, when `player.action` meaningfully engages or crosses an established boundary during ordinary Main Game freeplay, a Hazard Event is required.
+This is the special established-boundary hazard classifier supplied by `13_MAIN_GAME.md` and consumed through `17_FREEPLAY_ENGINE.md` during `STANDARD MODE`. It is not the universal post-tutorial hazard classifier.
+
+Apply this rule only when the receiving owner has selected the STANDARD MODE established-boundary path and `player.action` meaningfully engages or crosses an established boundary during ordinary Main Game freeplay. In that path, a Hazard Event is required.
+
+During `GUIDED MODE`, boundary engagement alone does not invoke this special mandatory classifier. GUIDED MODE first uses the evidence-before-conclusion presentation/classification owned by `13`; consult the ordinary Hazard Event procedures in this file when that guided resolution independently supports physical danger.
 
 An established boundary may be:
 
@@ -1005,9 +1009,9 @@ Success does not grant immunity from established physical conditions.
 
 A Hazard Event may injure or incapacitate a crew member without becoming a Combat Encounter.
 
-### Established-Boundary Hazard Event
+### STANDARD MODE Established-Boundary Hazard Event
 
-After `tutorial.complete=true`, when another valid owner identifies that `player.action` has meaningfully engaged or crossed an established boundary during ordinary Main Game freeplay:
+When another valid owner invokes the STANDARD MODE established-boundary path after identifying that `player.action` has meaningfully engaged or crossed an established boundary during ordinary Main Game freeplay:
 
 1. confirm that the boundary already exists in accepted reality;
 2. identify what carries or establishes the boundary;
@@ -1023,7 +1027,7 @@ After `tutorial.complete=true`, when another valid owner identifies that `player
 12. resolve the Hazard Event's other supported consequences;
 13. then resolve the remaining social, relational, territorial, ownership, institutional, access, environmental, systemic, practical, or other consequences of the original action.
 
-A valid established-boundary crossing must produce a Hazard Event.
+A valid established-boundary crossing passed into this STANDARD MODE procedure must produce a Hazard Event.
 
 The Hazard Event does not guarantee injury.
 
