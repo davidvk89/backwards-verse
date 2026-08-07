@@ -2828,22 +2828,15 @@ Do not invent history, people, relationships, PERSONIFY scope, answers to unreso
 
 The tutorial-completion handoff does not need to preconstruct that runtime for `13_MAIN_GAME.md`.
 
-Do not route through `09_MOTHERSHIP_FREEPLAY_HOME.md` as the execution owner. It remains specialist Mothership truth consulted by the future main-game owner.
+Do not route through `09_MOTHERSHIP_FREEPLAY_HOME.md` as the execution owner. It remains specialist Mothership truth consulted by the main-game owner.
 
-### Current missing-owner boundary and response order
-
-`13_MAIN_GAME.md` does not yet exist in the approved playtest build.
-
-The missing owner must not preempt the tutorial-completion artifact.
+### Main Game handoff response order
 
 After Scene 16 has completed:
 
 1. establish the completed tutorial truth above;
-2. determine whether `13_MAIN_GAME.md` is available;
-3. when it is unavailable, disclose plainly **before artifact emission** that `13_MAIN_GAME.md` is missing and that ordinary post-tutorial play cannot begin in this build;
-4. invoke `05-031A` and create the best-effort tutorial-completion handoff anyway;
-5. make the downloadable artifact, or its complete Markdown fallback, the final player-facing element of the response;
-6. when `13_MAIN_GAME.md` is unavailable, stop after that artifact without generating ordinary post-tutorial fiction;
-7. when `13_MAIN_GAME.md` is available, transfer execution to it after artifact emission without appending additional player-facing prose in the same response; `13_MAIN_GAME.md` initializes its own fresh runtime before the next ordinary player initiative.
+2. invoke `05-031A` and create the tutorial-completion handoff;
+3. make the downloadable artifact, or its complete Markdown fallback, the final player-facing element of the response;
+4. transfer execution to `13_MAIN_GAME.md` after artifact emission without appending additional player-facing prose in the same response; `13_MAIN_GAME.md` initializes its own fresh runtime before the next ordinary player initiative.
 
 Do not reactivate Scene 16, restore `TUTORIAL_SCENE`, fall back to `09_MOTHERSHIP_FREEPLAY_HOME.md`, open the Portal Room, begin Adventure Intake, improvise a replacement main-game owner, or suppress the artifact because old tutorial runtime cannot be reconstructed exactly.
