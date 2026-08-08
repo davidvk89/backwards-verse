@@ -2,11 +2,12 @@
 
 ## 11-000 — Ownership
 
-This file owns execution inside the Portal Room after another valid owner has established that the room is physically available and has routed the active crew into it.
+This file owns execution inside the Portal Room after a valid Main Chamber crossing has established the active crew as physically present inside it.
 
 It owns:
 
 - the Portal Room's stable physical identity and local behaviour;
+- the Portal Room's local awake state after valid entry;
 - `START ADVENTURE` intake;
 - `RETURN TO ADVENTURE` selection;
 - the exact V1 Route B intake questions;
@@ -17,9 +18,10 @@ It owns:
 
 This file does not own:
 
-- revealing, growing, unlocking, or attaching the Portal Room to the Main Chamber;
+- revealing, growing, unlocking, or attaching the Portal Room entrance to the Main Chamber;
+- Main Chamber-side availability of that entrance;
 - the authored tutorial;
-- future Main Chamber hub routing;
+- post-tutorial Main Chamber hub execution;
 - Route A entry, route shape, difficulty, queues, or resolution;
 - `Places that matter to us`;
 - ordinary Island freeplay after handoff;
@@ -27,9 +29,9 @@ This file does not own:
 - role routing, active-crew membership, FMS, Chronicle creation, or Context Packet acceptance;
 - or setting-specific lore beyond what the player supplies and play establishes.
 
-The future Main Chamber owner in `13_MAIN_GAME.md` will decide when the Portal Room exists as accessible Mothership geography and will route valid entry here.
+`09_MOTHERSHIP_FREEPLAY_HOME.md` owns the Portal Room entrance as Main Chamber geography and its Main Chamber-side availability. `13_MAIN_GAME.md` owns ordinary post-tutorial Main Chamber execution and consults `09` when the active crew approaches or crosses that entrance. This file owns from valid physical entry into the Portal Room onward.
 
-Until that owner exists and performs that wiring, this file does not make the Portal Room available during the tutorial or ordinary Main Chamber play.
+During the tutorial, `08_MOTHERSHIP_OPENING_TUTORIAL.md` may consult this file for the physical architecture required by authored third-entrance formation without making the Portal Room available or transferring execution here.
 
 ## 11-001 — Invocation Boundary
 
@@ -37,16 +39,18 @@ Execute this file only after the calling owner has established all of the follow
 
 ```text
 mothership.portal_room.available = true
-mothership.portal_room.awake = true
 active crew physically present in the Portal Room
 ```
 
-On valid ordinary entry, use:
+On valid ordinary entry, set:
 
 ```text
+mothership.portal_room.awake = true
 phase.owner = 11_ISLANDS_AND_ADVENTURE_SURFACES
 phase.route = portal_room
 ```
+
+Once established by valid entry, preserve `mothership.portal_room.awake=true` unless a narrower accepted rule explicitly changes it.
 
 A call to this file does not itself:
 
@@ -60,7 +64,7 @@ If the required room state or physical presence is absent, do not invent it. Ret
 
 ## 11-002 — The Portal Room
 
-The Portal Room is a permanent Mothership-grown chamber once its future Main Chamber owner establishes it.
+The Portal Room is a permanent Mothership-grown chamber beyond its established Main Chamber entrance. `09_MOTHERSHIP_FREEPLAY_HOME.md` owns the entrance side of that geography; this file owns the chamber itself after valid entry.
 
 Its stable physical anchors are:
 
@@ -109,7 +113,14 @@ RETURN TO ADVENTURE
 
 Protected commands retain their normal priority during room play, intake, and resumable-adventure selection.
 
-Leaving the Portal Room before a Route B handoff returns control to the valid Mothership owner. It does not begin an Island Adventure.
+Leaving the Portal Room before a Route B handoff returns the active crew through the established Main Chamber entrance, then sets:
+
+```text
+phase.owner = 13_MAIN_GAME
+phase.route = main_chamber_hub
+```
+
+and returns ordinary Main Chamber execution to `13_MAIN_GAME.md`. Consult `09_MOTHERSHIP_FREEPLAY_HOME.md` for the Main Chamber-side geography. It does not begin an Island Adventure.
 
 ## 11-004 — Island and Route B Meaning
 
@@ -401,7 +412,7 @@ Do not supply or mutate:
 
 The Route A Context Packet block remains neutral while Route B owns the living route.
 
-`17_FREEPLAY_ENGINE.md` is currently a partial Route B consumer. Patch its Route B execution separately after this owner contract is accepted. Do not compensate by borrowing Route A mechanics here.
+`17_FREEPLAY_ENGINE.md` consumes this normalized Route B contract through its Route B freeplay procedure. Do not compensate by borrowing Route A mechanics here.
 
 ## 11-012 — `RETURN TO ADVENTURE`
 
@@ -434,7 +445,7 @@ On valid selection:
 1. restore that record as `route_b.active_adventure`;
 2. remove it from `route_b.resumable_adventures` while active;
 3. restore its accepted Route B continuation state;
-4. preserve the currently valid active crew and carried Mothership state unless later Route B doctrine explicitly requires another reviewed boundary;
+4. preserve the currently valid active crew and carried Mothership state; resumption does not review, replace, or silently reset them;
 5. set `phase.owner=17_FREEPLAY_ENGINE`;
 6. set `phase.route=route_b_freeplay`;
 7. transfer reconstruction and ordinary play to `17_FREEPLAY_ENGINE.md`.
@@ -443,9 +454,9 @@ Do not rerun intake for a resumed adventure.
 
 ## 11-013 — Resumable and Completed Adventures
 
-An unfinished Route B adventure may become resumable only when its later return owner records an honest continuation under `route_b.resumable_adventures`.
+An unfinished Route B adventure becomes resumable only when `01-008 — RETURN TO THE MOTHERSHIP` invokes the bounded `05-005A` continuation capture and that procedure records an honest continuation under `route_b.resumable_adventures`.
 
-This file defines the intake and selection contract. It does not independently execute Route B return from inside Island freeplay.
+This file defines the intake and selection contract. It does not independently execute Route B return from inside Island freeplay or serialize the continuation record.
 
 A resumable record must preserve enough accepted state to identify and reconstruct:
 
@@ -493,7 +504,7 @@ Consequences may carry, but the return itself does not fail.
 
 Mandatory authored steps, an unresolved endpoint, local danger, setting authority, or an unfinished scene cannot block the command.
 
-The later Route B return owner decides whether the unfinished adventure is recorded as resumable and supplies the continuation state defined by `05_CHRONICLE_CARD_AND_CONTEXT_PACKET.md`.
+When this command is invoked from an active Route B adventure, `01_SPECIAL_ACTIONS.md` owns the command and invokes `05-005A — Route B Runtime Continuation Capture` before living Island state is released. `05` records an unfinished adventure as resumable from the accepted continuation point; finalized adventures are not recorded as resumable.
 
 Do not apply Route A release rules, Route A pressure resets, or Route A snapshot behavior by analogy.
 
@@ -520,6 +531,7 @@ Do not:
 
 ```text
 VALID PORTAL ROOM ENTRY
+→ mothership.portal_room.awake = true
 → phase.owner = 11_ISLANDS_AND_ADVENTURE_SURFACES
 → phase.route = portal_room
 → describe the stable physical room

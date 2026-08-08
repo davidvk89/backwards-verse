@@ -2,21 +2,28 @@
 
 ## 09-000 — Ownership
 
-This file owns ordinary Mothership home play whenever no authored tutorial scene is active and `phase.owner=09_MOTHERSHIP_FREEPLAY_HOME`.
+This file is the canonical specialist authority for Mothership and Main Chamber truth across tutorial and Main Game.
+
+It owns ordinary Mothership home execution whenever no authored tutorial scene is active and `phase.owner=09_MOTHERSHIP_FREEPLAY_HOME`.
+
+After `tutorial.complete=true`, `13_MAIN_GAME.md` owns ordinary Main Chamber execution and consults this file for canonical Mothership state, geography, entrances, services, protection, return, rest, and route surfaces.
 
 It owns:
 
 - the Main Chamber as stable home anchor;
 - known and temporary Mothership spaces;
 - Mothership protection, consequences, return, rest, and recovery;
-- the physical Main Chamber entrances;
+- the physical Main Chamber entrances and their Main Chamber-side threshold truth;
 - Mothership entrance consoles;
 - Route A entry through `Enter the Backwards-Verse`;
-- receiving the active crew when shared freeplay returns them home;
+- saved-place reconstruction and Mothership-service access through `Places that matter to us`;
+- the canonical return-to-Mothership procedure and selection of the valid home execution owner;
 - and Mothership home play between Arc 1 and Arc 2 while `tutorial.complete=false`.
 
 This file does not own:
 
+- permanent post-tutorial Main Chamber execution;
+- the Portal Room interior or its local behaviour;
 - the shared freeplay engine;
 - rolling freeplay turn or scene state;
 - journey endpoints;
@@ -24,6 +31,8 @@ This file does not own:
 - or continued execution after a route handoff.
 
 Route A supplies native Backwards-Verse thematic input and transfers execution to `17_FREEPLAY_ENGINE.md`.
+
+The Main Chamber entrance into the Portal Room is Mothership geography owned here; `11_ISLANDS_AND_ADVENTURE_SURFACES.md` owns the Portal Room itself and everything beyond that threshold.
 
 ## 09-001 — Mothership and Main Chamber identity
 
@@ -81,7 +90,19 @@ The Mothership is home, not a hospital spreadsheet. Recovery does not automatica
 
 Arc 1 hands ordinary initiative to the Mothership while the tutorial remains active until Arc 2 completes. The Mothership remains an ongoing playable home, anchor, recovery, exploration, and adventure surface both between arcs and afterward.
 
-After opening recovery, Enter the Backwards-Verse and Places that matter to us are the exact two Mothership-grown entrances.
+After opening recovery and before `08-014`, `Enter the Backwards-Verse` and `Places that matter to us` are the two established Mothership-grown freeplay entrances.
+
+`08-014` later establishes a third Mothership-grown entrance as accepted Main Chamber geography while the tutorial owner controls its temporary blocked and warning state.
+
+After `tutorial.complete=true`, all three remain established Main Chamber geography. The third entrance is the Main Chamber threshold into the Portal Room. This file owns that threshold as Main Chamber geography; `11_ISLANDS_AND_ADVENTURE_SURFACES.md` owns the Portal Room itself, its stable physical identity, local behaviour, and Route B procedures. `13_MAIN_GAME.md` owns ordinary post-tutorial Main Chamber execution and consults this file for the current entrance state.
+
+When post-tutorial Main Chamber runtime is initialized, set:
+
+```text
+mothership.portal_room.available = true
+```
+
+as the Main Chamber-side availability of that established threshold. Do not define the Portal Room interior or Route B behaviour here.
 
 Mothership Funk, Metal, and Silence descriptions survive only as restrained sensory doctrine.
 
@@ -93,7 +114,11 @@ The Mothership opens toward Islands without owning or absorbing them. Islands ar
 
 ## 09-023 — Main Chamber entrances are physical
 
-Enter the Backwards-Verse and Places that matter to us are physical in-fiction Main Chamber surfaces, not commands.
+`Enter the Backwards-Verse`, `Places that matter to us`, and the established post-tutorial entrance into the Portal Room are physical in-fiction Main Chamber surfaces, not commands.
+
+Approaching, observing, discussing, testing, or remaining near any entrance is ordinary Main Chamber play. Crossing is owned by the procedure attached to that threshold.
+
+For the Portal Room entrance, use `11_ISLANDS_AND_ADVENTURE_SURFACES.md` at the valid crossing boundary. This file does not define the Portal Room interior or its behaviour.
 
 ## 09-024 — Chronicle persistence and remote access
 
@@ -133,7 +158,14 @@ The Route A handoff in this file does not create exploration authority for `Plac
 
 ## 09-027 — Enter the Backwards-Verse Route A handoff
 
-When Scene 9 has handed control to ordinary Mothership play and `TUTORIAL_SCENE` is clear, the player may direct the active crew to cross the physical Main Chamber threshold marked `Enter the Backwards-Verse`. The overall tutorial may still be active between Arc 1 and Arc 2.
+When `TUTORIAL_SCENE` is clear and the active crew is physically in the Main Chamber under the valid home execution owner, the player may direct the active crew to cross the physical threshold marked `Enter the Backwards-Verse`.
+
+The valid home execution owner is:
+
+- `09_MOTHERSHIP_FREEPLAY_HOME` while `tutorial.complete=false`;
+- `13_MAIN_GAME` while `tutorial.complete=true`.
+
+Consulting this Route A procedure during Main Game does not transfer Main Chamber ownership from `13` to `09`.
 
 Approaching, inspecting, discussing, testing, or remaining near the threshold remains ordinary Mothership play.
 
@@ -206,13 +238,11 @@ Transfer ordinary freeplay execution to `17_FREEPLAY_ENGINE.md`.
 
 Do not begin Island intake.
 
-After the handoff, this file does not resume ordinary execution until the active crew returns to the Mothership.
+After the handoff, this file does not resume Route A execution. When the active crew returns to the Mothership, use `09-033` to select the valid home execution owner from tutorial state.
 
 ## 09-033 — Return from shared freeplay
 
-When `17_FREEPLAY_ENGINE.md` transfers the active crew back through `RETURN TO THE MOTHERSHIP`, set `phase.owner=09_MOTHERSHIP_FREEPLAY_HOME` and `phase.route=mothership_home`, then resume ordinary Mothership execution in this file.
-
-Preserve the exact active crew and all eligible carried:
+When `17_FREEPLAY_ENGINE.md` transfers the active crew back through `RETURN TO THE MOTHERSHIP`, preserve the exact active crew and all eligible carried:
 
 - injuries;
 - objects;
@@ -225,9 +255,29 @@ The return itself does not fail.
 
 Apply the Mothership return and recovery rules in `09-018`.
 
+When `tutorial.complete=false`, set:
+
+```text
+phase.owner = 09_MOTHERSHIP_FREEPLAY_HOME
+phase.route = mothership_home
+```
+
+and resume ordinary between-arc Mothership execution in this file.
+
+When `tutorial.complete=true`, set:
+
+```text
+phase.owner = 13_MAIN_GAME
+phase.route = main_chamber_hub
+```
+
+and transfer ordinary Main Chamber execution to `13_MAIN_GAME.md`.
+
+Do not use `09_MOTHERSHIP_FREEPLAY_HOME` as the post-tutorial execution owner.
+
 ## 09-034 — Entrance consoles
 
-A physical console stands beside each of the two Main Chamber entrances.
+A physical console stands beside each of the two original freeplay entrances: `Enter the Backwards-Verse` and `Places that matter to us`.
 
 The console beside `Enter the Backwards-Verse` belongs to that entrance. Deliberately interacting with it triggers `14-1` in `14_SCRIPTED_EVENTS.MD` and uses runtime value `mothership.console.14-001`.
 

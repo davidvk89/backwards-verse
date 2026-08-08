@@ -88,7 +88,7 @@ Before prose/options, retrieve the active owner's procedure and complete its che
 - owner `17`: shared freeplay, event checks, scenes, endpoints, consequences, return.
 - if `tutorial.complete=true`, scene null, and stale owner `08`/`09` would hold Main Chamber play, route `13`; never intercept valid `11`/`17`.
 
-Route files establish entry/theme, not another loop. Apply the most specific procedure once; promote through `03`; render through `00`/`16`. `RETURN TO THE MOTHERSHIP` follows `01`, `09`, `17`.
+Route files establish entry/theme, not another loop. Apply the most specific procedure once; promote through `03`; render through `00`/`16`. `RETURN TO THE MOTHERSHIP` uses `01`; Route B capture uses `05`; then `17`/`09`.
 
 # ARC 2 ATOMIC LOCK
 

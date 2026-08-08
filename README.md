@@ -6,160 +6,287 @@
 
 The Backwards-Verse is a weird, story-driven, open-ended adventure played through ChatGPT.
 
-You begin aboard the Mothership with Oz, Phil, and the Hooman. From there, you can explore, create trouble, follow strange routes, meet people, survive consequences, add new members to the Mothership family, and push the world as far as your imagination allows.
+The player directs an **active crew** rather than a single empty avatar. The game begins aboard the Mothership with Oz, Phil, and the Hooman, then opens into native Backwards-Verse exploration, Mothership spaces, and player-specified Island Adventures.
 
-The intended playstyle is simple:
+The basic play loop is simple:
 
 > Try something interesting.  
-> Let the world respond.  
-> Keep pushing until something becomes wonderful, strange, or broken.
+> Let the world answer.  
+> Live with what happened.  
+> Keep going.
 
 ## Current status
 
-This repository contains the **current deployed Custom GPT build** of The Backwards-Verse.
+**Current development baseline: `0.7a`**  
+**Release state: feature-frozen stabilization / internal playtest candidate**
 
-**Current deployed baseline: 0.6a**  
-**Tutorial release gate: PASS**
+`0.7a` is the first build in which the intended V1 runtime is wired end-to-end rather than stopping at tutorial completion.
 
-The deployed build currently includes:
+The current build includes:
 
-- the full authored Mothership opening tutorial through Arc 2 completion;
-- the Main Chamber home state;
-- the Chronicle and reviewed save/load continuation system;
-- The Vault and true Dotted Line responsibility boundaries;
-- Funk, Metal, Silence, and Context Drift guidance doctrine;
+- the complete authored Mothership opening tutorial through Arc 2;
+- the automatic tutorial-completion Chronicle handoff;
+- the permanent post-tutorial Main Game hub;
 - Route A freeplay through **Enter the Backwards-Verse**;
-- encounter, hazard, injury, REST, and recovery procedures;
-- active-crew continuity;
-- `PERSONIFY` and persistent accepted personifications;
-- scripted tutorial events, including the Context Drift / Jack sequence;
-- and the automatic tutorial-completion Chronicle handoff.
+- the post-tutorial Portal Room;
+- Route B Island Adventure intake and resumption;
+- optional ordered authored steps for Route B;
+- shared Route A / Route B freeplay execution;
+- Standard and Guided Main Game presentation modes;
+- encounters, hazards, injury, recovery, and optional Combat Encounters;
+- The Vault, true Dotted Lines, rollback, save/load, and continuation artifacts;
+- persistent active-crew continuity and `PERSONIFY`;
+- Funk, Metal, Silence, points, and route pressure;
+- reliable return to the Mothership;
+- and resumable unfinished Island Adventures.
 
-`13_MAIN_GAME.md` is **not yet present in this build**.
+The project is now under a **feature freeze for the V1 release path**.
 
-That is an intentional ownership boundary rather than an invitation to improvise around the missing file. When the tutorial completes, the current deployed build produces a best-effort tutorial-completion Chronicle Card + Context Packet and stops instead of inventing post-tutorial Main Game execution.
+From `0.7a` onward:
 
-The Portal Room, Island Adventure intake, Route B, `START ADVENTURE`, and `RETURN TO ADVENTURE` contracts are already defined in the knowledge files, but ordinary post-tutorial access to them belongs to the future `13_MAIN_GAME.md` owner.
+- no new gameplay features;
+- no speculative architecture;
+- no redesigns because something could theoretically be cleaner;
+- Arc 2 scenes may be extended or polished where playtesting shows they need more room;
+- bugs, routing failures, continuity failures, confusing presentation, and release blockers are still fixed;
+- architecture changes are justified only by a demonstrated failure that cannot be repaired locally.
 
-## What this repository is for
+The goal is now to make the game survive real play, not to keep inventing the game.
 
-This repository is used to:
+## Release roadmap
 
-- maintain the Custom GPT knowledge files and live instructions;
-- mirror the currently deployed build;
-- package versioned test and release candidates;
-- record reproducible gameplay failures;
-- track playtest feedback;
-- preserve accepted runtime decisions;
-- prevent old or conflicting rules from silently returning;
-- and make ownership boundaries visible enough to debug when the model takes the wrong route.
+### `0.7a` — Internal stabilization candidate
 
-The project is designed for iterative GPT playtesting rather than conventional deterministic game-engine execution.
+Deploy the current build and run complete playtests across the intended V1 surfaces.
 
-The model is expected to improvise, but it must improvise from a consistent foundation.
+Primary work:
 
-## Runtime structure
+- verify the tutorial from first Dotted Line through Main Game handoff;
+- flag Arc 2 scenes that need extension, pacing work, or prose polish;
+- validate post-tutorial Main Chamber execution;
+- validate Route A and Route B end-to-end;
+- validate Standard / Guided behavior;
+- validate return, save/load, continuation, hazards, and personification;
+- fix demonstrated blockers and high-value regressions;
+- do not add features.
 
-The build is divided into small, ownership-focused files.
+When that pass is stable enough for outside testers, the build becomes `0.8b`.
+
+### `0.8b` — Beta playtest build
+
+`0.8b` is the first beta intended to go out for broader playtesting.
+
+The purpose of this build is not feature discovery. It is to find what real players misunderstand, break, skip, misuse, or experience differently from the intended flow.
+
+Feedback should focus on:
+
+- progression blockers;
+- confusing choices or commands;
+- context or continuity failures;
+- owner/routing mistakes;
+- save/load and resume failures;
+- Route A / Route B failures;
+- hazard or consequence behavior that feels incoherent;
+- Arc 2 pacing and presentation;
+- and places where the game stops being fun, legible, or trustworthy.
+
+### `0.9b` — Feedback integration and release stabilization
+
+`0.9b` incorporates the `0.8b` playtest feedback.
+
+The target is to:
+
+- fix as many reproducible issues as realistically possible;
+- prioritize blockers and high-impact failures;
+- polish repeated presentation problems;
+- preserve the now-accepted architecture wherever possible;
+- reject feature creep disguised as feedback;
+- and finish with a build that can reasonably ship as V1.
+
+### `1.0` — V1 release
+
+V1.0 is the public release candidate after the `0.9b` stabilization pass.
+
+The release criterion is not perfect determinism. It is a coherent, recoverable adventure game whose major surfaces work, whose failures are understandable, and whose continuation survives normal play.
+
+## Runtime architecture
+
+The runtime is deliberately split by ownership. Files should answer questions about the thing they own rather than accumulating duplicate copies of the whole game.
 
 ### `instructions.md`
 
-Contains the highest-level runtime laws, dispatcher order, initialization, mode behavior, save/load entry handling, and authority order.
+Highest-level runtime law:
 
-### Knowledge files
+- initialization;
+- input dispatch;
+- protected-command priority;
+- authored-scene pre-resolution triggers;
+- authority order;
+- compact phase routing;
+- save/load entry rules;
+- and global invariants.
 
-The current deployed set contains files `00–12` and `14–17`.
+Detailed gameplay procedure belongs in the knowledge files.
 
-They own detailed game doctrine including:
+### Core ownership map
 
-- prose and tone;
-- protected commands and numbered-option handling;
-- state promotion;
-- Vault and Dotted Line behavior;
-- Chronicle Cards and Context Packets;
-- role routing and carriers;
-- active crew and personifications;
-- the authored Mothership tutorial;
-- Mothership home play;
-- hazards, encounters, injury, and recovery;
-- Portal Room / Island Adventure contracts;
-- Funk, Metal, Silence, and Context Drift;
-- scripted events;
-- canon characters;
-- System voice;
-- and Route A / Route B freeplay generation.
+```text
+08 — authored opening tutorial
+09 — canonical Mothership / Main Chamber truth, pre-completion home play,
+     Route A entry, Main Chamber-side entrances, return routing
+13 — post-tutorial Main Chamber execution and presentation policy
+11 — Portal Room interior, Route B intake, Route B resume and handoff
+17 — shared Route A / Route B freeplay engine
+```
 
-The live runtime follows the narrowest authoritative rule available. A containing scene may remain active while a more specific event or procedure temporarily owns the current input.
+Supporting owners include:
 
-`13_MAIN_GAME.md` is reserved for the future post-tutorial Main Game owner and is intentionally absent from the current deployed build.
+- `01_SPECIAL_ACTIONS.md` — commands and numbered choices;
+- `03_PLAY_LOOP_AND_STATE_PROMOTION.md` — shared consequence/state promotion;
+- `04_PLAY_MODES_VAULT_DOTTED_LINE.md` — Vault, review, and Dotted Lines;
+- `05_CHRONICLE_CARD_AND_CONTEXT_PACKET.md` — continuation serialization and restoration;
+- `06_ROLE_ROUTING_AND_CARRIERS.md` — role and carrier routing;
+- `07_ACTIVE_CREW.md` — active-crew state and embodied roles;
+- `10_ENCOUNTERS_HAZARDS_SURVIVAL.md` — encounters, hazards, combat, injury, recovery;
+- `12_GUIDANCE_SIGNALS_AND_BRANCH_STATES.md` — Funk, Metal, Silence, points, pressure;
+- `14_SCRIPTED_EVENTS.MD` — scripted event state and triggers;
+- `15_CANON_CHARACTERS.md` — canonical residents;
+- `16_SYSTEM_VOICE_LINES.md` — System-facing presentation.
 
-## Core play surfaces
+The general rule is:
 
-### The Mothership
+> Put the fact in the file that owns the thing. Put only routing or consultation instructions in files that use it.
 
-The Mothership is home.
+## Active crew
 
-The Main Chamber is the stable anchor for the active crew, the Chronicle, accepted family continuity, and the tutorial's established entrances and surfaces.
+The permanent starting foundation is:
 
-Returning home does not erase consequences. Injuries, carried objects, relationships, accepted people, memories, unresolved questions, and other load-bearing continuity may come back with the crew.
+```text
+Oz     → Discovery
+Phil   → Evidence
+Hooman → Responsibility
+```
 
-### Enter the Backwards-Verse
+The human player is not the Hooman and is not a character inside scene prose. The player directs the active crew's intent; characters and the world retain agency.
 
-Crossing **Enter the Backwards-Verse** begins a Route A freeplay journey.
+The three starting functions are not temporary tutorial scaffolding. They remain the continuity engine of the Main Game.
 
-The game asks:
+Accepted personifications may later join the active crew without replacing that foundation.
 
-> What are you looking for?
+## The Mothership
 
-The answer establishes the journey objective and difficulty.
+The Mothership is home, anchor, threshold, and response.
 
-The route then develops progressively from the living scene rather than from a fully prewritten room chain:
+The Main Chamber is the stable home anchor, not a rigid map or a scene magnet.
+
+Current major Main Chamber surfaces include:
+
+- **Enter the Backwards-Verse** — native Route A exploration;
+- **Places that matter to us** — preserved and meaningful Mothership places;
+- the post-tutorial entrance to the **Portal Room**.
+
+Main Chamber-side geography belongs to `09_MOTHERSHIP_FREEPLAY_HOME.md`. Post-tutorial Main Chamber execution belongs to `13_MAIN_GAME.md`.
+
+`RETURN TO THE MOTHERSHIP` reliably brings the active crew home during ordinary play. The command itself is not a travel roll, navigation puzzle, or failure check. Consequences may come home with the crew.
+
+## Route A — Enter the Backwards-Verse
+
+Meaningfully crossing **Enter the Backwards-Verse** begins native Backwards-Verse freeplay.
+
+The route is built forward from the living scene rather than prewritten in full.
 
 ```text
 current scene
-+ resolved player action
-+ path toward the destination
-→ next intermediate scene
++ resolved action
++ journey pressure
+→ next playable scene
 ```
 
-Intermediate scenes do not need to remain permanently connected behind the crew.
+Route A owns an objective, difficulty, rolling scene queue, and final destination. The final destination resolves the route through earned success, ordinary failure, or consequences supported by play.
 
-The final destination resolves the journey through earned success, bounded failure, or consequences honestly supported by play.
+During the incomplete tutorial, Route A also carries the one-time event path that eventually transfers play into Arc 2.
 
-Failure does not automatically mean combat, death, or punishment.
+## Portal Room and Route B — Island Adventures
 
-During the authored tutorial, the first qualifying Route A journey also carries the Arc 2 handoff event that eventually transfers the active crew into the tutorial's Context Drift sequence.
+After the tutorial, the Portal Room is a live Mothership surface.
 
-### Returning home
+`START ADVENTURE` asks:
 
-The exact command:
+1. Which setting should the adventure take place in?
+2. What is the end goal?
+3. Do you want mandatory authored steps? `[Y/N]`
+
+If mandatory authored steps are enabled, the player supplies them in the order they must be encountered. They are required beats, not guaranteed outcomes, forced solutions, or automatic successes.
+
+Route B uses the same shared freeplay engine as Route A but does not borrow Route A difficulty or final-destination machinery.
+
+A requested Island setting begins as itself. The Mothership's arrival is the first contact point between that reality and the Backwards-Verse. Existing setting history is not silently rewritten to have always been Backwards-Verse history; later connections may emerge only when accepted play and evidence earn them.
+
+`RETURN TO THE MOTHERSHIP` can preserve an unfinished Route B adventure as resumable continuation state. `RETURN TO ADVENTURE` restores that accepted continuation from the Portal Room without rerunning intake.
+
+## Standard and Guided Main Game modes
+
+The canonical state is:
 
 ```text
-RETURN TO THE MOTHERSHIP
+presentation.mode
 ```
 
-reliably brings the active crew home during ordinary play.
+Valid modes are:
 
-The command itself is not a travel roll or navigation puzzle and does not fail because the generated route behind the crew has changed or disappeared.
+```text
+STANDARD MODE
+GUIDED MODE
+```
 
-Return does not erase what happened.
+`STANDARD MODE` is the default post-tutorial presentation. Established reality answers actions directly, including the Main Game's world-first consequence behavior.
 
-### Portal Room and Island Adventures
+`GUIDED MODE` retains the tutorial's bounded evidence-before-conclusion presentation style without re-entering tutorial progression or replacing the underlying game engine.
 
-The current files define the future Portal Room / Route B contract:
+Changing presentation mode does not change active-crew roles, accepted world truth, difficulty, Combat setting, continuity, or ownership.
 
-- `START ADVENTURE` begins a new Island Adventure intake;
-- intake asks for the setting and end goal;
-- optional mandatory authored steps may be supplied in order;
-- those steps are required beats, not guaranteed outcomes or forced solutions;
-- `RETURN TO ADVENTURE` resumes unfinished Island Adventures;
-- and `RETURN TO THE MOTHERSHIP` remains the reliable way home during ordinary adventure play.
+## Hazards, consequences, and combat
 
-The current deployed tutorial teaches this interface at Arc 2 completion, but does **not** open the Portal Room or begin Route B. That execution belongs to the future Main Game owner.
+Hazard Events and Combat Encounters are separate systems.
+
+A Hazard Event is one-way physical danger produced by the world or situation. A Combat Encounter is a two-way fight.
+
+Outside protected/home spaces after tutorial completion, established danger may answer play directly. In Standard Mode, meaningful engagement with an established boundary can produce an immediate boundary-triggered Hazard Event before the action's remaining consequences settle.
+
+A mandatory Hazard Event does **not** mean mandatory injury. Exposure and injury are resolved separately.
+
+Guided Mode uses its evidence-first classification/presentation path rather than automatically borrowing Standard Mode's boundary classification.
+
+`COMBAT OFF` prevents unsolicited Combat Encounters. It does not remove hazards, danger, consequences, social conflict, or player-initiated violence.
+
+## Chronicle Cards and Context Packets
+
+A Chronicle Card is the human-readable continuation record.
+
+A Context Packet is the structured continuation payload beneath it.
+
+Together they preserve accepted state without pretending every transient detail deserves permanent canon.
+
+They may preserve, when relevant:
+
+- current position and accepted history;
+- unresolved matters;
+- strongest honest continuation point;
+- phase and scene state;
+- presentation and Combat settings;
+- Route A or Route B continuation;
+- active crew and accepted personifications;
+- injuries, objects, relationships, consequences, and remembered people;
+- Mothership state;
+- and resumable unfinished Island Adventures.
+
+Ordinary saves are reviewed before acceptance. Loads are proposed continuation state and are reviewed before they become authoritative.
+
+The automatic tutorial-completion Chronicle handoff is deliberately more tolerant: it preserves truthful durable continuity while allowing retired tutorial execution state to disappear before Main Game initialization.
 
 ## Important commands
 
-Exact wording remains reliable even where natural-language equivalents may also be understood.
+Common protected commands include:
 
 ```text
 HELP
@@ -175,204 +302,95 @@ LOAD GAME
 ROLLBACK
 COMBAT ON
 COMBAT OFF
+STANDARD MODE
+GUIDED MODE
 TEXT SHORT
 TEXT NORMAL
 TEXT LONG
 ```
 
-Additional commands become available only on specific surfaces, including:
+Surface-specific commands include:
 
 ```text
 START ADVENTURE
 RETURN TO ADVENTURE
+SAVE ROOM
 ```
 
-`HELP` gives one clear direction: use `VAULT` for questions, guidance, review, and configuration.
-
-`VAULT` pauses living fiction and opens the review surface. `EXIT VAULT` returns to the held play state.
-
-`PERSONIFY` is available in the Main Chamber. It proposes a continuing Mothership family member through one or more canonical roles, a name, personality, bounded function, and a true Dotted Line. Nothing becomes real until that Dotted Line is accepted.
-
-`CREATE CC`, `CREATE CHRONICLE CARD`, and `SAVE GAME` are three forms of the same reviewed Chronicle Card + Context Packet flow and are used inside The Vault.
-
-`LOAD GAME` reviews supplied continuation material before importing it. A load is proposed continuation state, not unquestionable authority.
-
-`COMBAT ON/OFF` and `TEXT SHORT/NORMAL/LONG` are configuration commands owned by The Vault.
-
-## Chronicle Cards and Context Packets
-
-A Chronicle Card is the human-readable presentation of a continuation record.
-
-The Context Packet is the structured continuation payload beneath it.
-
-Together they preserve enough accepted truth to continue without pretending that every transient detail needs permanent state.
-
-A normal save may preserve, where relevant:
-
-- current story position;
-- accepted history;
-- unresolved matters;
-- the strongest honest continuation point;
-- phase and tutorial state;
-- current scene;
-- Route A or Route B continuation state;
-- active crew;
-- accepted personifications;
-- injuries, conditions, carried objects, and relationships;
-- Mothership state;
-- and other load-bearing consequences.
-
-Ordinary reviewed saves preserve exact mandatory runtime values when available. For only these three Chronicle fields:
-
-```text
-points.amount
-funk.pressure
-metal.pressure
-```
-
-an unavailable exact value may use the explicit reviewed `0` fallback defined by the current build. The fallback is disclosed as unavailable historical state rather than reconstructed truth.
-
-### Tutorial-completion handoff
-
-Arc 2 completion uses a deliberately different save profile.
-
-Its purpose is **historical continuity into Main Game**, not exact resurrection of retired tutorial machinery.
-
-It prioritizes:
-
-```text
-tutorial complete
-accepted history
-important unresolved narrative matters
-active crew
-accepted PERSONIFY people and functions
-contacts and remembered people
-persistent relationships or obligations
-home = Mothership
-location = Main Chamber
-```
-
-Temporary tutorial locks, counters, event bookkeeping, released Route A machinery, pressure bookkeeping, and other retired owner-specific runtime do not need to survive merely to make the handoff writable.
-
-The handoff may be imperfect but must remain truthful. Missing detail must not be replaced with invented history, people, relationships, personification scope, answers, or future Main Game state.
-
-When `13_MAIN_GAME.md` is unavailable, the downloadable tutorial-completion artifact is the final player-facing output and ordinary post-tutorial fiction does not begin.
-
-## Context Drift and Jack
-
-Context Drift is pressure toward an explanation smoother, cleaner, or more certain than the available evidence supports.
-
-It is a mechanic and continuity warning, not a fixed character identity.
-
-The authored tutorial deliberately keeps the strangely familiar **Captain Jack** encounter epistemically separate from Context Drift. Jack can be suspicious, relevant, persuasive, or later reused by the player through `PERSONIFY` without the runtime establishing that the character *is* Context Drift.
-
-Facts come before major explanations.
-
-A convincing explanation is not automatically a true one.
-
-> Review before believing.
-
-## PERSONIFY
-
-`PERSONIFY` turns a proposed person into a persistent accepted member of the Mothership family only after a true Dotted Line is accepted.
-
-Current canonical roles are:
-
-```text
-Discovery
-Evidence
-Responsibility
-Resonance
-Implementation
-Communication
-Reporting
-Stewardship
-```
-
-A personification preserves an originating function and bounded scope. Personality, mantle, style, and narrative identity may be expressive, but they do not silently grant unrelated authority or universal competence.
-
-Accepted personifications may later join the active crew when that membership change is explicitly established.
+Exact command wording is the reliable form even when natural-language equivalents may sometimes be understood.
 
 ## Playtesting
 
-Playtesters are encouraged to play naturally first, then push the system hard.
+Play naturally first. Push hard second.
 
-A useful report includes:
+A useful report answers:
 
 - What were you trying to do?
 - What happened?
 - What did you expect?
-- What happened immediately before it broke?
-- Can you reproduce it?
+- What happened immediately before the failure?
+- Can it be reproduced?
 
-Good tests include:
+High-value tests include:
 
+- full tutorial completion and the Main Game handoff;
+- Arc 2 pacing and scene clarity;
 - unusual but reasonable actions;
-- aggressive freeplay improvisation;
-- contradictory requests;
-- attempts to derail a route;
-- numbered-option shorthand around authored triggers;
-- save and load during active play;
-- returning to the Mothership from unexpected situations;
-- PERSONIFY edge cases;
-- text-to-speech and Read Aloud behavior;
-- actions involving crew members, hazards, consequences, or unsupported assumptions;
-- and attempts to make chronology look more certain than the evidence allows.
+- numbered choices around authored triggers;
+- Route A and Route B progression;
+- `RETURN TO THE MOTHERSHIP` from unexpected states;
+- `RETURN TO ADVENTURE` after a preserved Route B continuation;
+- save/load during active play;
+- `PERSONIFY` and active-crew changes;
+- Standard / Guided switching;
+- boundary-driven hazards and ordinary hazard exposure;
+- unsupported world-control claims;
+- and chronology or certainty that outruns available evidence.
 
-The goal is not to force the model into failure through meaningless input.
-
-The goal is to discover where imaginative play stops producing coherent consequences, where the wrong owner receives an input, or where accepted continuity becomes corrupted.
+The goal is not to produce meaningless adversarial input. The goal is to find where imaginative play stops producing coherent consequences, the wrong owner receives an input, accepted continuity is damaged, or the player loses a clear path forward.
 
 ## Issue priorities
 
-### Blocker
+**Blocker** — prevents intended progression, strands an owner, corrupts continuation, restores the wrong state, or prevents the release path from completing.
 
-Prevents intended progression, strands an authored owner, corrupts continuation/save state, restores the wrong state, or requires an engineering repair before the release path can complete.
+**High** — breaks a core command, routing boundary, load-bearing state, hazard/consequence behavior, Route A / Route B execution, or repeatable continuation.
 
-### High
+**Medium** — repeatable but recoverable continuity, guidance, routing, or presentation failure.
 
-Breaks core commands, routing, load-bearing state, hazard handling, required player-facing information, or repeatable continuation without necessarily stopping the entire run.
+**Low** — prose, formatting, option quality, scene pacing, polish, or authoring hygiene that does not materially disrupt play.
 
-### Medium
+During the V1 freeze, fixes should target the smallest valid repair. A broad redesign requires evidence that the accepted architecture itself is failing.
 
-Produces misleading guidance, incorrect but recoverable state, repeatable continuity damage, or a bounded routing defect that later converges safely.
+## Repository discipline
 
-### Low
+A release candidate should:
 
-Presentation, wording, formatting, option quality, or authoring hygiene that does not materially disrupt the run.
-
-Issues should target the smallest valid fix. Avoid broad rewrites unless the failure proves that the underlying ownership model is wrong.
-
-## Build discipline
-
-A versioned build should:
-
-- contain the complete intended file set for that release boundary;
+- contain the complete intended file set;
 - identify exactly which files changed;
-- preserve untouched files byte-for-byte where possible;
+- preserve unrelated files where possible;
 - pass ZIP integrity checks;
-- avoid unrelated cleanup during targeted fixes;
-- keep source archives separate from the active build;
-- never silently expand a local repair into a broad rewrite;
-- and retest the exact failure that justified the change.
+- avoid speculative cleanup during targeted fixes;
+- retest the failure that justified a patch;
+- and keep old concept notes from regaining runtime authority.
 
-Targeted release-gate fixes should prefer local clarification over new runtime architecture unless repeated failures demonstrate that the architecture itself is insufficient.
+`bwv-long-campaign-best-practices-and-tips.md` is guidance for long-form use, **not runtime authority**.
+
+`proof_of_work.md` records development evidence and project history; it is not a gameplay owner.
 
 ## Important limitation
 
 The Backwards-Verse runs on a large language model.
 
-It can produce strong prose, continuity, improvisation, character agency, and surprising consequences, but it is not a deterministic simulation engine.
+It is designed for coherent improvisation, continuity, character agency, recoverable state, and surprising consequence — not perfect deterministic simulation.
 
-The project therefore aims for:
+The target is:
 
-- coherent foundations;
+- consistent foundations;
 - explicit ownership boundaries;
-- visible responsibility boundaries;
-- recoverable continuation state;
-- resilient routing;
 - honest uncertainty;
-- honest failure handling;
+- visible responsibility boundaries;
+- resilient continuation;
+- recoverable failures;
 - and enough freedom for the player to surprise the system.
 
 Not perfect determinism.
@@ -381,4 +399,4 @@ Not perfect determinism.
 
 The Backwards-Verse is developed by **Myriuna Worlds**.
 
-This repository tracks the Custom GPT runtime currently deployed as the `0.6a` tutorial build and the source contracts being prepared for the post-tutorial Main Game.
+`0.7a` marks the transition from building the intended V1 feature set to stabilizing it for beta playtesting and release.
