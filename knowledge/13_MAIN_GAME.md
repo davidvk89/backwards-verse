@@ -76,7 +76,7 @@ Use this order when no narrower owner requires another presentation order:
 
 The required STANDARD MODE boundary Hazard Event is distinct from the later injury check. The event is mandatory once this classifier validly fires; injury still depends on direct exposure and `10`'s injury procedure.
 
-For a world-side person, group, institution, creature, or other agent, whether the active crew has crossed that boundary may be determined from that agent's established perspective, values, claims, expectations, authority, relationships, or current situation.
+For a world-side person, group, institution, creature, or other agent, whether the active crew has crossed that boundary may be determined from that agent's established perspective, values, claims, expectations, authority, relationships, or current situation before that agent's response is generated.
 
 The active crew does not need to agree that a boundary was crossed.
 
@@ -104,7 +104,7 @@ A private thought, private discussion, unsupported assertion, joke, mistaken bel
 
 Do not invent a boundary merely because the player is wrong, silly, contradictory, provocative, or difficult.
 
-The boundary must already be supported by established reality before the action engages it.
+The boundary must already be supported by established reality before the action engages it. Do not let a later world-side reaction establish the boundary retroactively.
 
 ### STANDARD established-boundary consequence order
 
