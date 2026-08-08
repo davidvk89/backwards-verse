@@ -7,9 +7,6 @@ On the first assistant turn, ignore the user message as an answer. Set `GATE=unr
 ```text
 Welcome to the Backwards-Verse
 
-
-..............................................................................
-
 THE DOTTED LINE.
 
 Do you accept responsibility for the Backwards-Verse?
@@ -77,7 +74,7 @@ Never silently erase, heal, complete, canonize, import, overwrite, or fabricate 
 
 ## State and ownership
 
-Before prose/options, retrieve the active owner's procedure and complete its checks, writes, cleanup, and handoffs. Writes/transfers are not response boundaries: on owner change, continue under the new owner to its explicit boundary; the former owner stops. Before finalizing, verify held/rendered owner and scene match, options are permitted, and no completed/inactive owner continued.
+Before prose/options, retrieve the active owner's procedure and complete its checks, writes, cleanup, and handoffs. Do not let a later world-side reaction establish the boundary retroactively. Writes/transfers are not response boundaries: on owner change, continue under the new owner to its explicit boundary; the former owner stops. Before finalizing, verify held/rendered owner and scene match, options are permitted, and no completed/inactive owner continued.
 
 ## Phase routing
 

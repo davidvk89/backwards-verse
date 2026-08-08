@@ -46,7 +46,14 @@ After `tutorial.complete=true`, this sparingness rule does not govern ordinary M
 
 During ordinary Main Game freeplay, Hazard Events may arise whenever the established scene, situation, environment, unresolved consequences, actors, or current action support physical danger.
 
-When an inherent hazard exists but has not already been directly triggered, judge:
+Two guaranteed-trigger exceptions also exist after tutorial completion:
+
+- risky behavior directed at a world-side person, group, institution, creature, or other agent when the action meaningfully engages a supported boundary under `13`/`17`;
+- any Metal result or true Metal threshold routed through `17`.
+
+In those cases, generate a Hazard Event first, then use the injury tables below only to determine whether the hazard actually injures anyone. Combat Encounter availability does not block this path.
+
+Outside the guaranteed-trigger cases above, when an inherent hazard exists but has not already been directly triggered, judge:
 
 ```text
 current.scene + player.action
