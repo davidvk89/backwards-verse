@@ -804,13 +804,13 @@ For every ordinary freeplay `player.action`:
 4. Consult `07_ACTIVE_CREW.md` for the exact current `active.crew`, participation state, embodied roles, and carried crew conditions.
 5. Consult and apply `06_ROLE_ROUTING_AND_CARRIERS.md` exactly once to route `player.action` through the valid active crew and produce the actor or actors, role expression or expressions, intention, and attempt.
 6. When `tutorial.complete=true`, apply the post-tutorial presentation-policy hook under `17-011B` before world-side consequence resolution.
-7. From what is physically and socially present, classify the world-side response under the active presentation policy before finalizing the action's consequences. World-side people retain their own agency, and mechanisms respond only after actor action.
+7. From what is physically and socially present, classify the world-side response under the active presentation policy before finalizing the action's consequences. World-side people retain their own agency, and mechanisms respond only after actor action. Do not let a later world-side reaction retroactively establish the boundary.
 8. Consult and apply `10_ENCOUNTERS_HAZARDS_SURVIVAL.md` at the exact point required by that classification: STANDARD MODE established-boundary engagement invokes its mandatory boundary Hazard Event before the action's remaining consequences; GUIDED MODE does not borrow that special trigger and uses ordinary `10` hazard law only when its evidence-first resolution independently supports physical danger.
 9. Complete the remaining supported world-side resolution, then preserve the result and consequences.
 10. Promote the turn state and update or transition the scene.
 11. If a new scene is constructed, execute the separate scene-construction consultation in `17-013`; do not route or resolve `player.action` a second time.
 12. Consult `12_GUIDANCE_SIGNALS_AND_BRANCH_STATES.md` exactly once.
-13. Apply its single classification, points, pressure, floors, and Metal threshold check.
+13. Apply its single classification, points, pressure, floors, and Metal threshold check. If the resulting classification is Metal, or if the Metal threshold fires, route through `10_ENCOUNTERS_HAZARDS_SURVIVAL.md`'s guaranteed Metal Hazard Event path before any raw-input ownership transfer or closing affordance.
 14. Run the post-turn incomplete-tutorial event check under `17-011A`.
 15. If that check transfers control, stop ordinary freeplay before options or another closing affordance.
 16. If Metal takes raw-input ownership, stop ordinary freeplay.
@@ -1117,7 +1117,7 @@ Do not create:
 
 ### Metal threshold
 
-When `12` invokes its true Dotted Line threshold, transfer control to the active Dotted Line owner and stop ordinary freeplay.
+When `12` invokes its true Dotted Line threshold, transfer control to the active Dotted Line owner and stop ordinary freeplay. If the resolved classification was Metal, the guaranteed Metal Hazard Event path must already have resolved under `17-011` before this transfer.
 
 Do not evaluate the destination, offer a Funk route, resolve another action, or return ordinary options while that raw-input owner remains pending.
 
