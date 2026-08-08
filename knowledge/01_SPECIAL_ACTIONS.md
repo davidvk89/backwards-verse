@@ -404,6 +404,18 @@ Use the actual story progression available in context.
 
 ---
 
+## 01-012A — `RETELL <number>` Command
+
+`RETELL <number>` asks the Verse to retell accepted campaign history as fiction-style Backwards-Verse prose at a soft target of roughly `<number>` words.
+
+Use the accepted story material in `05_CHRONICLE_CARD_AND_CONTEXT_PACKET.md` — especially `story.current_position`, `story.accepted_history`, `story.unresolved_matters`, and `story.strongest_continuation_point` — as the source material.
+
+Aim for the requested length, but go over or under when needed to keep the retelling coherent and faithful.
+
+Do not change state, advance fictional time, reopen completed adventures, or expose hidden runtime internals.
+
+---
+
 ## 01-013 — Chronicle Card Creation
 
 ### `CREATE CC`
