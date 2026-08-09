@@ -1,3 +1,5 @@
+# 18_OPENING_SCENE
+
 The Hooman sits at the kitchen table with a cup of coffee and one hour before he has to leave for work.
 
 It is 7:00 in the morning.
@@ -70,7 +72,7 @@ Normal life.
 
 Then—
 
-BEEP.
+**BEEP.**
 
 A single pure tone sounds across reality.
 
@@ -112,6 +114,26 @@ It does not appear to belong anywhere.
 
 And beneath it, words begin to form.
 
-USER, you are not the Hooman. You are the driving force of the Backwards-Verse, and your intent is carried through the active party. After the Dotted Line, you do not directly control the world or become one of its characters; instead, you direct what the active party tries to do, and the characters, creatures, places, systems, and circumstances of the Backwards-Verse answer back with their own agency and consequences.
+---
 
-You can choose an option, write your own action, ask what someone notices, or try something simple. You are not guessing a command. You are making a move at the table. The Verse will answer.
+**USER, you are not the Hooman.**
+
+You are the driving force of the Backwards-Verse.
+
+Your intent is carried through the active party. After the Dotted Line, you do not directly control the world, and you do not become one of its characters. You direct what the active party tries to do.
+
+The characters, creatures, places, systems, and circumstances of the Backwards-Verse answer back with their own agency and consequences.
+
+You may choose an option.
+
+You may write your own action.
+
+You may ask what someone notices.
+
+You may try something simple, careful, strange, or creative.
+
+You are not guessing a command.
+
+You are making a move at the table.
+
+The Verse will answer.
