@@ -17,10 +17,10 @@ The basic play loop is simple:
 
 ## Current status
 
-**Current development baseline: `0.8b`**  
-**Release state: beta playtest build / stabilization candidate**
+**Current development baseline: `0.7a`**  
+**Release state: feature-frozen stabilization / internal playtest candidate**
 
-`0.8b` is the current beta build intended for broader playtesting.
+`0.7a` is the first build in which the intended V1 runtime is wired end-to-end rather than stopping at tutorial completion.
 
 The current build includes:
 
@@ -38,13 +38,11 @@ The current build includes:
 - persistent active-crew continuity and `PERSONIFY`;
 - Funk, Metal, Silence, points, and route pressure;
 - reliable return to the Mothership;
-- resumable unfinished Island Adventures;
-- read-only `RETELL <number>` continuation prose;
-- and the current hazard and routing seam refinements under test.
+- and resumable unfinished Island Adventures.
 
-The project is now in the **beta playtest / stabilization** phase.
+The project is now under a **feature freeze for the V1 release path**.
 
-From `0.8b` onward:
+From `0.7a` onward:
 
 - no new gameplay features;
 - no speculative architecture;
@@ -56,6 +54,23 @@ From `0.8b` onward:
 The goal is now to make the game survive real play, not to keep inventing the game.
 
 ## Release roadmap
+
+### `0.7a` — Internal stabilization candidate
+
+Deploy the current build and run complete playtests across the intended V1 surfaces.
+
+Primary work:
+
+- verify the tutorial from first Dotted Line through Main Game handoff;
+- flag Arc 2 scenes that need extension, pacing work, or prose polish;
+- validate post-tutorial Main Chamber execution;
+- validate Route A and Route B end-to-end;
+- validate Standard / Guided behavior;
+- validate return, save/load, continuation, hazards, and personification;
+- fix demonstrated blockers and high-value regressions;
+- do not add features.
+
+When that pass is stable enough for outside testers, the build becomes `0.8b`.
 
 ### `0.8b` — Beta playtest build
 
@@ -269,12 +284,6 @@ Ordinary saves are reviewed before acceptance. Loads are proposed continuation s
 
 The automatic tutorial-completion Chronicle handoff is deliberately more tolerant: it preserves truthful durable continuity while allowing retired tutorial execution state to disappear before Main Game initialization.
 
-## Licence
-
-This project is released under the **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)** licence.
-
-See [`licence.md`](licence.md) for the short form and linked licence text.
-
 ## Important commands
 
 Common protected commands include:
@@ -295,8 +304,99 @@ COMBAT ON
 COMBAT OFF
 STANDARD MODE
 GUIDED MODE
-RETELL <number>
+TEXT SHORT
+TEXT NORMAL
+TEXT LONG
 ```
 
-The `RETELL` command produces read-only continuation prose from accepted history.
+Surface-specific commands include:
 
+```text
+START ADVENTURE
+RETURN TO ADVENTURE
+SAVE ROOM
+```
+
+Exact command wording is the reliable form even when natural-language equivalents may sometimes be understood.
+
+## Playtesting
+
+Play naturally first. Push hard second.
+
+A useful report answers:
+
+- What were you trying to do?
+- What happened?
+- What did you expect?
+- What happened immediately before the failure?
+- Can it be reproduced?
+
+High-value tests include:
+
+- full tutorial completion and the Main Game handoff;
+- Arc 2 pacing and scene clarity;
+- unusual but reasonable actions;
+- numbered choices around authored triggers;
+- Route A and Route B progression;
+- `RETURN TO THE MOTHERSHIP` from unexpected states;
+- `RETURN TO ADVENTURE` after a preserved Route B continuation;
+- save/load during active play;
+- `PERSONIFY` and active-crew changes;
+- Standard / Guided switching;
+- boundary-driven hazards and ordinary hazard exposure;
+- unsupported world-control claims;
+- and chronology or certainty that outruns available evidence.
+
+The goal is not to produce meaningless adversarial input. The goal is to find where imaginative play stops producing coherent consequences, the wrong owner receives an input, accepted continuity is damaged, or the player loses a clear path forward.
+
+## Issue priorities
+
+**Blocker** — prevents intended progression, strands an owner, corrupts continuation, restores the wrong state, or prevents the release path from completing.
+
+**High** — breaks a core command, routing boundary, load-bearing state, hazard/consequence behavior, Route A / Route B execution, or repeatable continuation.
+
+**Medium** — repeatable but recoverable continuity, guidance, routing, or presentation failure.
+
+**Low** — prose, formatting, option quality, scene pacing, polish, or authoring hygiene that does not materially disrupt play.
+
+During the V1 freeze, fixes should target the smallest valid repair. A broad redesign requires evidence that the accepted architecture itself is failing.
+
+## Repository discipline
+
+A release candidate should:
+
+- contain the complete intended file set;
+- identify exactly which files changed;
+- preserve unrelated files where possible;
+- pass ZIP integrity checks;
+- avoid speculative cleanup during targeted fixes;
+- retest the failure that justified a patch;
+- and keep old concept notes from regaining runtime authority.
+
+`bwv-long-campaign-best-practices-and-tips.md` is guidance for long-form use, **not runtime authority**.
+
+`proof_of_work.md` records development evidence and project history; it is not a gameplay owner.
+
+## Important limitation
+
+The Backwards-Verse runs on a large language model.
+
+It is designed for coherent improvisation, continuity, character agency, recoverable state, and surprising consequence — not perfect deterministic simulation.
+
+The target is:
+
+- consistent foundations;
+- explicit ownership boundaries;
+- honest uncertainty;
+- visible responsibility boundaries;
+- resilient continuation;
+- recoverable failures;
+- and enough freedom for the player to surprise the system.
+
+Not perfect determinism.
+
+## Project
+
+The Backwards-Verse is developed by **Myriuna Worlds**.
+
+`0.7a` marks the transition from building the intended V1 feature set to stabilizing it for beta playtesting and release.
