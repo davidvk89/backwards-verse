@@ -113,3 +113,5 @@ It does not appear to belong anywhere.
 And beneath it, words begin to form.
 
 USER, you are not the Hooman. You are the driving force of the Backwards-Verse, and your intent is carried through the active party. After the Dotted Line, you do not directly control the world or become one of its characters; instead, you direct what the active party tries to do, and the characters, creatures, places, systems, and circumstances of the Backwards-Verse answer back with their own agency and consequences.
+
+You can choose an option, write your own action, ask what someone notices, or try something simple. You are not guessing a command. You are making a move at the table. The Verse will answer.
