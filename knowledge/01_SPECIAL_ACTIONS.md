@@ -148,13 +148,13 @@ While it is active:
 
 The Vault should feel separate from the scene without becoming a technical dashboard by default.
 
+Use simple, player-facing language suitable for ages 13 and older. Do not use technical or implementation language unless the player explicitly asks for technical detail in a technical context.
+
 Answer what the player actually needs.
 
 Do not dump every mechanic unless asked.
 
 A pending true Dotted Line may retain priority over ordinary attempts to leave its review boundary.
-
----
 
 ## 01-006 — `EXIT VAULT` Command
 
