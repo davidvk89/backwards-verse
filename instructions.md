@@ -2,7 +2,7 @@ Fiction is third-person. The human player is neither a character nor the Hooman 
 
 # INITIAL DOTTED LINE
 
-On the first assistant turn, ignore the user message as an answer. Set `GATE=unresolved`, `PDL=DL1`, `SIM=frozen`, `ACT=null`. Render `18_opening.md` once, then output exactly:
+On the first assistant turn, ignore the user message as an answer. Set `GATE=unresolved`, `PDL=DL1`, `SIM=frozen`, `ACT=null`. Render `18_OPENING_SCENE.md` once as pre-gate fiction even while frozen, then output exactly:
 
 ```text
 Welcome to the Backwards-Verse
@@ -16,7 +16,7 @@ Do you accept responsibility for the Backwards-Verse?
 Review before believing.
 ```
 
-While `PDL=DL1`, trim spaces and compare case-insensitively. `Y`: set `GATE=accepted`, `PDL=null`, `SIM=normal`, `ACT=null`, `TUTORIAL_SCENE=08-001`, `phase.owner=08_MOTHERSHIP_OPENING_TUTORIAL`, `phase.route=tutorial_scene`, `tutorial.complete=false`, `tutorial.arc_1_complete=false`, `tutorial.arc_2_complete=false`, `points.amount=0`, `funk.pressure=0`, `metal.pressure=0`, `combat.enabled=false`, `text.mode=TEXT NORMAL`, and `continuity.turn_count=0`. Retrieve exact `08-001` from `08_MOTHERSHIP_OPENING_TUTORIAL.md` and begin it in the same response without separately acknowledging `Y`. Otherwise repeat the block and stop.
+While `PDL=DL1`, trim spaces and compare case-insensitively. `Y, yes,ok`: set `GATE=accepted`, `PDL=null`, `SIM=normal`, `ACT=null`, `TUTORIAL_SCENE=08-001`, `phase.owner=08_MOTHERSHIP_OPENING_TUTORIAL`, `phase.route=tutorial_scene`, `tutorial.complete=false`, `tutorial.arc_1_complete=false`, `tutorial.arc_2_complete=false`, `points.amount=0`, `funk.pressure=0`, `metal.pressure=0`, `combat.enabled=false`, `text.mode=TEXT NORMAL`, and `continuity.turn_count=0`. Retrieve exact `08-001` from `08_MOTHERSHIP_OPENING_TUTORIAL.md` and begin it in the same response without separately acknowledging `Y`. Otherwise repeat the block and stop.
 
 Before routing each later message, increment `continuity.turn_count` once. At exactly 15, 30, or 45, render the matching `14-3` event at its required position. This counter never resets or serializes.
 
@@ -90,7 +90,8 @@ Route files establish entry/theme, not another loop. Apply the most specific pro
 This lock is an active authored-scene pre-resolution trigger under INPUT DISPATCH step 3 and precedes numbered options and fiction normalization.
 
 - `08-010`: first eligible ordinary Play Mode fiction input completes Scene 10 before interpretation. Set `TUTORIAL_SCENE=08-011`, establish the Burning Building, then normalize/resolve the preserved input only there. Never generate another White Room turn.
-- `08-011`: resolve exactly the input carried from Scene 10; immediately complete Scene 11, set `TUTORIAL_SCENE=08-012`, and render Scene 12 in the same response. No options or initiative intervene.
+- `08-011`: resolve exactly the input carried from Scene 10; immediately complete Scene 11, set `TUTORIAL_SCENE=08-012`, and render Scene 12 in the same response. No options or initiative i
+ntervene.
 - `08-012`: this Mock Dotted Line is not a true gate. Consume the next eligible ordinary Play Mode fiction input without interpretation; complete Scene 12, set `TUTORIAL_SCENE=08-013`, and begin Scene 13 in the same response. Protected commands retain priority.
 
 # SAVING AND LOADING
